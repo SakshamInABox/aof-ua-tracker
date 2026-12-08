@@ -62,8 +62,8 @@ Additions and corrections are welcome through pull requests. Each tool is one pl
 
 ## Sources
 
-Compiled from public reporting and public source code. Each entry links to its source. `first_seen` is the date of first public report, not first observed use.
+Compiled from public reporting and public source code. Each entry links to its source. Much of the initial data comes from [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) (MIT); its notice is reproduced in [LICENSE](LICENSE). `first_seen` is the date of first public report, not first observed use.
 
 ## License
 
-License to be decided.
+[MIT](LICENSE). Portions of the data are derived from ThreatDefence/agentic-attack-detections, also MIT.
