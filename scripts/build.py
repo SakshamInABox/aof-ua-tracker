@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/tools/*.txt and data/excluded.txt, and build the files the site serves.
+"""Validate data/tools/*.txt and build the files the site serves.
 
 Usage:
   python3 scripts/build.py           # validate, then write data/user-agents.{json,csv,txt}, exact.txt, regex.txt, heuristics.txt
@@ -18,7 +18,6 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 TOOLS_DIR = DATA / "tools"
-EXCLUDED = DATA / "excluded.txt"
 
 GENERATION = {
     "dynamic": "Chosen at run time by the agent, the operator, a random pool or a counter. Treat the string as one sample and prefer the regex.",
@@ -27,9 +26,8 @@ GENERATION = {
 }
 CONFIDENCE = {"high", "medium", "low"}
 SECTIONS = {"tool": {"id", "name", "url", "notes"},
-            "ua": {"ua", "example", "regex", "generation", "confidence", "first_seen", "source", "source_url", "notes", "heuristic"},
-            "excluded": {"tool", "ua", "reason", "source", "source_url"}}
-REQUIRED = {"tool": {"id", "name"}, "ua": {"ua", "generation"}, "excluded": {"tool", "ua", "reason"}}
+            "ua": {"ua", "example", "regex", "generation", "confidence", "first_seen", "source", "source_url", "notes", "heuristic"}}
+REQUIRED = {"tool": {"id", "name"}, "ua": {"ua", "generation"}}
 TOOL_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 REGEX_SPECIAL = set("\\.^$*+?()[]{}|/")
@@ -195,16 +193,6 @@ def main(check_only):
             e["id"] = eid
             uas.append(e)
     tool_ids = {t["id"] for t in tools}
-    excluded = []
-    if EXCLUDED.exists():
-        for sec, f, n in parse(EXCLUDED):
-            if sec != "excluded":
-                err(EXCLUDED, n, "only [excluded] sections belong in this file")
-                continue
-            parts, wc = split_wildcard(f.get("ua", ""))
-            excluded.append({"tool": f.get("tool", ""), "ua": "*".join(parts), "reason": f.get("reason", ""),
-                             "source": f.get("source", ""), "source_url": f.get("source_url", "")})
-
     if errors:
         print(f"{len(errors)} problem(s) found:", file=sys.stderr)
         for e in errors:
@@ -214,7 +202,7 @@ def main(check_only):
     counts = {g: sum(u["generation"] == g for u in uas) for g in GENERATION}
     counts["wildcard"] = sum(u["wildcard"] for u in uas)
     counts["heuristic"] = sum(u["heuristic"] for u in uas)
-    print(f"OK: {len(uas)} user agents across {len(tools)} tools, {len(excluded)} excluded. {counts}")
+    print(f"OK: {len(uas)} user agents across {len(tools)} tools. {counts}")
     if check_only:
         return 0
 
@@ -231,7 +219,6 @@ def main(check_only):
         },
         "tools": tools,
         "user_agents": uas,
-        "excluded": excluded,
     }
     (DATA / "user-agents.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     cols = ["tool", "ua", "wildcard", "heuristic", "example", "regex", "generation", "confidence", "first_seen", "source", "source_url", "notes"]

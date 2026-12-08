@@ -113,9 +113,6 @@
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; }
   footer a { text-decoration-color: var(--line); text-underline-offset: 3px; }
   footer a:hover { color: var(--ink); }
-  .excluded summary { cursor: pointer; width: fit-content; }
-  .excluded table { margin-top: 12px; }
-  .excluded td { font-size: 13px; color: var(--muted); }
 
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 8px); background: var(--ink); color: var(--bg);
            padding: 7px 14px; border-radius: 6px; opacity: 0; transition: .18s; pointer-events: none; font-size: 13px; }
@@ -206,10 +203,6 @@
   </table>
 
   <footer>
-    <details class="excluded" id="excluded" hidden>
-      <summary><span id="excluded-count"></span> strings excluded as non-indicators</summary>
-      <table><tbody id="excluded-rows"></tbody></table>
-    </details>
     <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a><span id="updated"></span></div>
     <div>Missing one? <a href="https://github.com/SakshamInABox/aof-ua-tracker/blob/main/CONTRIBUTING.md">Open a pull request</a>.</div>
   </footer>
@@ -363,21 +356,6 @@
     }
   }
 
-  function renderExcluded() {
-    const ex = state.data.excluded || [];
-    if (!ex.length) return;
-    $('#excluded').hidden = false;
-    $('#excluded-count').textContent = String(ex.length);
-    const body = $('#excluded-rows');
-    for (const u of ex) {
-      const src = el('td');
-      const url = srcUrl(u);
-      if (url) src.append(el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'Source ↗' }));
-      body.append(el('tr', {}, el('td', { class: 'ua', text: u.ua }), el('td', { text: toolName(u.tool) }),
-        el('td', { text: u.reason || '' }), src));
-    }
-  }
-
   function wire() {
     ['q', 'tool', 'gen', 'kind', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', render));
     const heurs = () => state.data.user_agents.filter((u) => u.heuristic).map((u) => u.regex);
@@ -452,7 +430,6 @@
     const ids = [...new Set(state.data.user_agents.map((u) => u.tool))].sort((a, b) => toolName(a).localeCompare(toolName(b)));
     for (const id of ids) $('#tool').append(el('option', { value: id, text: toolName(id) }));
     if (state.data.meta && state.data.meta.updated) $('#updated').textContent = ' · updated ' + state.data.meta.updated;
-    renderExcluded();
     applyUrl();
     wire();
     render();

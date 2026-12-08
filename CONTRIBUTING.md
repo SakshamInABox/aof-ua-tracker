@@ -6,7 +6,7 @@ Thanks for helping. This list is only useful if it is accurate, so every additio
 
 - **Public sources only.** Link to public reporting, a public advisory or public source code. Do not submit anything from private incident data, client engagements or restricted (TLP:AMBER or TLP:RED) sharing.
 - **No personal or victim data.** Do not include victim names, domains, IP addresses, email addresses, account IDs or log excerpts. Defang any URL or IP that appears in `notes` (for example `hxxps://example[.]com`, `192.0.2[.]1`). The `ua`, `example` and `regex` fields stay literal, because people match on them.
-- **Indicators only.** A generic browser string or a legitimate client (for example a cloud SDK or an AI coding assistant) belongs in `data/excluded.txt`, not in a tool file.
+- **Indicators only.** Do not add generic browser strings or legitimate clients (for example a cloud SDK, curl or an AI coding assistant), even if they were seen alongside an AOF tool.
 
 ## How to add a user agent
 
@@ -62,10 +62,6 @@ notes: Default UA of its HTTP client; the version follows the release.
 ### `[tool]` fields
 
 `id` and `name` are required. `url` and `notes` are optional.
-
-### `data/excluded.txt`
-
-`[excluded]` sections with `tool`, `ua` and `reason` (required) plus `source` and `source_url`. These appear in a collapsed section on the site and are never exported.
 
 ## Corrections and removals
 
