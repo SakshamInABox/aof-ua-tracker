@@ -1,0 +1,24 @@
+# Mitsu user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: mitsu
+name: Mitsu
+
+[ua]
+ua: Mitsu updater
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-20
+source: ThreatDefence review of the Mitsu source code
+source_url: https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/tui/updates.py#L186
+notes: User agent of Mitsu's update check, GET hxxps://pypi[.]org/pypi/mitsu/json when the operator opens the update panel of a PyPI install (tui/updates.py:16,186). HTTPS: visible only with TLS inspection
+
+[ua]
+ua: Mitsu/0.1 (terminal assistant; public search)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-20
+source: ThreatDefence review of the Mitsu source code
+source_url: https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/search/engines.py#L77
+notes: User agent of Mitsu's web_search MCP tool when it opens a URL (target pages: the system prompt tells the model to open every URL the operator gives this way before curl or wget), and of its search-engine scraping and search API calls (search/engines.py:77,123,293,449)

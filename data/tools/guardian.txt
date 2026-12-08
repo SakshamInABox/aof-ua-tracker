@@ -1,0 +1,15 @@
+# Guardian user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: guardian
+name: Guardian
+
+[ua]
+ua: Guardian-CLI/4 (security testing; +authorized engagement)
+generation: hardcoded
+confidence: high
+first_seen: 2026-06-28
+source: ThreatDefence review of the Guardian source code
+source_url: https://github.com/zakirkun/guardian-cli/blob/51864a81f484e2826dccd2f60fd181a040585962/tools/playwright_screenshot.py#L154
+notes: User agent of Guardian's playwright_screenshot tool: headless Chromium loads every live URL found earlier (httpx, subfinder, nuclei) and every resource on the page, then saves a full-page screenshot for a vision model (tools/playwright_screenshot.py:152-161). Used by the web_visual_pentest workflow when Playwright is installed

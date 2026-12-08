@@ -1,0 +1,42 @@
+# NyxStrike user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: nyxstrike
+name: NyxStrike
+
+[ua]
+ua: commonhuman-core/openapi-discover
+generation: hardcoded
+confidence: medium
+first_seen: 2026-06-03
+source: ThreatDefence review of the NyxStrike source code
+source_url: https://github.com/CommonHuman-Lab/commonhuman-core/blob/ac4ded6333568f3b5a0fbf787eb1e7da0cf6f22a/src/commonhuman_core/openapi.py#L351
+notes: User agent of the OpenAPI discovery in commonhuman-core, used by NyxStrike's openapi_discover tool: GETs of /openapi.json, /swagger.json, /api-docs, /docs, /redoc and 15 more paths. The library also serves other CommonHuman-Lab tools
+
+[ua]
+ua: NyxStrike/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-20
+source: ThreatDefence review of the NyxStrike source code
+source_url: https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/backend/server_core/intelligence/intelligent_decision_engine.py#L192
+notes: User agent of the NyxStrike decision engine's target probe: a HEAD request then a GET fallback to the target URL when it profiles a web application (analyze-target, smart-scan, select-tools, attack chains)
+
+[ua]
+ua: Security-BrowserAgent/1.0 (Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-20
+source: ThreatDefence review of the NyxStrike source code
+source_url: https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/backend/server_api/web_framework/browser_agent.py#L47
+notes: User agent of NyxStrike's headless Chrome browser agent (Selenium, 1920x1080, --disable-web-security); renamed from HexStrike-BrowserAgent/1.0
+
+[ua]
+ua: Security-HTTP-Framework/1.0 (Advanced Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-20
+source: ThreatDefence review of the NyxStrike source code
+source_url: https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/backend/server_api/web_framework/http_framework.py#L19
+notes: User agent of NyxStrike's HTTP testing framework (http_framework tool); renamed from HexStrike-HTTP-Framework/1.0

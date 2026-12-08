@@ -1,0 +1,24 @@
+# Vigilo user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: vigilo
+name: Vigilo
+
+[ua]
+ua: Vigilo-Greybox/1 (authorised security test)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the Vigilo source code
+source_url: https://github.com/certeu/vigilo/blob/82c2d353abe6b6e639a958a3e719a8efb9f43ff3/src/greybox_web/netguard.py#L153
+notes: User agent on every grey-box request Vigilo sends, set by its guarded HTTP client; the headless browser's requests go through the same client. Vigilo is a CERT-EU tool for assessing your own applications: confirm the test was agreed
+
+[ua]
+ua: Vigilo-Preflight/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the Vigilo source code
+source_url: https://github.com/certeu/vigilo/blob/82c2d353abe6b6e639a958a3e719a8efb9f43ff3/src/temporal/activities.py#L933
+notes: User agent of the HEAD reachability check at the start of every white-box run that has a target URL. The agents that follow use curl, Chromium, WhatWeb and schemathesis with their own user agents

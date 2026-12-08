@@ -1,0 +1,15 @@
+# CAI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cai
+name: CAI
+
+[ua]
+ua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-22
+source: ThreatDefence review of the CAI source code
+source_url: https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/tools/web/fetch_url.py#L224-L233
+notes: Default user agent of CAI's fetch_url tool, also used by its curl-cffi Chrome 124 fallback. The two-part Chrome version is not what real Chrome sends (124[.]0[.]0[.]0). CAI_FETCH_USER_AGENT overrides it (src/cai/tools/web/fetch_url.py:224-233)

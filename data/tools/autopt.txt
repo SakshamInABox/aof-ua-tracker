@@ -1,0 +1,15 @@
+# AutoPT user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: autopt
+name: AutoPT
+
+[ua]
+ua: AutoPT/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-06-01
+source: ThreatDefence review of the AutoPT source code
+source_url: https://github.com/Dizzy-K/AutoPT/blob/fb26e0c47d47bd835e2164fe2b485df1c546d017/tools/web.py#L38
+notes: User agent of the ReadHTML page reader in the upstream AutoPT engine, sent with Python urllib on every page the agent reads (tools/web.py:38)

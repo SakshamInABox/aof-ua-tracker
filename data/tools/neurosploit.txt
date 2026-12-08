@@ -1,0 +1,35 @@
+# NeuroSploit user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: neurosploit
+name: NeuroSploit
+
+[ua]
+ua: Mozilla/5.0 (compatible; NeuroSploit-WebShell/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-24
+source: ThreatDefence review of the NeuroSploit source code
+source_url: https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/c2/manager.rs#L1406
+notes: User agent of NeuroSploit's web shell manager on every command sent to a planted web shell
+
+[ua]
+ua: neurosploit-logship/4.4
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-24
+source: ThreatDefence review of the NeuroSploit source code
+source_url: https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/logship.rs#L270
+notes: User agent of NeuroSploit's log shipping to a SIEM
+
+[ua]
+ua: NeuroSploit/*
+example: NeuroSploit/4.4.3
+regex: ^NeuroSploit/[0-9.]+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-24
+source: ThreatDefence review of the NeuroSploit source code
+source_url: https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/pipeline.rs#L629
+notes: Default user agent of NeuroSploit's own HTTP client (NeuroSploit/<version>; 4.4.3 at the reviewed commit), on the first probe, the replay of every finding and the authorization sweep. Overridable with NEUROSPLOIT_UA

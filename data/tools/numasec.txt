@@ -1,0 +1,44 @@
+# numasec user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: numasec
+name: numasec
+
+[ua]
+ua: numasec
+generation: hardcoded
+confidence: medium
+first_seen: 2026-05-08
+source: ThreatDefence review of the numasec source code
+source_url: https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/webfetch.ts#L99
+notes: Exact user agent of numasec's page fetch tool when a Cloudflare challenge (403, cf-mitigated: challenge) blocked its first try with a Chrome 143 string. Short word: match the whole value
+
+[ua]
+ua: numasec-appsec-probe/1.2
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-08
+source: ThreatDefence review of the numasec source code
+source_url: https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/appsec-probe.ts#L218
+notes: User agent of every request numasec's appsec_probe tool sends (SQL injection, XSS, login, IDOR and CORS candidate probes), which its appsec-web-triage runbook runs
+
+[ua]
+ua: numasec-knowledge-broker/1.2
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-08
+source: ThreatDefence review of the numasec source code
+source_url: https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/core/knowledge/broker.ts#L39
+notes: User agent of numasec's vulnerability-intelligence broker on the operator's host, to services.nvd[.]nist.gov, www.cisa[.]gov, api.first[.]org, api.osv[.]dev and api.github[.]com/advisories. HTTPS: proxy logs with TLS inspection
+
+[ua]
+ua: numasec/*
+example: numasec/latest/1.2.1/cli
+regex: ^numasec/.+
+generation: hardcoded
+confidence: medium
+first_seen: 2026-05-08
+source: ThreatDefence review of the numasec source code
+source_url: https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/installation/installation.ts#L57
+notes: Start of the user agents numasec sends from the operator's host: numasec/<channel>/<version>/<client> to models[.]dev/api.json (for example numasec/latest/1.2.1/cli) and numasec/<version> to model APIs. Inherited from OpenCode with the name changed. HTTPS: proxy logs with TLS inspection

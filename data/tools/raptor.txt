@@ -1,0 +1,87 @@
+# RAPTOR user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: raptor
+name: RAPTOR
+
+[ua]
+ua: cve-env/0.1 (agentic CVE env builder)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/cve_env/cve_env/tools/web_fetch.py#L51
+notes: User agent of the web fetch tool in RAPTOR's cve-env package (/cve-env), which builds a vulnerable environment for a CVE
+
+[ua]
+ua: RAPTOR Security Scanner (Authorized Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/web/client.py#L199
+notes: User agent on every request from the HTTP client of RAPTOR's web scanner (python3 raptor.py web --url, /web): checks, crawler and fuzzer. Its Playwright browser, ffuf and nuclei send their own user agents
+
+[ua]
+ua: raptor-container-evidence/1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/oci/evidence_source.py#L50
+notes: User agent of RAPTOR's OCI registry client when it gathers container image evidence
+
+[ua]
+ua: raptor-env-verify/0.1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/env/verify.py#L657
+notes: User agent of RAPTOR's environment verification fetches
+
+[ua]
+ua: raptor-nvd/0.1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/nvd/client.py#L87
+notes: User agent of RAPTOR's NVD client (services.nvd[.]nist.gov) from the operator's host
+
+[ua]
+ua: raptor-sca
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/upstream_latest/github_releases.py#L279
+notes: User agent of RAPTOR's GitHub latest-release lookups (api.github[.]com) from the operator's host
+
+[ua]
+ua: raptor-sca/0.1 (+https://github.com/gadievron/raptor)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/sca/__init__.py#L40
+notes: User agent of RAPTOR's software composition analysis (/sca) to package registries, advisory databases and Dependency-Track, from the operator's host
+
+[ua]
+ua: raptor-uv-provenance/1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/sca/sbom_inventory/uv_provenance.py#L184
+notes: User agent of RAPTOR's OCI registry client when it checks uv provenance during SBOM inventory
+
+[ua]
+ua: raptor/0.1 (+https://github.com/gadievron/raptor)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the RAPTOR source code
+source_url: https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/http/__init__.py#L59
+notes: Default user agent of RAPTOR's own HTTP client (core/http), from the operator's host to package registries, GitHub, OSV and similar services. Not sent to scan targets

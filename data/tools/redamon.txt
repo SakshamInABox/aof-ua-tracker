@@ -1,0 +1,60 @@
+# RedAmon user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redamon
+name: RedAmon
+url: https://github.com/samugit83/redamon
+notes: Named-module UAs (RedAmon-*) are hard-coded, but the agent stealth rules tell the model to use realistic browser UAs and --random-user-agent, so agent-driven traffic is usually dynamic. Recon httpx/katana use a fixed generic Chrome 120 string.
+
+[ua]
+ua: Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: ThreatDefence review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon
+notes: RedAmon endpoint validation in its JavaScript recon module, off by default (recon/main_recon_modules/js_recon.py)
+
+[ua]
+ua: Mozilla/5.0 (compatible; RedAmon/4.7)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: ThreatDefence review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon
+notes: RedAmon subdomain takeover checks, a module that is off by default (recon/main_recon_modules/subdomain_takeover.py:1183)
+
+[ua]
+ua: RedAmon-AISurfaceRecon/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: ThreatDefence review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon
+notes: RedAmon AI attack surface probe, on by default: a one-token chat request POSTed to model API paths and an MCP initialize sent to /mcp, /sse and /messages (recon/main_recon_modules/ai_surface_recon.py)
+
+[ua]
+ua: RedAmon-CachePoison/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: ThreatDefence review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon
+notes: RedAmon web cache poisoning tests, off by default (recon/cache_scan/scanner.py:103)
+
+[ua]
+ua: RedAmon-Tradecraft/1.0
+generation: hardcoded
+confidence: high
+source: RedAmon source at commit e1dfdff (agentic/orchestrator_helpers/tradecraft_lookup.py:98); CVE-2026-111323 write-up
+source_url: https://github.com/samugit83/redamon/blob/e1dfdff671b7e76d3a002eeba37b01d92cb949e1/agentic/orchestrator_helpers/tradecraft_lookup.py
+notes: Earlier Tradecraft UA (RedAmon up to about 7.0.1), later bumped to RedAmon-Tradecraft/2.0. Also sent by the /tradecraft/verify fetch abused in CVE-2026-111323 (SSRF).
+
+[ua]
+ua: RedAmon-Tradecraft/2.0
+generation: hardcoded
+confidence: high
+source: RedAmon source (agentic/tradecraft/net.py:43)
+source_url: https://github.com/samugit83/redamon/blob/master/agentic/tradecraft/net.py
+notes: Module constant on Tradecraft lookup fetches. A caller-supplied User-Agent header overrides it.

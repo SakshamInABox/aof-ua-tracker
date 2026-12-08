@@ -1,0 +1,52 @@
+# HexStrike-AI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: hexstrike
+name: HexStrike-AI
+url: https://github.com/0x4m4/hexstrike-ai
+
+[ua]
+ua: HexStrike-BrowserAgent/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+source: Elastic Security Labs
+source_url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+notes: HexStrike Selenium browser agent user agent prefix; full string HexStrike-BrowserAgent/1.0 (Security Testing) (hexstrike_server.py:13644)
+
+[ua]
+ua: HexStrike-BrowserAgent/1.0 (Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-21
+source: ThreatDefence review of the HexStrike source code
+source_url: https://github.com/0x4m4/hexstrike-ai
+notes: HexStrike headless Chrome browser agent user agent (hexstrike_server.py:13644)
+
+[ua]
+ua: HexStrike-HTTP-Framework/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+source: Elastic Security Labs
+source_url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+notes: HexStrike HTTP testing framework user agent prefix; full string HexStrike-HTTP-Framework/1.0 (Advanced Security Testing) (hexstrike_server.py:13287)
+
+[ua]
+ua: HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-21
+source: ThreatDefence review of the HexStrike source code
+source_url: https://github.com/0x4m4/hexstrike-ai
+notes: HexStrike HTTP testing framework requests session user agent (hexstrike_server.py:13287)
+
+[ua]
+ua: Mozilla/5.0 (Compatible Exploit)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-21
+source: ThreatDefence review of the HexStrike source code
+source_url: https://github.com/0x4m4/hexstrike-ai
+notes: User agent in the CVE exploit scripts HexStrike generates (hexstrike_server.py:7098)

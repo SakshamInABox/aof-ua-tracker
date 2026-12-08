@@ -1,0 +1,15 @@
+# Dark Moon user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: darkmoon
+name: Dark Moon
+
+[ua]
+ua: dm-edge
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-22
+source: ThreatDefence review of the DarkMoon source code
+source_url: https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/agents/edge-proxy.md#L374
+notes: User agent of the edge-proxy agent's first request to a target (curl -sSI -A dm-edge). Written in the agent prompt, so the model usually but not always sends it
