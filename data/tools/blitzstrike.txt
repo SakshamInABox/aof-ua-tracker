@@ -1,0 +1,87 @@
+# Blitz Strike user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: blitzstrike
+name: Blitz Strike
+
+[ua]
+ua: blitzstrike/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/strike.ts#L42
+notes: User agent of Blitz Strike's strike_verify reflection check; run_engagement sends it 27 times by default (9 parameters x baseline, marker and control), with a marker BS<base36 time><random> as the value
+
+[ua]
+ua: blitzstrike/2
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/sibling-scan.ts#L111
+notes: User agent of Blitz Strike's sibling_scan (IDOR, mass assignment with {"<field>":"admin","email":"attacker@example[.]com","name":"attacker"}, and 15 rapid requests for a rate limit check)
+
+[ua]
+ua: Mozilla/5.0 (blitzstrike cache probe)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/cache-gap.ts#L127
+notes: User agent of Blitz Strike's cache_gap web cache deception check (/style.css, /..;/style.css, /%2e%2e/style.css and similar suffixes)
+
+[ua]
+ua: Mozilla/5.0 (blitzstrike oracle probe)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/blind-oracle.ts#L142
+notes: User agent of Blitz Strike's blind_oracle probe, which sends a reflection marker zz<8 base36>zz and SQL, SSTI and timing probes
+
+[ua]
+ua: Mozilla/5.0 (blitzstrike precedence probe)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/param-precedence.ts#L70
+notes: User agent of Blitz Strike's param_precedence HTTP parameter pollution check
+
+[ua]
+ua: Mozilla/5.0 (blitzstrike race probe)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/race-test.ts#L48
+notes: User agent of Blitz Strike's race_test parallel request check
+
+[ua]
+ua: Mozilla/5.0 (blitzstrike)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/blind-oracle.ts#L303
+notes: User agent of Blitz Strike's blind_sqli_confirm and blind_sqli_extract boolean and time oracles
+
+[ua]
+ua: Mozilla/5.0 (compatible; BlitzStrike/2.4)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/auth-session.ts#L57
+notes: User agent of Blitz Strike's auth_login, target_health, nuclei_scan fingerprint and param_surface requests; fixed at 2.4 whatever the package version
+
+[ua]
+ua: Mozilla/5.0 (recon-agent)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-04
+source: ThreatDefence review of the Blitz Strike source code
+source_url: https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/key-validation.ts#L81
+notes: User agent of Blitz Strike's validate_leaked_key: fetches a leaked secret from a raw blob URL, then calls the API once without and once with the key

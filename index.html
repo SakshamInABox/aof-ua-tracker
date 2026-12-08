@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOF User-Agent Tracker</title>
+<meta name="description" content="User-Agent strings seen from agentic offensive frameworks, with wildcards and regexes for lookups.">
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --ink: #18181b; --muted: #71717a; --faint: #a1a1aa;
+    --line: #e7e5e4; --hover: #f4f4f2; --accent: #0f766e; --accent-ink: #ffffff;
+    --dyn: #2563eb; --hard: #c2410c; --unk: #a1a1aa; --wc: #7c3aed;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0d0f; --surface: #121316; --ink: #e7e7ea; --muted: #8b8b93; --faint: #5c5c64;
+      --line: #212227; --hover: #17181c; --accent: #2dd4bf; --accent-ink: #042f2e;
+      --dyn: #60a5fa; --hard: #fb923c; --unk: #71717a; --wc: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 var(--sans); }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; }
+  a { color: inherit; }
+  button, select, input { font: inherit; color: inherit; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  h1 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+  header a { color: var(--muted); text-decoration: none; font-size: 13px; }
+  header a:hover { color: var(--ink); }
+  .lede { color: var(--muted); max-width: 640px; margin: 0 0 6px; }
+  .about { color: var(--muted); font-size: 13px; margin-bottom: 36px; }
+  .about summary { cursor: pointer; width: fit-content; list-style: none; text-decoration: underline;
+                   text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .about summary::-webkit-details-marker { display: none; }
+  .about summary:hover { color: var(--ink); }
+  .about dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 0; max-width: 640px; }
+  .about dt { white-space: nowrap; } .about dd { margin: 0; }
+
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar input { flex: 1 1 300px; min-width: 0; height: 36px; padding: 0 12px; background: var(--surface);
+                   border: 1px solid var(--line); border-radius: 6px; outline: none; }
+  .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
+  .toolbar select { height: 36px; padding: 0 28px 0 10px; background: var(--surface); border: 1px solid var(--line);
+                    border-radius: 6px; appearance: none; cursor: pointer; outline: none;
+                    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+                    background-position: calc(100% - 14px) 16px, calc(100% - 10px) 16px; background-size: 4px 4px; background-repeat: no-repeat; }
+
+  .bar { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+  .bar .count { margin-right: auto; }
+  .bar .hint { color: var(--accent); }
+  .menu { position: relative; }
+  .menu summary { list-style: none; cursor: pointer; padding: 6px 10px; border-radius: 6px; color: var(--ink); user-select: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary::after { content: " ▾"; color: var(--faint); font-size: 11px; }
+  .menu summary:hover, .menu[open] summary { background: var(--hover); }
+  .menu.primary summary { background: var(--accent); color: var(--accent-ink); }
+  .menu.primary summary::after { color: inherit; opacity: .7; }
+  .menu .pop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; min-width: 200px; padding: 4px;
+               background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+               box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .menu .pop button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 10px;
+                      border-radius: 5px; cursor: pointer; }
+  .menu .pop button:hover { background: var(--hover); }
+  .menu .pop small { display: block; color: var(--muted); font-size: 12px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: left; font-weight: 500; font-size: 12px; color: var(--muted); padding: 8px 12px;
+             border-bottom: 1px solid var(--line); }
+  tbody td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr.row { cursor: pointer; }
+  tbody tr.row:hover td { background: var(--hover); }
+  tr.row.open td { border-bottom-color: transparent; }
+  td.ua { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; width: 46%; }
+  td.ua .star { color: var(--wc); font-weight: 600; }
+  td.tool { color: var(--muted); white-space: nowrap; }
+  td.gen { white-space: nowrap; font-size: 13px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  .dot.dynamic { background: var(--dyn); } .dot.hardcoded { background: var(--hard); } .dot.unknown { background: var(--unk); }
+  .wc { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--wc); border: 1px solid currentColor;
+        border-radius: 4px; padding: 0 5px; line-height: 16px; opacity: .85; }
+  .heur { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--hard); border: 1px dashed currentColor;
+          border-radius: 4px; padding: 0 5px; line-height: 16px; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; cursor: pointer; user-select: none; }
+  .toggle input { accent-color: var(--accent); margin: 0; }
+  .hint button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font-size: inherit; }
+  td.act { width: 1%; white-space: nowrap; text-align: right; }
+  td.act .acts { display: inline-flex; gap: 14px; align-items: baseline; }
+  td.act button, td.act a { background: none; border: 0; padding: 2px 0; cursor: pointer; font-size: 12px; color: var(--muted);
+                            text-decoration: none; }
+  td.act button:hover, td.act a:hover { color: var(--accent); }
+  td.act .disabled { color: var(--faint); cursor: default; }
+
+  tr.detail td { padding: 0 12px 16px; background: var(--hover); }
+  tr.detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; margin: 0; padding-top: 2px; font-size: 13px; max-width: 820px; }
+  tr.detail dt { color: var(--muted); }
+  tr.detail dd { margin: 0; overflow-wrap: anywhere; }
+  tr.detail .mono { font-family: var(--mono); font-size: 12.5px; }
+  .empty { padding: 48px 12px; text-align: center; color: var(--muted); }
+
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; }
+  footer a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+  footer a:hover { color: var(--ink); }
+  .excluded summary { cursor: pointer; width: fit-content; }
+  .excluded table { margin-top: 12px; }
+  .excluded td { font-size: 13px; color: var(--muted); }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 8px); background: var(--ink); color: var(--bg);
+           padding: 7px 14px; border-radius: 6px; opacity: 0; transition: .18s; pointer-events: none; font-size: 13px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 720px) {
+    main { padding-top: 32px; }
+    thead { display: none; }
+    tbody tr.row { display: grid; grid-template-columns: 1fr auto; }
+    tbody tr.row td { border: 0; padding: 4px 12px; }
+    td.ua { grid-column: 1 / -1; width: auto; padding-top: 12px !important; }
+    td.tool { grid-column: 1; } td.gen { grid-column: 2; text-align: right; }
+    td.act { grid-column: 1 / -1; text-align: left; padding-bottom: 14px !important; }
+    tbody tr.row { border-bottom: 1px solid var(--line); }
+    tr.detail dl { grid-template-columns: 1fr; gap: 2px; }
+    tr.detail dt { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>AOF User-Agent Tracker</h1>
+    <a href="https://github.com/SakshamInABox/aof-ua-tracker" rel="noopener">GitHub ↗</a>
+  </header>
+  <p class="lede">User-Agent strings seen from agentic offensive frameworks (AOF) such as ARTEX and RedAmon. Most of these tools generate their UA at run time, so use this as a hunting aid rather than a blocklist.</p>
+  <details class="about">
+    <summary>How to read this</summary>
+    <dl>
+      <dt>AOF</dt><dd>Agentic offensive framework: a tool in which an AI agent plans and carries out offensive security work, such as recon, exploitation and post-exploitation, with little or no human input at each step.</dd>
+      <dt><span class="dot hardcoded"></span>Hard-coded</dt><dd>Default set in the tool's code. Sent unless someone overrides it, so it is the most reliable to match.</dd>
+      <dt><span class="dot dynamic"></span>Dynamic</dt><dd>Chosen at run time by the agent, the operator, a random pool or a counter. The string is one sample.</dd>
+      <dt><span class="dot unknown"></span>Unknown</dt><dd>Seen in the wild, origin not confirmed.</dd>
+      <dt><span class="wc" style="margin:0">wildcard</span></dt><dd>Part of the string varies and is written as <code>*</code>. Use the regex to match it.</dd>
+      <dt><span class="heur" style="margin:0">heuristic</span></dt><dd>A broader pattern, such as the ARTEX intent-ID suffix, that is useful for hunting but can match unrelated traffic. Hidden and left out of copies and exports unless "Include heuristics" is on.</dd>
+    </dl>
+  </details>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search, or paste a User-Agent to match it" aria-label="Search or match a User-Agent" autocomplete="off" spellcheck="false">
+    <select id="tool" aria-label="Tool"><option value="">All tools</option></select>
+    <select id="gen" aria-label="Type">
+      <option value="">Any type</option>
+      <option value="hardcoded">Hard-coded</option>
+      <option value="dynamic">Dynamic</option>
+      <option value="unknown">Unknown</option>
+    </select>
+    <select id="kind" aria-label="Match type">
+      <option value="">Exact and wildcard</option>
+      <option value="exact">Exact only</option>
+      <option value="wildcard">Wildcard only</option>
+    </select>
+  </div>
+
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <label class="toggle"><input type="checkbox" id="heur">Include heuristics</label>
+    <details class="menu primary" id="copy-menu">
+      <summary>Copy</summary>
+      <div class="pop">
+        <button data-copy="all">User-Agents<small>All shown, wildcards keep their *</small></button>
+        <button data-copy="exact">Exact User-Agents<small>Shown, without wildcards</small></button>
+        <button data-copy="regex">Regexes<small>One per line</small></button>
+        <button data-copy="heur">Heuristic regexes<small>Broader, noisier patterns</small></button>
+      </div>
+    </details>
+    <details class="menu" id="export-menu">
+      <summary>Export</summary>
+      <div class="pop">
+        <button data-export="txt">User-Agents (.txt)</button>
+        <button data-export="regex">Regexes (.txt)</button>
+        <button data-export="heur">Heuristic regexes (.txt)</button>
+        <button data-export="csv">Spreadsheet (.csv)</button>
+        <button data-export="json">JSON</button>
+      </div>
+    </details>
+  </div>
+
+  <table>
+    <thead><tr><th>User-Agent</th><th>Tool</th><th>Type</th><th></th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+  </table>
+
+  <footer>
+    <details class="excluded" id="excluded" hidden>
+      <summary><span id="excluded-count"></span> strings excluded as non-indicators</summary>
+      <table><tbody id="excluded-rows"></tbody></table>
+    </details>
+    <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a><span id="updated"></span></div>
+    <div>Missing one? <a href="https://github.com/SakshamInABox/aof-ua-tracker/blob/main/CONTRIBUTING.md">Open a pull request</a>.</div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const GEN = { hardcoded: 'Hard-coded', dynamic: 'Dynamic', unknown: 'Unknown' };
+  const $ = (s) => document.querySelector(s);
+  const state = { data: null, tools: {}, view: [], open: new Set() };
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null) n.append(k);
+    return n;
+  }
+  const normGen = (g) => (g in GEN ? g : 'unknown');
+  const toolName = (id) => (state.tools[id] && state.tools[id].name) || id || 'Unknown';
+  const isUrl = (s) => /^https?:\/\//i.test(s || '');
+  const srcUrl = (u) => (isUrl(u.source_url) ? u.source_url : isUrl(u.source) ? u.source : '');
+
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1400);
+  }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    toast(msg);
+  }
+  function download(name, type, body) {
+    const a = el('a', { href: URL.createObjectURL(new Blob([body], { type })), download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const csvCell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;          // block spreadsheet formula injection
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const lines = (arr) => arr.join('\n') + (arr.length ? '\n' : '');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  function uaNode(u) {
+    if (!u.wildcard) return document.createTextNode(u.ua);
+    const f = document.createDocumentFragment();
+    u.ua.split('*').forEach((part, i) => { if (i) f.append(el('span', { class: 'star', text: '*' })); f.append(part); });
+    return f;
+  }
+
+  const FILTERS = ['q', 'tool', 'gen', 'kind'];
+  function readFilters() {
+    const f = Object.fromEntries(FILTERS.map((k) => [k, $('#' + k).value.trim()]));
+    f.heur = $('#heur').checked;
+    return f;
+  }
+  function syncUrl(f) {
+    const p = new URLSearchParams();
+    for (const k of FILTERS) if (f[k]) p.set(k, f[k]);
+    if (f.heur) p.set('heur', '1');
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+  }
+  function applyUrl() {
+    const p = new URLSearchParams(location.search);
+    for (const k of FILTERS) if (p.has(k)) $('#' + k).value = p.get(k);
+    $('#heur').checked = p.get('heur') === '1';
+  }
+
+  function detailRow(u) {
+    const dl = el('dl');
+    const add = (k, v, mono) => { if (v) dl.append(el('dt', { text: k }), el('dd', { class: mono ? 'mono' : '', text: v })); };
+    add('Example', u.example, true);
+    add('Regex', u.regex, true);
+    add('Notes', u.notes);
+    add('Source', u.source);
+    add('Confidence', u.confidence);
+    add('First reported', u.first_seen);
+    return el('tr', { class: 'detail' }, el('td', { colspan: 4 }, dl));
+  }
+
+  function render() {
+    const f = readFilters();
+    syncUrl(f);
+    const ql = f.q.toLowerCase();
+    let regexHits = 0, hiddenHeur = 0;
+    state.view = state.data.user_agents.filter((u) => {
+      if (u.heuristic && !f.heur) {
+        if (f.q && u._rx && u._rx.test(f.q)) hiddenHeur++;
+        return false;
+      }
+      if (f.tool && u.tool !== f.tool) return false;
+      if (f.gen && normGen(u.generation) !== f.gen) return false;
+      if (f.kind === 'exact' && u.wildcard) return false;
+      if (f.kind === 'wildcard' && !u.wildcard) return false;
+      if (!f.q) return true;
+      const text = [u.ua, u.example, u.regex, u.notes, u.source, toolName(u.tool)].join(' ').toLowerCase();
+      if (text.includes(ql)) return true;
+      if (u._rx && u._rx.test(f.q)) { regexHits++; return true; }
+      return false;
+    });
+
+    const body = $('#rows'); body.replaceChildren();
+    if (!state.view.length) body.append(el('tr', {}, el('td', { colspan: 4, class: 'empty', text: 'Nothing matches.' })));
+    for (const u of state.view) {
+      const g = normGen(u.generation);
+      const gen = el('td', { class: 'gen' }, el('span', { class: 'dot ' + g }), GEN[g]);
+      if (u.wildcard) gen.append(el('span', { class: 'wc', text: 'wildcard' }));
+      if (u.heuristic) gen.append(el('span', { class: 'heur', text: 'heuristic' }));
+
+      const acts = el('span', { class: 'acts' });
+      const b1 = el('button', { text: 'Copy UA' });
+      b1.addEventListener('click', (e) => { e.stopPropagation(); copy(u.ua, 'Copied'); });
+      const b2 = el('button', { text: 'Copy regex' });
+      b2.addEventListener('click', (e) => { e.stopPropagation(); copy(u.regex, 'Copied regex'); });
+      acts.append(b1, b2);
+      const url = srcUrl(u);
+      if (url) {
+        const a = el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'View source ↗' });
+        a.addEventListener('click', (e) => e.stopPropagation());
+        acts.append(a);
+      } else acts.append(el('span', { class: 'disabled', text: 'No source', title: 'No source link' }));
+
+      const row = el('tr', { class: 'row' + (state.open.has(u.id) ? ' open' : ''), tabindex: '0', 'aria-expanded': String(state.open.has(u.id)) },
+        el('td', { class: 'ua' }, uaNode(u)),
+        el('td', { class: 'tool', text: toolName(u.tool) }),
+        gen,
+        el('td', { class: 'act' }, acts));
+      const toggle = () => { state.open.has(u.id) ? state.open.delete(u.id) : state.open.add(u.id); render(); };
+      row.addEventListener('click', (e) => { if (!window.getSelection().toString()) toggle(); });
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === row) toggle(); });
+      body.append(row);
+      if (state.open.has(u.id)) body.append(detailRow(u));
+    }
+
+    const c = $('#count');
+    const total = state.data.user_agents.filter((u) => f.heur || !u.heuristic).length;
+    c.replaceChildren(`${plural(state.view.length, 'user agent')}` + (state.view.length !== total ? ` of ${total}` : ''));
+    if (f.q && regexHits) c.append(' · ', el('span', { class: 'hint', text: `${regexHits} matched by regex` }));
+    if (hiddenHeur) {
+      const show = el('button', { text: 'show' });
+      show.addEventListener('click', () => { $('#heur').checked = true; render(); });
+      c.append(' · ', el('span', { class: 'hint' }, `also matches ${plural(hiddenHeur, 'heuristic')} (`, show, ')'));
+    }
+  }
+
+  function renderExcluded() {
+    const ex = state.data.excluded || [];
+    if (!ex.length) return;
+    $('#excluded').hidden = false;
+    $('#excluded-count').textContent = String(ex.length);
+    const body = $('#excluded-rows');
+    for (const u of ex) {
+      const src = el('td');
+      const url = srcUrl(u);
+      if (url) src.append(el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'Source ↗' }));
+      body.append(el('tr', {}, el('td', { class: 'ua', text: u.ua }), el('td', { text: toolName(u.tool) }),
+        el('td', { text: u.reason || '' }), src));
+    }
+  }
+
+  function wire() {
+    ['q', 'tool', 'gen', 'kind', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', render));
+    const heurs = () => state.data.user_agents.filter((u) => u.heuristic).map((u) => u.regex);
+    const closeMenus = () => document.querySelectorAll('.menu[open]').forEach((m) => m.removeAttribute('open'));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+    document.querySelectorAll('.menu').forEach((m) => m.addEventListener('toggle', () => {
+      if (m.open) document.querySelectorAll('.menu[open]').forEach((o) => o !== m && o.removeAttribute('open'));
+    }));
+
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+      const v = state.view, kind = b.dataset.copy;
+      const out = kind === 'heur' ? heurs() : kind === 'regex' ? v.map((u) => u.regex) : (kind === 'exact' ? v.filter((u) => !u.wildcard) : v).map((u) => u.ua);
+      copy(out.join('\n'), `Copied ${plural(out.length, kind === 'regex' || kind === 'heur' ? 'regex' : 'line')}`);
+      closeMenus();
+    }));
+    document.querySelectorAll('[data-export]').forEach((b) => b.addEventListener('click', () => {
+      const v = state.view;
+      switch (b.dataset.export) {
+        case 'txt': download('aof-user-agents.txt', 'text/plain', lines(v.map((u) => u.ua))); break;
+        case 'regex': download('aof-user-agents-regex.txt', 'text/plain', lines(v.map((u) => u.regex))); break;
+        case 'heur': download('aof-user-agents-heuristics.txt', 'text/plain', lines(heurs())); break;
+        case 'csv': {
+          const cols = ['tool', 'ua', 'wildcard', 'heuristic', 'example', 'regex', 'generation', 'confidence', 'first_seen', 'source', 'source_url', 'notes'];
+          const out = [cols.join(',')].concat(v.map((u) =>
+            cols.map((c) => csvCell(c === 'tool' ? toolName(u.tool) : c === 'generation' ? normGen(u.generation) : u[c])).join(',')));
+          download('aof-user-agents.csv', 'text/csv', out.join('\r\n') + '\r\n'); break;
+        }
+        case 'json': {
+          const ids = new Set(v.map((u) => u.tool));
+          const strip = ({ _rx, ...rest }) => rest;
+          download('aof-user-agents.json', 'application/json', JSON.stringify(
+            { meta: state.data.meta, tools: state.data.tools.filter((t) => ids.has(t.id)), user_agents: v.map(strip) }, null, 2) + '\n');
+        }
+      }
+      closeMenus();
+    }));
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('data/user-agents.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      state.data = await res.json();
+    } catch (e) {
+      $('#rows').replaceChildren(el('tr', {}, el('td', { colspan: 4, class: 'empty',
+        text: 'Could not load data (' + e.message + '). Run python3 scripts/build.py, then serve this folder over HTTP.' })));
+      return;
+    }
+    state.data.tools = state.data.tools || [];
+    state.data.user_agents = state.data.user_agents || [];
+    for (const t of state.data.tools) state.tools[t.id] = t;
+    for (const u of state.data.user_agents) {
+      try { u._rx = u.regex ? new RegExp(u.regex) : null; } catch { u._rx = null; }
+    }
+    const ids = [...new Set(state.data.user_agents.map((u) => u.tool))].sort((a, b) => toolName(a).localeCompare(toolName(b)));
+    for (const id of ids) $('#tool').append(el('option', { value: id, text: toolName(id) }));
+    if (state.data.meta && state.data.meta.updated) $('#updated').textContent = ' · updated ' + state.data.meta.updated;
+    renderExcluded();
+    applyUrl();
+    wire();
+    render();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

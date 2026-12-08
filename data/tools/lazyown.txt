@@ -1,0 +1,42 @@
+# LazyOwn user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: lazyown
+name: LazyOwn
+
+[ua]
+ua: lazyown-depconfuse/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/cli/commands/supply_chain.py#L440
+notes: User agent of LazyOwn's dependency confusion check, which asks PyPI whether internal package names are registered. From the operator host; visible only with TLS inspection
+
+[ua]
+ua: LazyOwn/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/utils.py#L1152
+notes: User agent of LazyOwn's exploit search, curl -H "User-Agent: LazyOwn/1.0" hxxps://www.exploitalert[.]com/api/search-exploit?name=<keyword>. From the operator host; visible only with TLS inspection
+
+[ua]
+ua: Mozilla/5.0 (Linux; LAzyOwnRedTeam 66_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Safari/605.1.15
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/payload.example.json#L55
+notes: user_agent_3 of the payload.json LazyOwn ships, a decoy-traffic user agent slot for its beacons (core/payload_schema.py:716)
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Firefox/120.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/modules/bof_delivery.py#L326
+notes: One of four user agents in the runtime configuration the LazyOwn C2 builds for its BlackSandBeacon Linux client (served on /stage/config). Chrome and Firefox tokens together: no real browser sends it

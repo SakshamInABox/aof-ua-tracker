@@ -1,0 +1,42 @@
+# cyber-harness (AIScan) user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cyber-harness
+name: cyber-harness (AIScan)
+
+[ua]
+ua: aiscan
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-03
+source: ThreatDefence review of the cyber-harness source code
+source_url: https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/scan/http_auth.go#L48
+notes: Exact User-Agent of the same Basic-auth check in AIScan builds (cyber-harness before September 15, 2026, up to v1.0.0-rc3). A bare product word: match the whole header
+
+[ua]
+ua: cyber
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the cyber-harness source code
+source_url: https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/scan/http_auth.go#L49
+notes: Exact User-Agent of the cyber-harness scan pipeline's Basic-auth check: a GET with Connection: close to a URL that spray found answering 401, followed by zombie password guessing against it when the answer is Basic. Go net/http client
+
+[ua]
+ua: Mozilla/5.0 (compatible; aiscan/1.0; +https://github.com/chainreactors/aiscan)
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-03
+source: ThreatDefence review of the cyber-harness source code
+source_url: https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/search/fetch.go#L25
+notes: User-Agent of the fetch tool in AIScan builds (cyber-harness before September 15, 2026); github[.]com/chainreactors/aiscan now redirects to cyber-harness
+
+[ua]
+ua: Mozilla/5.0 (compatible; cyber/1.0; +https://github.com/chainreactors/cyber-harness)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the cyber-harness source code
+source_url: https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/search/fetch.go#L28
+notes: User-Agent of the cyber-harness fetch tool (pseudo-command fetch), with Accept: text/markdown, text/html, text/plain, */*. The model uses it to read advisories, documentation or the target

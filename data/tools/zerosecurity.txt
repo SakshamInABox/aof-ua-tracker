@@ -1,0 +1,33 @@
+# 0security user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: zerosecurity
+name: 0security
+
+[ua]
+ua: 0security
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/state/device-auth.ts#L758
+notes: 0security Kimi device sign-in, with X-Msh-Platform: 0security
+
+[ua]
+ua: 0security-audit-sink
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/engine/src/storage/audit-sink.ts#L126
+notes: 0security server mode forwarding its audit log to an operator-configured sink
+
+[ua]
+ua: @0/cli/update-check
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/utils/update-check.ts#L175
+notes: 0security daily release check to api.github[.]com/repos/0sec-labs/0security/releases/latest

@@ -1,0 +1,24 @@
+# OpenHack user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: openhack
+name: OpenHack
+
+[ua]
+ua: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-21
+source: ThreatDefence review of the OpenHack source code
+source_url: https://github.com/openhackai/OpenHack/blob/8fdfdddffa1f493d21e3e6dd98d911e7c531b84b/openhack/tools/web.py#L34
+notes: User agent of the OpenHack v0.x web_fetch and keyless search tools (httpx). Real Chrome writes Chrome/125[.]0[.]0[.]0; the two-part version is the tell. web_fetch fetches any URL the model gives it, including target pages
+
+[ua]
+ua: openhack
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-21
+source: ThreatDefence review of the OpenHack source code
+source_url: https://github.com/openhackai/OpenHack/blob/8fdfdddffa1f493d21e3e6dd98d911e7c531b84b/openhack/agents/llm.py#L92
+notes: Exact user agent the OpenHack v0.x agent sends on its model list call to api.openhack[.]com/v1/models, collector polls to oob.openhack[.]com, ChatGPT token calls to auth.openai[.]com and the models[.]dev catalog fetch. Short, so match it exactly, not as a substring

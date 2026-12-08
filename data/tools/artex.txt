@@ -1,0 +1,550 @@
+# ARTEX user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: artex
+name: ARTEX
+notes: Hard-coded defaults (norma/0.4, artex-enrich/1.0) were removed from later builds, which pick a random desktop browser UA from a 20-entry pool per request or tool call (override: ARTEX_HTTP_USER_AGENT). Most in-the-wild artex-* UAs were chosen at run time by agents or operators. Original repo taken down Oct 2026.
+
+[ua]
+ua: antifox-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-21
+source: ThreatDefence review of the AntiFox source code
+source_url: https://github.com/AntiFox-AI/antifox
+notes: AntiFox enrichment client, renamed from artex-enrich/1.0
+
+[ua]
+ua: antifox-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-21
+source: ThreatDefence review of the AntiFox source code
+source_url: https://github.com/AntiFox-AI/antifox
+notes: AntiFox self-update client to the GitHub API for AntiFox-AI/antifox releases (selfupdate/github.go:17)
+
+[ua]
+ua: artex-agent
+generation: dynamic
+confidence: high
+first_seen: 2026-11-19
+source: Dragos
+source_url: https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens
+notes: User agent ARTEX sent in AWS CloudTrail while checking stolen keys that Dragos had planted as canary tokens; the attacker added ARTEX on November 1, 2026. Not in the public ARTEX code. Reported to this repository in issue 8
+
+[ua]
+ua: artex-audit/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-auth-pentest
+generation: dynamic
+confidence: high
+first_seen: 2026-12-05
+source: FBI PSA I-120526-PSA
+source_url: https://www.ic3.gov/PSA/2026/PSA261205
+notes: User agent the FBI gives as its example of ARTEX user agents carrying the word artex. Likely chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: ExtraHop
+source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+notes: Reported as the enrichment worker user agent in modified builds. Upstream ARTEX enrichment sends Go-http-client/1.1 REVIEW: sources conflict. CSA and the ARTEX HTTP_USER_AGENT.md describe it as a former hard-coded default (since removed for a random pool); ThreatDefence says upstream sent Go-http-client/1.1 and only modified builds used it.
+
+[ua]
+ua: artex-i21861-canary
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-judge-r121
+generation: dynamic
+confidence: high
+first_seen: 2026-11-19
+source: Dragos
+source_url: https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens
+notes: User agent ARTEX sent in AWS CloudTrail while checking stolen keys that Dragos had planted as canary tokens; the attacker added ARTEX on November 1, 2026. Not in the public ARTEX code. Reported to this repository in issue 8
+
+[ua]
+ua: artex-pentest/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-readonly/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-spawn/1
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: artex-update-check
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-21
+source: ThreatDefence review of the ARTEX source code
+source_url: https://github.com/BaaRai/ARTEX
+notes: Console update check to api.github[.]com, opt-in, at most once a day (server/update_check.go:69)
+
+[ua]
+ua: artex-verify-i*
+example: artex-verify-i8920
+regex: ^artex-verify-i\d+$
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-25
+source: Cloud Security Alliance research note citing Wiz (2026-11-27)
+source_url: https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_agentic-framework-fingerprints-detection_20261127-csa-styled.pdf
+notes: Observed range artex-verify-i8920 to artex-verify-i8923: the suffix is the ARTEX intent ID, so it increments per task. Match the pattern, not the literal.
+
+[ua]
+ua: artex-verify/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: ARTEX-worker/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator. The public code only has it as console demo data
+
+[ua]
+ua: ArtEx/1.0
+generation: unknown
+confidence: medium
+first_seen: 2026-11-17
+source: MalwareMustDie MMD-072-2026
+source_url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
+notes: Community-reported ARTEX variant user agent. Second source: a Microsoft Defender network signature lists artex/1.0 among its ARTEX user agents (pl4nty/data at 2af55e29, microsoft-defender-signatures/as/!InfrastructureShared/dc41fd76b10f/1.lua)
+
+[ua]
+ua: azure-toolkit/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-10-21
+source: Microsoft
+source_url: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+notes: User agent in Storm-0940 sign-ins and Graph activity through compromised ConnectWise applications (Microsoft IOC table). Not in the public ARTEX code
+
+[ua]
+ua: Mozilla/5.0 (ARTEX)
+generation: unknown
+confidence: medium
+first_seen: 2026-11-18
+source: ReversingLabs
+source_url: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+notes: Seen in one unattributed sample with an unset probe placeholder
+
+[ua]
+ua: Mozilla/5.0 (compatible; ArtExVerify/1.0)
+generation: dynamic
+confidence: high
+first_seen: 2026-11-12
+source: Eye Security
+source_url: https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/
+notes: Scripted check of whether a new WAF bypass works (Eye Security IOC list). Chosen by the agents, not in the public code
+
+[ua]
+ua: Mozilla/5.0 (spa-api-recon spider)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-18
+source: ReversingLabs
+source_url: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+notes: api-recon skill page spider in upstream ARTEX (skills/api-recon/scripts/spider_mpa.py:22), also in the AntiFox fork
+
+[ua]
+ua: Mozilla/5.0 (spa-api-recon)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: ExtraHop
+source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+notes: api-recon skill static harvester in upstream ARTEX (skills/api-recon/scripts/harvest_static.py:23)
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: Mozilla/5.0 ARTeX
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Datadog Security Labs
+source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+notes: User agent that names ARTEX. Datadog saw it on Cognito SignUp calls from 154[.]64[.]252[.]77 on October 26 and 27, 2026. Not in the public ARTEX code: chosen at run time by the agents or the operator
+
+[ua]
+ua: norma/0.4
+generation: hardcoded
+confidence: medium
+first_seen: 2026-10-22
+source: Wiz Research
+source_url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+notes: In Wiz's IOC table, and the WebFetch default hard-coded in the agent library ARTEX builds against (BaaRai/Norma v0.4.11 tool/webfetch.go:236). GET only, never static assets. Shared by other norma-based agents
+
+[ua]
+ua: pentest-*
+example: pentest-recon
+regex: ^pentest-(recon|probe|i\d+)
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-23
+source: Wiz Research, Agentic Attacks: In The Wild
+source_url: https://wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+notes: Self-label seen in the ARTEX-Harvester campaign (late Oct to mid Nov 2026). Not a code default: the agents label their own traffic. Wiz also reports UAs built from pentest/probe/recon words plus an incrementing task counter (pentest-iNNNNNN).
+
+[ua]
+ua: ReconProbe/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-10-22
+source: Wiz Research
+source_url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+notes: Self-describing user agent Wiz saw among more than 15 strings across victims, a new one per spray burst. In Wiz's text, not its IOC table. Likely chosen by the model, not in the public code
+
+[ua]
+ua: scopeweaver
+generation: unknown
+confidence: high
+first_seen: 2026-11-15
+source: ExtraHop
+source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+notes: Renamed ARTEX build (ScopeWeaver) Renamed ARTEX fork; whether this is a code default is not documented.
+
+# Added 2026-12-08: community-submitted ARTEX strings (identifiers generalised) and family patterns.
+[ua]
+ua: ARTEX*
+example: artex-recon
+regex: ^[Aa][Rr][Tt][Ee][Xx]([-_ /].*)?$
+generation: dynamic
+confidence: medium
+source: Tracker pattern derived from published and submitted ARTEX UAs
+notes: Family catch-all for UAs that start with the ARTEX name in any case, alone or followed by - _ space or /. Expect some false positives from unrelated products named Artex; confirm with other signals.
+
+[ua]
+ua: Mozilla/5.0 *ARTEX*
+example: Mozilla/5.0 ARTeX
+regex: ^Mozilla/5\.0 .*[Aa][Rr][Tt][Ee][Xx]
+generation: dynamic
+confidence: medium
+source: Tracker pattern; mirrors the Elastic rule branch mozilla/* artex*
+notes: Browser-style prefix followed by the ARTEX name, as in Mozilla/5.0 ARTeX and Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0.
+
+[ua]
+ua: ARTEX-Assessment/1.0 (engagement=*)
+example: ARTEX-Assessment/1.0 (engagement=EXAMPLE)
+regex: ^ARTEX-Assessment/1\.0 \(engagement=[^)]*\)$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. The engagement value varies per operation and is deliberately not published.
+
+[ua]
+ua: ARTEX-i*-authorized-security-audit
+example: ARTEX-i100-authorized-security-audit
+regex: ^ARTEX-i[0-9]+-authorized-security-audit$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. The i<number> is the ARTEX intent ID and changes per task; specific values are not published.
+
+[ua]
+ua: artex-i*-probe/1.0
+example: artex-i100-probe/1.0
+regex: ^artex-i[0-9]+-probe/1\.0$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. The i<number> is the ARTEX intent ID; specific values are not published.
+
+[ua]
+ua: artex-*/1.0
+example: artex-12345/1.0
+regex: ^artex-[0-9]+/1\.0$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric task or run counter; specific values are not published.
+
+[ua]
+ua: artex-vdp-probe/*
+example: artex-vdp-probe/1000
+regex: ^artex-vdp-probe/[0-9]+$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix varies; specific values are not published.
+
+[ua]
+ua: ARTEX-authorized-security-check/* (low-rate; injection-marker; no-redirect)
+example: ARTEX-authorized-security-check/100 (low-rate; injection-marker; no-redirect)
+regex: ^ARTEX-authorized-security-check/[0-9]+ \(low-rate; injection-marker; no-redirect\)$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix varies; specific values are not published.
+
+[ua]
+ua: ARTEX/*
+example: ARTEX/1000
+regex: ^ARTEX/[0-9]+[a-z]?$
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix, sometimes with a trailing letter; specific values are not published.
+
+[ua]
+ua: ARTEX bounty-sync
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: Artex-WebTools/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
+
+[ua]
+ua: artex
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
+
+[ua]
+ua: Artex
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
+
+[ua]
+ua: ArtEx-Authz-Test/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-probe/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-route-enum/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-recon
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: Artex-Diag/3.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX residential proxy/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX-repeater/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX_EXP
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-ctf
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-worker/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Lower-case variant of ARTEX-worker/1.0 (Datadog).
+
+[ua]
+ua: artex-research/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-gate-replay/4
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-pt
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-sso/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX-readonly-recon/1.0
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX/recon
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX_UA
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-auth-test/1.5
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: artex-sec-test
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default.
+
+[ua]
+ua: ARTEX/1.0 (+https://github.com/BaaRai/ARTEX)
+generation: dynamic
+confidence: medium
+source: Community submission to this tracker (2026-12-08); not independently published
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Formatted like a crawler default with the project URL, but no ARTEX release is documented as sending it.
+
+[ua]
+ua: artexbot/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-13
+source: Harness, An ARTEX threat hunt across customer API traffic (2026-11-13)
+source_url: https://www.harness.io/blog/an-artex-threat-hunt-across-customer-api-traffic
+notes: Operator or agent chosen self-label; no public source shows it as a code default. Harness notes anyone can put anything in a User-Agent.
+
+[ua]
+ua: ARTX*
+example: artx-recon
+regex: ^[Aa][Rr][Tt][Xx]([-_ /].*)?$
+generation: dynamic
+confidence: medium
+source: Community observation of artx-* User-Agents (2026-12-08); related ARTX artifacts reported by Eye Security (2026-11-12), CrowdStrike (2026-10-29) and MalwareMustDie (2026-11-17)
+notes: artx-* User-Agents seen by a contributor; no public report shows one yet. Consistent with ARTEX agents, which have used the ARTX short form in other artifacts: the X-ARTX-KEY web shell header, ARTX-AGENT and ARTX_PERSIST_OK markers, the artx5v working folder and artx* DNS callback subdomains. False-positive risk: ARTX is also the ticker of an unrelated crypto token.
+
+[ua]
+ua: *-i*
+example: artex-verify-i8920
+regex: ^(?=.*(?:[Aa][Rr][Tt][Ee]?[Xx]|[Pp]entest|[Pp]robe|[Vv]erify|[Cc]anary)).*[-_][Ii][0-9]{4,7}(?:[^0-9]|$)
+heuristic: yes
+generation: dynamic
+confidence: low
+first_seen: 2026-11-25
+source: Wiz Research, Inside Agentic Offensive Frameworks: Intent IDs (2026-11-25); CSA research note (2026-11-27); community observation
+source_url: https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn
+notes: Intent ID pattern: i followed by a number, as in artex-verify-i8920, artex-i21861-canary or pentest-i804759, sometimes with no ARTEX name at all. ARTEX draws these from one database counter per installation that never resets by default, so the number rises over time across runs and targets but is rarely consecutive; a backward jump suggests a different installation. Cairn resets per project and zero-pads to three digits (i001), which this pattern does not match. Community observation (consistent with Wiz and CSA): the number climbed with timestamps, e.g. hundreds of IDs within a few hours. Heuristic, off by default on the site. The regex only matches when the -i<number> ID appears together with artex, artx, pentest, probe, verify or canary. The broad form [-_][Ii][0-9]{4,7}([^0-9]|$) also catches IDs with no keyword but is noisy: build IDs and base64 fragments match it.

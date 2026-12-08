@@ -1,0 +1,79 @@
+# Cybermes user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cybermes
+name: Cybermes
+
+[ua]
+ua: Cybermes-AIGateway-Auditor/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/scripts/audit_ai_gateway_config.py#L28
+notes: User agent of scripts/audit_ai_gateway_config.py, which requests / with Origin hxxps://audit-canary.example[.]com and /api/v1/models of an AI gateway (lines 28,59,81)
+
+[ua]
+ua: Cybermes-ExamAuditor/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/scripts/audit_exam_state_machine.py#L109
+notes: User agent of scripts/audit_exam_state_machine.py --url, which fetches an exam-platform session JSON with an optional Bearer token (line 109)
+
+[ua]
+ua: cybermes-mcp-updater/*
+regex: ^cybermes-mcp-updater/[0-9.]+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/npm/src/utils/updater.js#L40
+notes: Prefix of the npm launcher's update check user agent (cybermes-mcp-updater/<version>, GET hxxps://registry.npmjs[.]org/cybermes-mcp/latest at most once a day; npm/src/utils/updater.js:35-40). HTTPS: visible only with TLS inspection
+
+[ua]
+ua: Cybermes-Security-Auditor/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/.cursorrules#L8
+notes: User agent that Cybermes' .cursorrules tells coding agents to set in scripts and PoCs they write (line 8). Chosen by the model: not every run uses it
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Recon Crawler)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/crawl/crawler.go#L84
+notes: User agent of the cybermes_recon_crawl MCP tool's native Go crawler (up to 30 pages, links and API paths from HTML and JS), used when katana is not installed or prefer_katana is false (pkg/crawl/crawler.go:84,274). A custom User-Agent header from the tool call overrides it
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Security Assessment)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/probe/probe.go#L82
+notes: User agent of the cybermes_http_probe MCP tool's native Go probe (one GET, title, server and technology detection), used when httpx is not installed (pkg/probe/probe.go:82,133)
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (API Fuzzer)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/fuzz/fuzzer.go#L382
+notes: User agent of the cybermes_fuzz_endpoints MCP tool's native Go fuzzer (5 workers, tools/wordlists/common.txt or 41 built-in paths such as .env, .git/config, actuator, swagger), used when ffuf is not installed (pkg/fuzz/fuzzer.go:58-65,382). The tool is auto-approved in the npm launcher's default settings
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (Subdomain Recon)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-16
+source: ThreatDefence review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/subdomain/subdomain.go#L183
+notes: User agent of the cybermes_subdomain_discovery MCP tool's query to hxxps://crt.sh/?q=%25.<domain>&output=json when subfinder is missing or fails (pkg/subdomain/subdomain.go:170,183). HTTPS: visible only with TLS inspection

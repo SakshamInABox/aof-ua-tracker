@@ -1,0 +1,60 @@
+# Decepticon user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: decepticon
+name: Decepticon
+
+[ua]
+ua: codex_cli_rs/0.0.0 (Unknown 0; unknown) unknown
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/config/codex_chatgpt_handler.py#L54
+notes: Placeholder user agent Decepticon's LiteLLM handler sends to chatgpt[.]com/backend-api/codex when it runs on a ChatGPT subscription (originator codex_cli_rs). The real Codex CLI sends its version and OS. Override: CHATGPT_USER_AGENT. Visible only with TLS inspection
+
+[ua]
+ua: decepticon-http-sandbox/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon/backends/http_transport.py#L139
+notes: User agent of the HTTP client that sends every agent command to the Decepticon sandbox daemon (POST /execute, /execute_tmux and others on port 9999). Normally on a Docker bridge network; crosses your network only when the sandbox is remote
+
+[ua]
+ua: decepticon-roe/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon/passive_discovery.py#L40
+notes: User agent of Decepticon's passive subdomain discovery, which queries hxxps://crt.sh/?q=%.<root>&output=json when an engagement is created (passive_discovery.py:71). Sent to crt.sh, never to the target. Visible only with TLS inspection
+
+[ua]
+ua: decepticon-telemetry/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon/telemetry/exporter.py#L35
+notes: User agent of Decepticon's telemetry exporter on POST /v1/telemetry to its gateway. Visible only with TLS inspection
+
+[ua]
+ua: Decepticon/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/config/litellm.yaml#L622
+notes: User agent Decepticon's LiteLLM gateway sends to the Vercel AI Gateway for the vercel/anthropic/claude-haiku-4.5 model entry only. Visible only with TLS inspection
+
+[ua]
+ua: Mozilla/5.0 (compatible; Decepticon/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-20
+source: ThreatDefence review of the Decepticon source code
+source_url: https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon/tools/network/protocols.py#L84
+notes: Default user agent of Decepticon's http_recon helper. The helper is in the package but not bound to any agent at 6b15092d or v2.2.2, so expect it only from forks or plugins

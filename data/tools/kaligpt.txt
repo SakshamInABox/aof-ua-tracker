@@ -1,0 +1,24 @@
+# KaliGPT user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: kaligpt
+name: KaliGPT
+
+[ua]
+ua: HackerX WebRequestFramework/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the KaliGPT source code
+source_url: https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/agents/utils/tools/web_request_framework.py#L63
+notes: User agent of KaliGPT's web_request_analysis and get_raw_response tools, which the model calls against target URLs (any method and body, redirects followed; web_request_analysis grades security headers, cookies, CORS and caching). Set with setdefault, so a User-Agent the model passes in headers replaces it
+
+[ua]
+ua: LocalScraper/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the KaliGPT source code
+source_url: https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/agents/utils/tools/locals.py#L35
+notes: User agent of KaliGPT's get_local_server_content tool (GET, then page text extraction). Meant for local servers, callable with any URL. Short generic name: other scrapers may use it

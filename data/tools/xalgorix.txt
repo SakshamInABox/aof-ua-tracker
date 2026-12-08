@@ -1,0 +1,15 @@
+# Xalgorix user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: xalgorix
+name: Xalgorix
+
+[ua]
+ua: xalgorix-origin-calibration/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: ThreatDefence review of the Xalgorix source code
+source_url: https://github.com/xalgorix/xalgorix
+notes: Xalgorix request that calibrates its callback service, with the header X-Xalgorix-Origin-Calibration (internal/oob/server.go)

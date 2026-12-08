@@ -1,0 +1,42 @@
+# Nebula user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: nebula
+name: Nebula
+
+[ua]
+ua: nebula-chat
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: ThreatDefence review of the Nebula source code
+source_url: https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/terminal/transport.py#L357
+notes: User agent of Nebula's terminal client (nebula-chat) on every request to a remote Nebula core, with Origin, X-Nebula-CSRF and the nebula_device cookie once paired. HTTPS unless pairing allowed plain HTTP
+
+[ua]
+ua: Nebula-Terminal/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the Nebula source code
+source_url: https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/public_ip_update.py#L21
+notes: User agent of the public address check Nebula's Kali containers run at start and every 5 minutes from cron (GET hxxps://api.ipify[.]org, Accept: text/plain); visible where TLS is decrypted
+
+[ua]
+ua: Nebula/3 knowledge-source-fetcher
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the Nebula source code
+source_url: https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/knowledge.py#L504
+notes: User agent of the httpx client Nebula uses to fetch a web page an operator adds as project knowledge
+
+[ua]
+ua: Nebula/3 knowledge-source-renderer
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: ThreatDefence review of the Nebula source code
+source_url: https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/knowledge.py#L657
+notes: User agent of the headless Chromium context Nebula uses to render a web page an operator adds as project knowledge

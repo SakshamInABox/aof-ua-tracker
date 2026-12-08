@@ -1,0 +1,15 @@
+# prompt-packs user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: prompt-packs
+name: prompt-packs
+
+[ua]
+ua: vibe-pentest-deserialization-payload/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-21
+source: ThreatDefence review of the vibe-pentest source
+source_url: https://github.com/ok-helloworld/vibe-pentest/blob/0b80fbf18d48d30950097c9531d6e05737901b51/scripts/deserialization_payload.py#L125
+notes: User agent of vibe-pentest's scripts/deserialization_payload.py when it downloads the ysoserial ZIP into the skill's tools/ folder; seen in proxy logs of the host that runs the skill
