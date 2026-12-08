@@ -1,0 +1,18 @@
+# PentAGI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: pentagi
+name: PentAGI
+url: https://github.com/vxcontrol/pentagi
+
+[ua]
+ua: PentAGI/*
+example: PentAGI/1.0
+regex: ^PentAGI/[0-9.]+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Corelight, Detecting and hunting ARTEX (2026-11-25); PentAGI source backend/pkg/tools/searxng.go
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+notes: Default UA of PentAGI's search tools (SearXNG, EPSS, KEV and CVE lookups). Sent from the operator host to search and vulnerability data services.

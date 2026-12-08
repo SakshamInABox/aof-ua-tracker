@@ -535,7 +535,7 @@ regex: ^[Aa][Rr][Tt][Xx]([-_ /].*)?$
 generation: dynamic
 confidence: medium
 source: Community observation of artx-* User-Agents (2026-12-08); related ARTX artifacts reported by Eye Security (2026-11-12), CrowdStrike (2026-10-29) and MalwareMustDie (2026-11-17)
-notes: artx-* User-Agents seen by a contributor; no public report shows one yet. Consistent with ARTEX agents, which have used the ARTX short form in other artifacts: the X-ARTX-KEY web shell header, ARTX-AGENT and ARTX_PERSIST_OK markers, the artx5v working folder and artx* DNS callback subdomains. False-positive risk: ARTX is also the ticker of an unrelated crypto token.
+notes: artx-* User-Agents seen by a contributor, and Cypho publicly reported Mozilla/5.0 (compatible; artx-probe) on 2026-12-01. Consistent with ARTEX agents, which have used the ARTX short form in other artifacts: the X-ARTX-KEY web shell header, ARTX-AGENT and ARTX_PERSIST_OK markers, the artx5v working folder and artx* DNS callback subdomains. False-positive risk: ARTX is also the ticker of an unrelated crypto token.
 
 [ua]
 ua: *-i*
@@ -548,3 +548,312 @@ first_seen: 2026-11-25
 source: Wiz Research, Inside Agentic Offensive Frameworks: Intent IDs (2026-11-25); CSA research note (2026-11-27); community observation
 source_url: https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn
 notes: Intent ID pattern: i followed by a number, as in artex-verify-i8920, artex-i21861-canary or pentest-i804759, sometimes with no ARTEX name at all. ARTEX draws these from one database counter per installation that never resets by default, so the number rises over time across runs and targets but is rarely consecutive; a backward jump suggests a different installation. Cairn resets per project and zero-pads to three digits (i001), which this pattern does not match. Community observation (consistent with Wiz and CSA): the number climbed with timestamps, e.g. hundreds of IDs within a few hours. Heuristic, off by default on the site. The regex only matches when the -i<number> ID appears together with artex, artx, pentest, probe, verify or canary. The broad form [-_][Ii][0-9]{4,7}([^0-9]|$) also catches IDs with no keyword but is noisy: build IDs and base64 fragments match it.
+
+# Added from public vendor blogs (Terrace Networks, eSentire, Cypho, Previdian, Microsoft, Corelight, huntback, FBI).
+
+[ua]
+ua: ARTEX-Assessment/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-12-01
+source: Cypho, ARTEX AI pentest agents in the wild (2026-12-01)
+source_url: https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild
+notes: Sensor telemetry of ARTEX-named agents probing exposed Docker APIs. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; artx-probe)
+generation: dynamic
+confidence: high
+first_seen: 2026-12-01
+source: Cypho, ARTEX AI pentest agents in the wild (2026-12-01)
+source_url: https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild
+notes: Public confirmation of the ARTX short form in a User-Agent. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-ctrl-*
+example: artex-ctrl-
+regex: ^artex-ctrl-.*$
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: eSentire reports this as a UA substring; the suffix varies. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-pt-*
+example: artex-pt-
+regex: ^artex-pt-.*$
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: eSentire reports this as a UA substring; the suffix varies. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: ARTEX-Nuclei-Fingerprint/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-ro-probe/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-security-test/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; artex-fp/1.0)
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)
+generation: dynamic
+confidence: high
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; a-verify-i*)
+example: Mozilla/5.0 (compatible; a-verify-i4786)
+regex: ^Mozilla/5\.0 \(compatible; a-verify-i[0-9]+\)$
+generation: dynamic
+confidence: low
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Suspected ARTEX (eSentire). The i<number> is an ARTEX-style intent ID that changes per task.
+
+[ua]
+ua: Mozilla/5.0 (compatible; pathscan/1.0)
+generation: unknown
+confidence: low
+first_seen: 2026-12-02
+source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
+source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
+notes: Suspected ARTEX-related (eSentire). Generic tool name: confirm with other signals.
+
+[ua]
+ua: ARTEX-CVE2026-133968
+generation: dynamic
+confidence: high
+first_seen: 2026-11-26
+source: Previdian, Uncovering an ARTEX-linked offensive operation in the wild (2026-11-26)
+source_url: https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/
+notes: Seen against a MONAI Label honeypot; the agent named the UA after the CVE it was testing. Expect ARTEX-CVE<id> variants. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-recon/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-29
+source: Previdian, ARTEX traffic threat intelligence report (2026-11-29)
+source_url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+notes: Honeypot traffic against WebLogic, Langflow and Flowise (attempts only). Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: artex-doris
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): Apache Doris probe on port 8030. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: ARTEX-FastLane/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): Docker API probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; ARTEX-F5-FP)
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): F5 fingerprint probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; artex-probe/1.0)
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): LLM gateway /v1/models and /model/info sweep. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 (compatible; ARTEX-Recon)
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): MLflow experiment list probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: Mozilla/5.0 artex-bitbucket-probe
+generation: dynamic
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Sensor telemetry (Nov 3-23, 2026): Bitbucket REST API probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: MinIO (recon)
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Malformed GET to MinIO on port 9001 in ARTEX sensor traffic. Short self-label: match the whole value.
+
+[ua]
+ua: artex/*
+example: artex/0.3.16.1
+regex: ^artex/[0-9][0-9.]*$
+generation: unknown
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Version-style UA on Ollama model list and model pull requests. Looks like a build version (0.3.16.1), but no public ARTEX source shows where it is set.
+
+[ua]
+ua: artex-egress-probe/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-27
+source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27); ARTEX source server/egress_probe.go
+source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
+notes: Open-proxy egress test through an IP-echo service. Set in server/egress_probe.go of ARTEX builds; later builds replaced it with a random browser UA.
+
+[ua]
+ua: artex-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Corelight, Detecting and hunting ARTEX (2026-11-25); ARTEX source selfupdate/github.go
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+notes: Self-update client to the GitHub releases API, from the operator host. Fixed string in selfupdate/github.go; later builds use a random or configured UA.
+
+[ua]
+ua: artex-enrich/*
+example: artex-enrich/1.0
+regex: ^artex-enrich/.*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Microsoft Threat Intelligence, What defenders need to know about ARTEX (2026-11-25)
+source_url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+notes: Microsoft gives this as the default ARTEX enrichment UA pattern (short title-only GET to each new asset), and warns operators often change it.
+
+[ua]
+ua: norma/*
+example: norma/0.4
+regex: ^norma/.*$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+source: Microsoft Threat Intelligence, What defenders need to know about ARTEX (2026-11-25)
+source_url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+notes: Default of the norma web-fetch library ARTEX uses. Any norma-based agent sends it, not only ARTEX (Corelight).
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0 Safari/537.36
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-25
+source: Corelight, Detecting and hunting ARTEX (2026-11-25)
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+notes: Truncated Chrome UA with no AppleWebKit token, used by the ARTEX actor. Real Chrome never sends this form. Likely operator chosen.
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120
+generation: dynamic
+confidence: medium
+first_seen: 2026-11-21
+source: Corelight, Detecting and hunting ARTEX (2026-11-25); ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+notes: Truncated Chrome/120 UA used by the ARTEX actor. Real Chrome never sends this form. Likely operator chosen.
+
+[ua]
+ua: pentest-probe-readonly/1.0 (authorized read-only baseline)
+generation: dynamic
+confidence: high
+first_seen: 2026-10-25
+source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
+source_url: https://github.com/CipherCortex/artex-iocs
+notes: From a victim organisation's own public ARTEX incident report. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: pentest-probe-i*/1.0
+example: pentest-probe-i5938/1.0
+regex: ^pentest-probe-i[0-9]+/1\.0$
+generation: dynamic
+confidence: high
+first_seen: 2026-10-25
+source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
+source_url: https://github.com/CipherCortex/artex-iocs
+notes: From a victim organisation's own public ARTEX incident report. The i<number> is the ARTEX intent ID.
+
+[ua]
+ua: Mozilla/5.0 (compatible; authorized-pentest/*)
+example: Mozilla/5.0 (compatible; authorized-pentest/example-readonly)
+regex: ^Mozilla/5\.0 \(compatible; authorized-pentest/[^)]*\)$
+generation: dynamic
+confidence: high
+first_seen: 2026-10-25
+source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
+source_url: https://github.com/CipherCortex/artex-iocs
+notes: The agent put the victim organisation's name in the slot after authorized-pentest/; the published example is generalised so no victim is named. Self-labelled UA chosen at run time by the agent or operator; not a code default.
+
+[ua]
+ua: graph-worker/1.0
+generation: dynamic
+confidence: low
+first_seen: 2026-11-25
+source: huntback, ARTEX console intrusion analysis (2026-11-25)
+source_url: https://huntback.io/blog/ai-pentest-console-south-korean-university-global-admin
+notes: UA of Microsoft Graph scripts written during an ARTEX intrusion. Generic name: pair with other signals.
+
+[ua]
+ua: *authorized*
+example: artex-authorized-security-check
+regex: (?:[Aa]uthori[sz]ed|[Ss]ecurity[-_][Ss]can)
+heuristic: yes
+generation: dynamic
+confidence: low
+first_seen: 2026-12-05
+source: FBI PSA I-120526-PSA (2026-12-05)
+source_url: https://www.ic3.gov/PSA/2026/PSA261205
+notes: FBI: AI-enhanced attack tools may spoof UAs with copied domain names and friendly keywords such as authorized and security-scan. Heuristic, off by default: legitimate scanners use the same words.

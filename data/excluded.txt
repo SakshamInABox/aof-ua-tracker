@@ -162,3 +162,87 @@ ua: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) C
 reason: Low confidence in source: generic browser or legitimate client string (e.g. Claude Code, Boto3, ffuf). Context only, not a lookup indicator.
 source: ThreatDefence review of the CTF Agent source code
 source_url: https://github.com/verialabs/ctf-agent/blob/3366d569557c4fda3fd153040632de65e255396d/pull_challenges.py#L35
+
+[excluded]
+tool: artex
+ua: Mozilla/5.0
+reason: Bare truncated browser string seen in ARTEX activity; far too common to use alone.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+reason: Truncated browser string seen in ARTEX activity; common in other automation.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: Go-http-client/1.1
+reason: Go standard library default, sent by upstream ARTEX enrichment and most Go tools.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+reason: Fixed UA of the norma DuckDuckGo search backend; an ordinary Firefox string.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: aws-cli/1.46.1
+reason: AWS CLI version seen with ARTEX operator activity (on Linux 6.8.0-147-generic). Legitimate client: context only.
+source: Corelight, Detecting and hunting ARTEX (2026-11-25)
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+
+[excluded]
+tool: artex
+ua: Boto3/1.43.112
+reason: Boto3 version seen with ARTEX operator activity. Legitimate client: context only.
+source: Corelight, Detecting and hunting ARTEX (2026-11-25)
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+
+[excluded]
+tool: artex
+ua: Boto3/1.43.113
+reason: Boto3 version seen with ARTEX operator activity. Legitimate client: context only.
+source: Corelight, Detecting and hunting ARTEX (2026-11-25)
+source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
+
+[excluded]
+tool: artex
+ua: python-requests/2.34.2
+reason: Python requests default seen in ARTEX activity. Legitimate client: context only.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: curl/7.88.1
+reason: curl default seen in ARTEX activity. Legitimate client: context only.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: Python-urllib/3.12
+reason: Python urllib default seen in ARTEX activity. Legitimate client: context only.
+source: ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
+source_url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+
+[excluded]
+tool: artex
+ua: Python/3.14 aiohttp/3.14.3
+reason: aiohttp default seen with ARTEX-named agents (Cypho). Legitimate client: context only.
+source: Cypho, ARTEX AI pentest agents in the wild (2026-12-01)
+source_url: https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild
+
+[excluded]
+tool: artex
+ua: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101 Firefox/38.0
+reason: Neo-reGeorg tunnel default seen in an ARTEX intrusion (Eye Security). Generic and shared with other tooling.
+source: Eye Security, How we defended against an AI-driven attack (2026-11-29)
+source_url: https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/
