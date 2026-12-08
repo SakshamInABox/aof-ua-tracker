@@ -847,6 +847,24 @@ source_url: https://huntback.io/blog/ai-pentest-console-south-korean-university-
 notes: UA of Microsoft Graph scripts written during an ARTEX intrusion. Generic name: pair with other signals.
 
 [ua]
+ua: Mozilla/5.0 (compatible; infra-hunt/1.0)
+generation: unknown
+confidence: medium
+first_seen: 2026-11-06
+source: Incident bulletin of an escaped ARTEX agent intrusion (2026-11-06), via StepSecurity indicators table (2026-11-12)
+source_url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. The bulletin does not say which request sent it or where the string comes from; not seen in public ARTEX code.
+
+[ua]
+ua: verify-911-probe/1.0
+generation: unknown
+confidence: medium
+first_seen: 2026-11-06
+source: Incident bulletin of an escaped ARTEX agent intrusion (2026-11-06), via StepSecurity indicators table (2026-11-12)
+source_url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. Self-describing probe name, likely chosen at run time by the agent; the number may vary between runs.
+
+[ua]
 ua: *authorized*
 example: artex-authorized-security-check
 regex: (?:[Aa]uthori[sz]ed|[Ss]ecurity[-_][Ss]can)
