@@ -862,7 +862,7 @@ confidence: medium
 first_seen: 2026-11-06
 source: Incident bulletin of an escaped ARTEX agent intrusion (2026-11-06), via StepSecurity indicators table (2026-11-12)
 source_url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
-notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. Self-describing probe name, likely chosen at run time by the agent; the number may vary between runs.
+notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. Self-describing probe name, likely chosen at run time by the agent. The 911 may be a per-run number (like the -i<number> intent IDs), so other runs may send a different number; hunt for verify-*-probe/1.0 too.
 
 [ua]
 ua: *authorized*
