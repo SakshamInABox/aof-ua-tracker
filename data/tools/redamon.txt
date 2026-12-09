@@ -58,3 +58,21 @@ confidence: high
 source: RedAmon source (agentic/tradecraft/net.py:43)
 source_url: https://github.com/samugit83/redamon/blob/master/agentic/tradecraft/net.py
 notes: Module constant on Tradecraft lookup fetches. A caller-supplied User-Agent header overrides it.
+
+[ua]
+ua: Mozilla/5.0 (compatible; RedAmon/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-26
+source: Raven-Gt ai-agent-attack-signatures (IOC-471), checked in RedAmon source
+source_url: https://github.com/samugit83/redamon/blob/442debbf95ff6f4cace7f9f8e134780aa3eb7d60/recon/main_recon_modules/js_recon.py#L697
+notes: User agent of the JS recon module's reachability probe of each JS file on the target (line number moves between versions)
+
+[ua]
+ua: Mozilla/5.0 (X11; Linux x86_64) RedAmon/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
+source_url: https://github.com/samugit83/redamon/blob/442debbf95ff6f4cace7f9f8e134780aa3eb7d60/recon/helpers/resource_enum/kiterunner_helpers.py#L100
+notes: User agent of the Kiterunner API discovery helper (resource enumeration, off by default)

@@ -1,0 +1,26 @@
+# Strix user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: strix
+name: Strix
+url: https://github.com/usestrix/strix
+notes: Open-source AI pentest agent. Both branded strings were replaced on 2026-08-06 by git/2.43.0 and a Chrome 125 string, so they only identify older versions.
+
+[ua]
+ua: git/strix
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
+source_url: https://github.com/usestrix/strix/blob/5a76fab4aeca9e7b564cfa1f13f45c3f89d4f66e/strix/interface/utils.py#L460
+notes: Check of whether a target URL is a git repository (GET /info/refs?service=git-upload-pack), sent from the operator host. Versions from 2026-01-31 to 2026-08-06
+
+[ua]
+ua: strix
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-13
+source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
+source_url: https://github.com/usestrix/strix/commit/5449af2456df2f035a74f4c140e3166953726089
+notes: Added to replayed proxy requests that had no user agent. Versions from 2026-04-25 to 2026-08-06 only. Short word: match the whole value

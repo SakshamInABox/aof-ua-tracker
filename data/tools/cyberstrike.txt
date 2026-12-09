@@ -1,0 +1,17 @@
+# CyberStrike user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cyberstrike
+name: CyberStrike
+url: https://github.com/CyberStrikeus/CyberStrike
+notes: Not related to CyberStrikeAI. Its web fetch tool first sends a normal Chrome 143 string.
+
+[ua]
+ua: cyberstrike
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-13
+source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
+source_url: https://github.com/CyberStrikeus/CyberStrike/blob/32192b62c4126f7b90a094897aadfb15cf0d70b7/packages/cyberstrike/src/tool/webfetch.ts#L71
+notes: Exact user agent of the web fetch retry after a Cloudflare challenge (403, cf-mitigated: challenge) blocked the first try. Short word: match the whole value
