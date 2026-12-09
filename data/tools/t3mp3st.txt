@@ -1,0 +1,17 @@
+# T3MP3ST user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: t3mp3st
+name: T3MP3ST
+url: https://github.com/elder-plinius/T3MP3ST
+notes: Open-source framework that drives a local AI coding agent as an autonomous security tester. Most traffic goes through general tools; the JS analysis tool sets its own user agent.
+
+[ua]
+ua: Mozilla/5.0 (compatible; T3MP3ST-JS/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-26
+source: Raven-Gt ai-agent-attack-signatures (IOC-560), checked in T3MP3ST source
+source_url: https://github.com/elder-plinius/T3MP3ST/blob/main/src/arsenal/js-analyze.ts#L49
+notes: js_analyze fetches the target page and then each JS chunk its script tags reference

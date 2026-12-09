@@ -1,0 +1,16 @@
+# BugTraceAI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: bugtraceai
+name: BugTraceAI
+url: https://github.com/BugTraceAI/BugTraceAI-CLI
+
+[ua]
+ua: BugtraceAI/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
+source_url: https://github.com/BugTraceAI/BugTraceAI-CLI/blob/b96ccccf682b6e1ab0ff84fd7831a87bcce802be/bugtrace/tools/external.py#L453
+notes: Set on its nuclei scans, only when the scan carries custom headers or cookies; otherwise nuclei's own user agent is sent
