@@ -15,3 +15,13 @@ first_seen: 2026-11-13
 source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
 source_url: https://github.com/CyberStrikeus/CyberStrike/blob/32192b62c4126f7b90a094897aadfb15cf0d70b7/packages/cyberstrike/src/tool/webfetch.ts#L71
 notes: Exact user agent of the web fetch retry after a Cloudflare challenge (403, cf-mitigated: challenge) blocked the first try. Short word: match the whole value
+
+[ua]
+ua: cyberstrike/*
+regex: ^cyberstrike/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-14
+source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
+source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
+notes: cyberstrike/<version>, sent from the operator host to model providers (not Anthropic). Inherited from OpenCode like numasec/*. HTTPS: proxy logs with TLS inspection

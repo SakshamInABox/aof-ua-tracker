@@ -51,3 +51,12 @@ first_seen: 2026-11-13
 source: Elastic Security Labs
 source_url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
 notes: User agent CyberStrikeAI's webshell manager sends on every command, file and OS probe request to a planted webshell (internal/handler/webshell.go:799, webshell_probe.go:93)
+
+[ua]
+ua: AK47-HTTP-Probe/1.0
+generation: unknown
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Named HTTP probe that Arctic Wolf attributes to CyberStrikeAI in its agentic intrusions IOC table. Not shown in public source

@@ -50,3 +50,12 @@ first_seen: 2026-11-21
 source: ThreatDefence review of the HexStrike source code
 source_url: https://github.com/0x4m4/hexstrike-ai
 notes: User agent in the CVE exploit scripts HexStrike generates (hexstrike_server.py:7098)
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) HexStrike/7.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-14
+source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
+source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
+notes: Added by the angelosk/hexstrike-ai fork, not upstream HexStrike-AI. Reported as hard-coded in that fork

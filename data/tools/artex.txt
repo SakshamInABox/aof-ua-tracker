@@ -875,3 +875,96 @@ first_seen: 2026-12-05
 source: FBI PSA I-120526-PSA (2026-12-05)
 source_url: https://www.ic3.gov/PSA/2026/PSA261205
 notes: FBI: AI-enhanced attack tools may spoof UAs with copied domain names and friendly keywords such as authorized and security-scan. Heuristic, off by default: legitimate scanners use the same words.
+
+[ua]
+ua: PterodactylScan/2.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Custom scanner name in Arctic Wolf's ARTEX IOC table (intrusions Oct to Nov 2026). Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: EdgeFinger/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Service inventory and fingerprinting client in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: HTTPS-Evidence-Collector/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Evidence collection client in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: origin-probe-80/2.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Origin-service reconnaissance UA in Arctic Wolf's ARTEX IOC table; 80 is likely the probed port. Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: admin-probe/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Admin surface discovery UA in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: cloud-bucket-osint/1.0
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Cloud storage reconnaissance UA in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
+
+[ua]
+ua: c*-readonly-fp
+regex: ^c[0-9]+-readonly-fp$
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Task-specific fingerprinting marker in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
+
+[ua]
+ua: c*-gitprobe/1.0
+regex: ^c[0-9]+-gitprobe/1\.0$
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Git reconnaissance UA in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
+
+[ua]
+ua: c*-sweep
+regex: ^c[0-9]+-sweep$
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Reconnaissance sweep UA in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
+
+[ua]
+ua: pojun-enrich/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-14
+source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
+source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
+notes: Pojun (ARTEX fork) enrichment client, renamed from artex-enrich/1.0, like antifox-enrich/1.0. Reported as hard-coded in the Pojun repository
