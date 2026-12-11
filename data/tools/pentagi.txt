@@ -16,3 +16,12 @@ first_seen: 2026-11-25
 source: Corelight, Detecting and hunting ARTEX (2026-11-25); PentAGI source backend/pkg/tools/searxng.go
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
 notes: Default UA of PentAGI's search tools (SearXNG, EPSS, KEV and CVE lookups). Sent from the operator host to search and vulnerability data services.
+
+[ua]
+ua: BifrostBaseline/1.0
+generation: unknown
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Baseline measurement client that Arctic Wolf attributes to PentAGI in its agentic intrusions IOC table. Not shown in public source

@@ -1,0 +1,16 @@
+# Cairn user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cairn
+name: Cairn
+notes: Agentic offensive framework reported alongside ARTEX (Wiz intent-ID research). Its LLM client strings mimic legitimate coding assistants and are not listed.
+
+[ua]
+ua: PHP2Shell/1.0.0
+generation: unknown
+confidence: medium
+first_seen: 2026-12-02
+source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
+source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+notes: Named PHP security testing client that Arctic Wolf attributes to Cairn in its agentic intrusions IOC table. Not shown in public source
