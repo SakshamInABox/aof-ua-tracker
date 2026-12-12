@@ -968,3 +968,16 @@ first_seen: 2026-11-14
 source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: Pojun (ARTEX fork) enrichment client, renamed from artex-enrich/1.0, like antifox-enrich/1.0. Reported as hard-coded in the Pojun repository
+
+# Added 2026-12-12 from Infrawatch's NemesIIS report.
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+regex: ^Mozilla/5\.0 \(Windows NT 10\.0; Win64; x64\)$
+heuristic: yes
+generation: unknown
+confidence: low
+first_seen: 2026-12-11
+source: Infrawatch, ARTEX actor and US government servers (NemesIIS), 2026-12-11 (via CipherCortex artex-iocs)
+source_url: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+notes: Truncated browser string, exactly this with nothing after it, sent by the scripts that called the web shells in a NemesIIS (CVE-2026-142748) campaign that Infrawatch attributes to a Chinese-speaking actor using ARTEX or a fork. Heuristic, off by default: other scripts can send the same truncated string. Match exactly, not as a prefix.

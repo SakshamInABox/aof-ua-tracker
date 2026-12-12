@@ -1,0 +1,17 @@
+# Mergen user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: mergen
+name: Mergen
+url: https://github.com/TiaMEOWS/mergen
+notes: Agentic offensive-security harness (TUI and web) built on an OpenCode fork. Its model API and models.dev catalog calls use mergen/<version> strings from the operator host; those are not listed.
+
+[ua]
+ua: mergen
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-21
+source: ThreatDefence review of the Mergen source code; confirmed in the Mergen source
+source_url: https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72
+notes: Exact UA of the webfetch tool's retry when the first request (sent with a Chrome 143 string) gets a 403 with cf-mitigated: challenge. Target-facing. Upstream OpenCode sends opencode here.
