@@ -968,3 +968,16 @@ first_seen: 2026-11-14
 source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: Pojun (ARTEX fork) enrichment client, renamed from artex-enrich/1.0, like antifox-enrich/1.0. Reported as hard-coded in the Pojun repository
+
+# Added 2026-12-13 from ThreatDefence issue 120.
+
+[ua]
+ua: *artex-canary-*
+example: artex-canary-ku2wzzev
+regex: (^|\s)artex-canary-[a-z0-9]{8}$
+generation: dynamic
+confidence: medium
+first_seen: 2026-12-11
+source: ThreatDefence agentic-attack-detections issue 120 (first-hand CDN/WAF edge logs) and its ARTEX source-code-signals notes
+source_url: https://github.com/ThreatDefence/agentic-attack-detections/issues/120
+notes: Run-time canary label with a new 8-character lowercase alphanumeric suffix each run, sent on its own or appended to the end of a Chrome 131 Windows UA, against a public JSON API. Not a code default. Match the stable artex-canary- part, not one observed value. Single public report, so medium confidence.
