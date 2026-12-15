@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AOF User-Agent Tracker</title>
+<title>AOF User-Agent Tracker: ARTEX, RedAmon and AI pentest agent User-Agents</title>
 <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-<meta name="description" content="User-Agent strings seen from agentic offensive frameworks, with wildcards and regexes for lookups.">
+<meta name="description" content="Known User-Agent strings of agentic offensive frameworks (AOF) and AI pentest agents such as ARTEX and RedAmon, with regexes and exports for threat hunting.">
+<link rel="canonical" href="https://aof.s4.nz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AOF User-Agent Tracker">
+<meta property="og:title" content="AOF User-Agent Tracker">
+<meta property="og:description" content="Known User-Agent strings of AI pentest agents such as ARTEX and RedAmon, with regexes and exports for threat hunting.">
+<meta property="og:url" content="https://aof.s4.nz/">
+<meta property="og:image" content="https://aof.s4.nz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AOF User-Agent Tracker">
+<meta name="twitter:card" content="summary_large_image">
+<!--JSONLD-->
 <style>
   :root {
     --bg: #fafaf9; --surface: #ffffff; --ink: #18181b; --muted: #71717a; --faint: #a1a1aa;
@@ -144,7 +156,7 @@
       </button>
     </div>
   </header>
-  <p class="lede">User-Agent strings seen from agentic offensive frameworks (AOF) such as ARTEX and RedAmon. Most of these tools generate their UA at run time, so use this as a hunting aid rather than a blocklist.</p>
+  <p class="lede">User-Agent strings seen from agentic offensive frameworks (AOF) and AI pentest agents such as ARTEX and RedAmon. Most of these tools generate their UA at run time, so use this as a hunting aid rather than a blocklist.</p>
   <details class="about">
     <summary>How to read this</summary>
     <dl>
@@ -199,11 +211,11 @@
 
   <table>
     <thead><tr><th>User-Agent</th><th>Tool</th><th>Type</th><th></th></tr></thead>
-    <tbody id="rows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+    <tbody id="rows"><!--ROWS--><tr><td colspan="4" class="empty">Loading…</td></tr><!--/ROWS--></tbody>
   </table>
 
   <footer>
-    <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a><span id="updated"></span></div>
+    <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a><span id="updated"><!--UPDATED--></span></div>
     <div>Missing one? <a href="https://github.com/SakshamInABox/aof-ua-tracker/blob/main/CONTRIBUTING.md">Open a pull request</a>.</div>
   </footer>
 </main>

@@ -36,6 +36,8 @@ The full dataset is also published at `data/user-agents.json`, `data/user-agents
 index.html                 The whole site: HTML, CSS and JS inline, no dependencies
 data/tools/<tool-id>.txt   Source data: one plain text file per tool (edit these)
 scripts/build.py           Validates the data and generates data/user-agents.* (Python 3, standard library only)
+                           --site _site also writes the deployable page with the list as plain HTML, sitemap.xml and robots.txt
+og.png                     Link preview image
 .github/workflows/site.yml Validates pull requests; builds and deploys GitHub Pages on main
 CONTRIBUTING.md            How to add or correct a user agent
 ```

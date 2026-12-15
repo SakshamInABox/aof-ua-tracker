@@ -4,20 +4,29 @@
 Usage:
   python3 scripts/build.py           # validate, then write data/user-agents.{json,csv,txt}, exact.txt, regex.txt, heuristics.txt
   python3 scripts/build.py --check   # validate only (used by CI on pull requests)
+  python3 scripts/build.py --site _site   # also assemble the deployable site in _site/
+
+The --site build fills index.html with the list as plain HTML (for search engines
+and no-JS readers), adds Dataset structured data, sitemap.xml and robots.txt.
 
 Standard library only. See CONTRIBUTING.md for the file format.
 """
 import csv
 import datetime
+import html
 import io
 import json
 import pathlib
 import re
+import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 TOOLS_DIR = DATA / "tools"
+SITE_URL = "https://aof.s4.nz/"
+REPO_URL = "https://github.com/SakshamInABox/aof-ua-tracker"
+GEN_LABEL = {"hardcoded": "Hard-coded", "dynamic": "Dynamic", "unknown": "Unknown"}
 
 GENERATION = {
     "dynamic": "Chosen at run time by the agent, the operator, a random pool or a counter. Treat the string as one sample and prefer the regex.",
@@ -160,7 +169,76 @@ def slug(s):
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")[:60] or "ua"
 
 
-def main(check_only):
+def render_rows(out):
+    """Plain HTML rows matching the table the page script draws (heuristics stay hidden)."""
+    names = {t["id"]: t["name"] for t in out["tools"]}
+    e = lambda v: html.escape(str(v), quote=True)
+    rows = []
+    for u in out["user_agents"]:
+        if u["heuristic"]:
+            continue
+        ua = '<span class="star">*</span>'.join(e(p) for p in u["ua"].split("*")) if u["wildcard"] else e(u["ua"])
+        g = u["generation"] if u["generation"] in GEN_LABEL else "unknown"
+        gen = f'<span class="dot {g}"></span>{GEN_LABEL[g]}' + ('<span class="wc">wildcard</span>' if u["wildcard"] else "")
+        src = u["source_url"]
+        act = (f'<a href="{e(src)}" target="_blank" rel="noopener noreferrer">View source ↗</a>' if src
+               else '<span class="disabled">No source</span>')
+        rows.append(f'<tr class="row"><td class="ua">{ua}</td><td class="tool">{e(names.get(u["tool"], u["tool"]))}</td>'
+                    f'<td class="gen">{gen}</td><td class="act"><span class="acts">{act}</span></td></tr>')
+    return "\n".join(rows)
+
+
+def json_ld(out):
+    m = out["meta"]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "AOF User-Agent Tracker",
+        "description": ("User-Agent strings used by agentic offensive frameworks (AOF) and AI pentest agents such as "
+                        "ARTEX and RedAmon, tagged as hard-coded, dynamically generated or unknown, with a regex for each "
+                        "entry. For threat hunting in proxy, WAF, CDN and cloud audit logs."),
+        "url": SITE_URL,
+        "sameAs": REPO_URL,
+        "keywords": ["user agent", "IOC", "threat intelligence", "agentic offensive framework", "AI pentest agent",
+                     "ARTEX", "RedAmon", "threat hunting"],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": True,
+        "dateModified": m["updated"],
+        "variableMeasured": ["tool", "user agent", "regex", "generation", "confidence", "first seen", "source"],
+        "creator": {"@type": "Person", "name": "SakshamInABox", "url": "https://github.com/SakshamInABox"},
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE_URL + "data/user-agents.json"},
+            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE_URL + "data/user-agents.csv"},
+            {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": SITE_URL + "data/user-agents.txt"},
+        ],
+    }
+    body = json.dumps(data, indent=1, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def build_site(out, dest):
+    dest = pathlib.Path(dest)
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(DATA, dest / "data")
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    page = re.sub(r"<!--ROWS-->.*?<!--/ROWS-->", lambda _: render_rows(out), page, count=1, flags=re.S)
+    page = page.replace("<!--JSONLD-->", json_ld(out), 1)
+    page = page.replace("<!--UPDATED-->", " · updated " + out["meta"]["updated"], 1)
+    (dest / "index.html").write_text(page, encoding="utf-8")
+    for extra in ("og.png",):
+        if (ROOT / extra).exists():
+            shutil.copy(ROOT / extra, dest / extra)
+    (dest / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    (dest / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{SITE_URL}</loc><lastmod>{out["meta"]["updated"]}</lastmod></url>\n'
+        '</urlset>\n', encoding="utf-8")
+    print(f"Site written to {dest}")
+
+
+def main(check_only, site=None):
     tools, uas, seen = [], [], {}
     files = sorted(TOOLS_DIR.glob("*.txt"))
     if not files:
@@ -233,8 +311,14 @@ def main(check_only):
     (DATA / "exact.txt").write_text("".join(u["ua"] + "\n" for u in main_list if not u["wildcard"]), encoding="utf-8")
     (DATA / "regex.txt").write_text("".join(u["regex"] + "\n" for u in main_list), encoding="utf-8")
     (DATA / "heuristics.txt").write_text("".join(u["regex"] + "\n" for u in uas if u["heuristic"]), encoding="utf-8")
+    if site:
+        build_site(out, site)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main("--check" in sys.argv[1:]))
+    args = sys.argv[1:]
+    site = args[args.index("--site") + 1] if "--site" in args and args.index("--site") + 1 < len(args) else None
+    if "--site" in args and not site:
+        sys.exit("--site needs an output folder, e.g. --site _site")
+    sys.exit(main("--check" in args, site))
