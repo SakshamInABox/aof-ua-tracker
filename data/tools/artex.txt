@@ -198,6 +198,15 @@ source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framew
 notes: api-recon skill static harvester in upstream ARTEX (skills/api-recon/scripts/harvest_static.py:23)
 
 [ua]
+ua: Mozilla/5.0 (artex-recon)
+generation: unknown
+confidence: high
+first_seen: 2026-12-15
+source: Unit 42 (Palo Alto Networks)
+source_url: https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
+notes: Seen with the api-recon skill UAs in a CL-CRI-1331 (Inception extortion brand) intrusion. Not in the upstream api-recon scripts; whether it is a code default is not documented
+
+[ua]
 ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest
 generation: dynamic
 confidence: high
