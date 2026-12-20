@@ -990,3 +990,25 @@ first_seen: 2026-12-11
 source: ThreatDefence agentic-attack-detections issue 120 (first-hand CDN/WAF edge logs) and its ARTEX source-code-signals notes
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/issues/120
 notes: Run-time canary label with a new 8-character lowercase alphanumeric suffix each run, sent on its own or appended to the end of a Chrome 131 Windows UA, against a public JSON API. Not a code default. Match the stable artex-canary- part, not one observed value. Single public report, so medium confidence.
+
+[ua]
+ua: artx-*probe
+example: artx-100probe
+regex: ^artx-[0-9]+probe$
+generation: dynamic
+confidence: high
+first_seen: 2026-12-18
+source: Amazon Threat Intelligence (AWS CIRT)
+source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
+notes: AWS lists artx-<N>probe as an HTTP user agent from ARTEX intrusions in AWS customer environments since Aug 2026, seen in ALB, CloudFront and web server logs. N is a number (the ARTEX intent ID); AWS gives the pattern only, so the example value is illustrative. Chosen at run time, not in the public ARTEX code.
+
+[ua]
+ua: artex-i*-canary
+example: artex-i21861-canary
+regex: ^artex-i[0-9]+-canary$
+generation: dynamic
+confidence: high
+first_seen: 2026-11-09
+source: Amazon Threat Intelligence (AWS CIRT); Datadog Security Labs
+source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
+notes: AWS (2026-12-18) lists artex-i<N>-canary as a user agent pattern from ARTEX intrusions in AWS customer environments, generalising the single value artex-i21861-canary that Datadog reported on 2026-11-09. N is the per-install ARTEX intent ID, so match the pattern rather than one number.
