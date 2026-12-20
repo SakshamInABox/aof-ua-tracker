@@ -76,3 +76,30 @@ first_seen: 2026-11-13
 source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
 source_url: https://github.com/samugit83/redamon/blob/442debbf95ff6f4cace7f9f8e134780aa3eb7d60/recon/helpers/resource_enum/kiterunner_helpers.py#L100
 notes: User agent of the Kiterunner API discovery helper (resource enumeration, off by default)
+
+[ua]
+ua: RedAmon-WorkspaceImport/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-03
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/agentic/workspace_import/fetch.py#L36
+notes: Workspace import fetcher (agentic/workspace_import), sent on every redirect hop when RedAmon pulls a workspace from a URL, with a GitHub token on GitHub URLs. Operator-side fetch, usually not target-facing.
+
+[ua]
+ua: RedAmon-JsRecon
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-03
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/recon/helpers/js_recon/validators.py#L122
+notes: Bare form, distinct from Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0). JS recon validates GitHub tokens it finds in a target's JavaScript with GET hxxps://api.github[.]com/user, so the request reaches GitHub with the leaked token, not the target.
+
+[ua]
+ua: rEdAm0n1337XsS
+generation: dynamic
+confidence: medium
+first_seen: 2026-04-18
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/agentic/prompts/xss_prompts.py#L156
+notes: XSS canary the agent's XSS prompt tells the model to inject into every parameter, including as the whole User-Agent header via curl. The model decides whether to use it, so it can also show up in query strings, POST bodies, Referer and cookies: hunt for the string in every field.
