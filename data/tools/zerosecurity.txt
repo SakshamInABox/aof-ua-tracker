@@ -31,3 +31,61 @@ first_seen: 2026-11-25
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/utils/update-check.ts#L175
 notes: 0security daily release check to api.github[.]com/repos/0sec-labs/0security/releases/latest
+
+[ua]
+ua: 0security-webhook/*
+example: 0security-webhook/0.49.0
+regex: ^0security-webhook/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-12
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/web/outbound-webhook-delivery.ts#L84
+notes: 0security server mode delivering signed event webhooks to an operator-configured URL; the version is the 0security release.
+
+[ua]
+ua: 0security-siem-push
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-12
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/enterprise/src/siem/connectors.ts#L24
+notes: 0security enterprise build pushing findings and audit events to an operator-configured SIEM connector.
+
+[ua]
+ua: 0security-policy-client
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-30
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/central-policy/resolve.ts#L101
+notes: 0security CLI fetching its central policy from an operator-configured policy server.
+
+[ua]
+ua: 0security-dataset-fetch
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-08
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/dataset-remote.ts#L182
+notes: 0security red-team engine downloading remote prompt and attack datasets (Hugging Face files and rows, image sets, or any dataset URL the operator gives).
+
+[ua]
+ua: 0security-prompt-source
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-12
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/prompt-sources.ts#L165
+notes: 0security red-team engine fetching a remote prompt source for LLM red-team runs.
+
+[ua]
+ua: 0security/*
+example: 0security/0.49.0
+regex: ^0security/([0-9][0-9A-Za-z.+-]*|unknown)$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-14
+source: 0security source code
+source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/telemetry/analytics-pipeline.ts#L1111
+notes: 0security usage telemetry batches posted to a PostHog analytics host (opt-out); the version is the 0security release, or the literal word unknown when the build has none. Seen at the telemetry destination, not at targets.
