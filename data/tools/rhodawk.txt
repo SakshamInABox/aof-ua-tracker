@@ -1,0 +1,37 @@
+# RhodawkAI Bounty Hunter user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: rhodawk
+name: RhodawkAI Bounty Hunter
+url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter
+notes: Terminal bug bounty agent that runs recon, scanning and reporting with an LLM. Intended for authorized programs.
+
+[ua]
+ua: rhodawk-bounty-hunter/*
+example: rhodawk-bounty-hunter/port_scanner
+regex: ^rhodawk-bounty-hunter/[0-9A-Za-z._-]+( scope-compiler)?$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Review of the RhodawkAI Bounty Hunter source code
+source_url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter/blob/ecae7a13a9fa82436251945d92ea1d08fc6e2413/rhodawk/tools/port_scanner.py#L32
+notes: The suffix names the component: port_scanner, crlf_scanner, cors_scanner, nosqli_scanner, dom_xss_harness, llm_redteam, poc_bundler and verifier. breach_checker, 2.1 and 2.2 scope-compiler go to third-party services from the operator host, not to targets.
+
+[ua]
+ua: rhodawk-openapi-ingest/1.0 (+authorized recon)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-10
+source: Review of the RhodawkAI Bounty Hunter source code
+source_url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter/blob/ecae7a13a9fa82436251945d92ea1d08fc6e2413/rhodawk/tools/openapi_ingest.py#L533
+notes: Fetches OpenAPI or Swagger descriptions from the target. Can be overridden with an explicit header.
+
+[ua]
+ua: rhodawk-credentials/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Review of the RhodawkAI Bounty Hunter source code
+source_url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter/blob/ecae7a13a9fa82436251945d92ea1d08fc6e2413/rhodawk/tools/credentials.py#L757
+notes: Checks the operator's HackerOne API credentials. Seen at HackerOne, not at targets.

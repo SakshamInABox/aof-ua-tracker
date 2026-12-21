@@ -1,0 +1,26 @@
+# Yedogu user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: yedogu
+name: Yedogu
+url: https://github.com/Yedogu/Yedogu
+notes: Terminal AI harness for offensive security and reverse engineering.
+
+[ua]
+ua: YEDOGU-Security-Harness/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-24
+source: Review of the Yedogu source code
+source_url: https://github.com/Yedogu/Yedogu/blob/bcf0c81c7b11ff3cf7c57ae99b71ab2496f1b1e4/src/tools/httpForge.ts#L58
+notes: Default of the HTTP request tool the agent uses against targets. The agent can override it per request.
+
+[ua]
+ua: YEDOGU (https://github.com/yedogu, 1.0.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-24
+source: Review of the Yedogu source code
+source_url: https://github.com/Yedogu/Yedogu/blob/bcf0c81c7b11ff3cf7c57ae99b71ab2496f1b1e4/src/channels/discord.ts#L67
+notes: Discord channel integration. Seen at the Discord API, not at targets.
