@@ -16,7 +16,7 @@ confidence: high
 first_seen: 2026-11-25
 source: Review of the RhodawkAI Bounty Hunter source code
 source_url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter/blob/ecae7a13a9fa82436251945d92ea1d08fc6e2413/rhodawk/tools/port_scanner.py#L32
-notes: The suffix names the component: port_scanner, crlf_scanner, cors_scanner, nosqli_scanner, dom_xss_harness, llm_redteam, poc_bundler and verifier. breach_checker, 2.1 and 2.2 scope-compiler go to third-party services from the operator host, not to targets.
+notes: The suffix names the component. port_scanner, crlf_scanner, cors_scanner, nosqli_scanner, dom_xss_harness, llm_redteam, poc_bundler and verifier are sent to targets. Targets may not see breach_checker, 2.1 or 2.2 scope-compiler. breach_checker is sent to Pwned Passwords and the other two to HackerOne, so look for them in those services' logs or in egress logs from the operator host.
 
 [ua]
 ua: rhodawk-openapi-ingest/1.0 (+authorized recon)
@@ -34,4 +34,4 @@ confidence: high
 first_seen: 2026-11-25
 source: Review of the RhodawkAI Bounty Hunter source code
 source_url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter/blob/ecae7a13a9fa82436251945d92ea1d08fc6e2413/rhodawk/tools/credentials.py#L757
-notes: Checks the operator's HackerOne API credentials. Seen at HackerOne, not at targets.
+notes: Targets may not see this user agent. It is sent to the HackerOne API, so look for it in that service's logs or in egress logs from the operator host. Checks the operator's HackerOne API credentials.

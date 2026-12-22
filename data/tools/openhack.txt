@@ -21,4 +21,4 @@ confidence: medium
 first_seen: 2026-08-21
 source: ThreatDefence review of the OpenHack source code
 source_url: https://github.com/openhackai/OpenHack/blob/8fdfdddffa1f493d21e3e6dd98d911e7c531b84b/openhack/agents/llm.py#L92
-notes: Exact user agent the OpenHack v0.x agent sends on its model list call to api.openhack[.]com/v1/models, collector polls to oob.openhack[.]com, ChatGPT token calls to auth.openai[.]com and the models[.]dev catalog fetch. Short, so match it exactly, not as a substring
+notes: Targets may not see this user agent. It is sent to OpenHack, OpenAI and models[.]dev services, so look for it in those services' logs or in egress logs from the operator host. Exact user agent the OpenHack v0.x agent sends on its model list call to api.openhack[.]com/v1/models, collector polls to oob.openhack[.]com, ChatGPT token calls to auth.openai[.]com and the models[.]dev catalog fetch. Short, so match it exactly, not as a substring

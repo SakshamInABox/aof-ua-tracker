@@ -24,4 +24,4 @@ confidence: medium
 first_seen: 2026-11-14
 source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
-notes: cyberstrike/<version>, sent from the operator host to model providers (not Anthropic). Inherited from OpenCode like numasec/*. HTTPS: proxy logs with TLS inspection
+notes: Targets may not see this user agent. It is sent to model providers, so look for it in model provider or gateway logs, or in egress logs from the operator host. cyberstrike/<version>, sent from the operator host to model providers (not Anthropic). Inherited from OpenCode like numasec/*. HTTPS: proxy logs with TLS inspection

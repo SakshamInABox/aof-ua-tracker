@@ -23,4 +23,4 @@ confidence: high
 first_seen: 2026-11-24
 source: Review of the Yedogu source code
 source_url: https://github.com/Yedogu/Yedogu/blob/bcf0c81c7b11ff3cf7c57ae99b71ab2496f1b1e4/src/channels/discord.ts#L67
-notes: Discord channel integration. Seen at the Discord API, not at targets.
+notes: Targets may not see this user agent. It is sent to the Discord API, so look for it in that service's logs or in egress logs from the operator host. Discord channel integration.

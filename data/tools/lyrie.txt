@@ -45,7 +45,7 @@ confidence: high
 first_seen: 2026-04-27
 source: Review of the Lyrie source code
 source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/pentest/threat-intel/client.ts#L69
-notes: Threat intelligence feed client. Seen at the feed host, not at targets.
+notes: Targets may not see this user agent. It is sent to Lyrie's threat feed, FIRST EPSS and OSV, so look for it in those services' logs or in egress logs from the operator host. Threat intelligence client.
 
 [ua]
 ua: Lyrie-ThreatFeed/0.8.0 (https://lyrie.ai)
@@ -54,7 +54,7 @@ confidence: high
 first_seen: 2026-05-01
 source: Review of the Lyrie source code
 source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/tools/threat-feed.ts#L125
-notes: Advisory feed download. Seen at the feed host, not at targets.
+notes: Targets may not see this user agent. It is sent to Lyrie's advisory feed, so look for it in the feed host's logs or in egress logs from the operator host. Advisory feed download.
 
 [ua]
 ua: lyrie-agent/0.3.3 (https://lyrie.ai)
@@ -63,4 +63,4 @@ confidence: high
 first_seen: 2026-04-27
 source: Review of the Lyrie source code
 source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/backends/modal.ts#L162
-notes: Calls to the Modal and Daytona sandbox APIs from the operator host, not to targets.
+notes: Targets may not see this user agent. It is sent to the Modal and Daytona sandbox APIs, so look for it in those providers' logs or in egress logs from the operator host. Remote sandbox backend calls.
