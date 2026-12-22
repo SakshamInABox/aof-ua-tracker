@@ -1,0 +1,66 @@
+# Lyrie user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: lyrie
+name: Lyrie
+url: https://github.com/overthetopseo/lyrie-agent
+notes: Open-source autonomous security agent with pentest features. Also used defensively, so a match alone does not show malicious intent.
+
+[ua]
+ua: Lyrie/*
+example: Lyrie/1.0.7
+regex: ^Lyrie/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-12
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/omega-suite/omega/cli.py#L423
+notes: Sent to targets by the omega scanner: reachability check, sensitive path probes such as /.env and /.git/config, and fingerprinting. The version follows the package. Lyrie/1.0 is also used for the DuckDuckGo search fallback.
+
+[ua]
+ua: Mozilla/5.0 (compatible; LyrieAgent/0.1; +https://lyrie.ai)
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-16
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/tools/tool-executor.ts#L512
+notes: Default of the agent's URL fetch tool and its DuckDuckGo search fallback.
+
+[ua]
+ua: Mozilla/5.0 Lyrie/1.2 (+https://lyrie.ai)
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-04
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/tools/web/web-fetch.ts#L82
+notes: Default of the WebFetch class.
+
+[ua]
+ua: LyrieAgent/*
+example: LyrieAgent/lyrie-threat-intel-1.0.0 (+https://lyrie.ai)
+regex: ^LyrieAgent/[0-9A-Za-z.-]+( \(\+https://lyrie\.ai\))?$
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-27
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/pentest/threat-intel/client.ts#L69
+notes: Targets may not see this user agent. It is sent to Lyrie's threat feed, FIRST EPSS and OSV, so look for it in those services' logs or in egress logs from the operator host. Threat intelligence client.
+
+[ua]
+ua: Lyrie-ThreatFeed/0.8.0 (https://lyrie.ai)
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-01
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/tools/threat-feed.ts#L125
+notes: Targets may not see this user agent. It is sent to Lyrie's advisory feed, so look for it in the feed host's logs or in egress logs from the operator host. Advisory feed download.
+
+[ua]
+ua: lyrie-agent/0.3.3 (https://lyrie.ai)
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-27
+source: Review of the Lyrie source code
+source_url: https://github.com/overthetopseo/lyrie-agent/blob/96048f6727c01760850e5ef5e1526c8cb9061db8/packages/core/src/backends/modal.ts#L162
+notes: Targets may not see this user agent. It is sent to the Modal and Daytona sandbox APIs, so look for it in those providers' logs or in egress logs from the operator host. Remote sandbox backend calls.

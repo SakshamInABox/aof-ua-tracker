@@ -15,7 +15,7 @@ confidence: high
 first_seen: 2026-11-25
 source: Corelight, Detecting and hunting ARTEX (2026-11-25); PentAGI source backend/pkg/tools/searxng.go
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
-notes: Default UA of PentAGI's search tools (SearXNG, EPSS, KEV and CVE lookups). Sent from the operator host to search and vulnerability data services.
+notes: Targets may not see this user agent. It is sent to search and vulnerability data services, so look for it in those services' logs or in egress logs from the operator host. Default UA of PentAGI's search tools (SearXNG, EPSS, KEV and CVE lookups). Sent from the operator host to search and vulnerability data services.
 
 [ua]
 ua: BifrostBaseline/1.0

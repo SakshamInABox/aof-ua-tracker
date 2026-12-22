@@ -12,7 +12,7 @@ confidence: medium
 first_seen: 2026-11-12
 source: ThreatDefence review of the Agentic Bug Hunter source code
 source_url: https://github.com/awarexone/Agentic-Bug-Hunter/blob/82f4512ec432765297c36e6b3ef7dc3fe5a58be2/bughunter/mcp/hackerone-mcp/server.py#L74
-notes: User agent of its HackerOne MCP server's GraphQL requests to hackerone[.]com; seen only from the operator host
+notes: Targets may not see this user agent. It is sent to the HackerOne API, so look for it in that service's logs or in egress logs from the operator host. User agent of its HackerOne MCP server's GraphQL requests to hackerone[.]com; seen only from the operator host
 
 [ua]
 ua: agentic-bug-hunter/breach_checker
@@ -21,7 +21,7 @@ confidence: high
 first_seen: 2026-11-12
 source: ThreatDefence review of the Agentic Bug Hunter source code
 source_url: https://github.com/awarexone/Agentic-Bug-Hunter/blob/82f4512ec432765297c36e6b3ef7dc3fe5a58be2/bughunter/tools/breach_checker.py#L32
-notes: User agent of its HIBP check of candidate spray passwords, sent to api.pwnedpasswords[.]com/range/ with Add-Padding: true; seen only from the operator host
+notes: Targets may not see this user agent. It is sent to Pwned Passwords, so look for it in that service's logs or in egress logs from the operator host. User agent of its HIBP check of candidate spray passwords, sent to api.pwnedpasswords[.]com/range/ with Add-Padding: true; seen only from the operator host
 
 [ua]
 ua: agentic-bug-hunter/cors_scanner

@@ -24,4 +24,4 @@ confidence: high
 first_seen: 2026-04-14
 source: Review of the Xalgorix source code
 source_url: https://github.com/xalgorix/xalgorix/blob/00f10b5c0abaa5d21d3053ef0b72828c28b454ca/cmd/xalgorix/main.go#L1018
-notes: Update check: GET hxxps://api.github[.]com/repos/xalgorix/xalgorix/releases/latest, falling back to the tags API. The version is the build version without its leading v, or dev for a local build. Reaches GitHub from the operator host, not the target.
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check: GET hxxps://api.github[.]com/repos/xalgorix/xalgorix/releases/latest, falling back to the tags API. The version is the build version without its leading v, or dev for a local build. Reaches GitHub from the operator host, not the target.

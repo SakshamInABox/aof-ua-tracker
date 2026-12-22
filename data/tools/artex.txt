@@ -22,7 +22,7 @@ confidence: high
 first_seen: 2026-11-21
 source: ThreatDefence review of the AntiFox source code
 source_url: https://github.com/AntiFox-AI/antifox
-notes: AntiFox self-update client to the GitHub API for AntiFox-AI/antifox releases (selfupdate/github.go:17)
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. AntiFox self-update client to the GitHub API for AntiFox-AI/antifox releases (selfupdate/github.go:17)
 
 [ua]
 ua: artex-agent
@@ -112,7 +112,7 @@ confidence: high
 first_seen: 2026-11-21
 source: ThreatDefence review of the ARTEX source code
 source_url: https://github.com/BaaRai/ARTEX
-notes: Console update check to api.github[.]com, opt-in, at most once a day (server/update_check.go:69)
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Console update check to api.github[.]com, opt-in, at most once a day (server/update_check.go:69)
 
 [ua]
 ua: artex-verify-i*
@@ -773,7 +773,7 @@ confidence: high
 first_seen: 2026-11-25
 source: Corelight, Detecting and hunting ARTEX (2026-11-25); ARTEX source selfupdate/github.go
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
-notes: Self-update client to the GitHub releases API, from the operator host. Fixed string in selfupdate/github.go; later builds use a random or configured UA.
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client to the GitHub releases API, from the operator host. Fixed string in selfupdate/github.go; later builds use a random or configured UA.
 
 [ua]
 ua: artex-enrich/*
@@ -1012,3 +1012,12 @@ first_seen: 2026-11-09
 source: Amazon Threat Intelligence (AWS CIRT); Datadog Security Labs
 source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: AWS (2026-12-18) lists artex-i<N>-canary as a user agent pattern from ARTEX intrusions in AWS customer environments, generalising the single value artex-i21861-canary that Datadog reported on 2026-11-09. N is the per-install ARTEX intent ID, so match the pattern rather than one number.
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit
+generation: dynamic
+confidence: high
+first_seen: 2026-10-30
+source: Unit 42, activity using ARTEX agentic AI (2026-10-30)
+source_url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt
+notes: Listed by Unit 42 as a self-describing user agent in ARTEX web and identity-provider probing. Treated as a run-time self-label; Unit 42 does not say where the string is set.

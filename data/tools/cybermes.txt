@@ -31,7 +31,7 @@ confidence: high
 first_seen: 2026-11-16
 source: ThreatDefence review of the Cybermes source code
 source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/npm/src/utils/updater.js#L40
-notes: Prefix of the npm launcher's update check user agent (cybermes-mcp-updater/<version>, GET hxxps://registry.npmjs[.]org/cybermes-mcp/latest at most once a day; npm/src/utils/updater.js:35-40). HTTPS: visible only with TLS inspection
+notes: Targets may not see this user agent. It is sent to the npm registry, so look for it in that service's logs or in egress logs from the operator host. Prefix of the npm launcher's update check user agent (cybermes-mcp-updater/<version>, GET hxxps://registry.npmjs[.]org/cybermes-mcp/latest at most once a day; npm/src/utils/updater.js:35-40). HTTPS: visible only with TLS inspection
 
 [ua]
 ua: Cybermes-Security-Auditor/1.0
@@ -76,4 +76,4 @@ confidence: high
 first_seen: 2026-11-16
 source: ThreatDefence review of the Cybermes source code
 source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/subdomain/subdomain.go#L183
-notes: User agent of the cybermes_subdomain_discovery MCP tool's query to hxxps://crt.sh/?q=%25.<domain>&output=json when subfinder is missing or fails (pkg/subdomain/subdomain.go:170,183). HTTPS: visible only with TLS inspection
+notes: Targets may not see this user agent. It is sent to crt.sh, so look for it in that service's logs or in egress logs from the operator host. User agent of the cybermes_subdomain_discovery MCP tool's query to hxxps://crt.sh/?q=%25.<domain>&output=json when subfinder is missing or fails (pkg/subdomain/subdomain.go:170,183). HTTPS: visible only with TLS inspection

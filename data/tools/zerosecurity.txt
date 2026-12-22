@@ -12,7 +12,7 @@ confidence: medium
 first_seen: 2026-11-25
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/state/device-auth.ts#L758
-notes: 0security Kimi device sign-in, with X-Msh-Platform: 0security
+notes: Targets may not see this user agent. It is sent to the Kimi sign-in service, so look for it in that service's logs or in egress logs from the operator host. 0security Kimi device sign-in, with X-Msh-Platform: 0security
 
 [ua]
 ua: 0security-audit-sink
@@ -21,7 +21,7 @@ confidence: high
 first_seen: 2026-11-25
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/engine/src/storage/audit-sink.ts#L126
-notes: 0security server mode forwarding its audit log to an operator-configured sink
+notes: Targets may not see this user agent. It is sent to the operator's own audit log sink, so look for it in the operator's own server logs or in egress logs from the operator host. 0security server mode forwarding its audit log to an operator-configured sink
 
 [ua]
 ua: @0/cli/update-check
@@ -30,7 +30,7 @@ confidence: high
 first_seen: 2026-11-25
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/utils/update-check.ts#L175
-notes: 0security daily release check to api.github[.]com/repos/0sec-labs/0security/releases/latest
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. 0security daily release check to api.github[.]com/repos/0sec-labs/0security/releases/latest
 
 [ua]
 ua: 0security-webhook/*
@@ -41,7 +41,7 @@ confidence: high
 first_seen: 2026-12-12
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/web/outbound-webhook-delivery.ts#L84
-notes: 0security server mode delivering signed event webhooks to an operator-configured URL; the version is the 0security release.
+notes: Targets may not see this user agent. It is sent to the operator's own webhook URL, so look for it in the operator's own server logs or in egress logs from the operator host. 0security server mode delivering signed event webhooks to an operator-configured URL; the version is the 0security release.
 
 [ua]
 ua: 0security-siem-push
@@ -50,7 +50,7 @@ confidence: high
 first_seen: 2026-12-12
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/enterprise/src/siem/connectors.ts#L24
-notes: 0security enterprise build pushing findings and audit events to an operator-configured SIEM connector.
+notes: Targets may not see this user agent. It is sent to the operator's own SIEM, so look for it in the operator's own server logs or in egress logs from the operator host. 0security enterprise build pushing findings and audit events to an operator-configured SIEM connector.
 
 [ua]
 ua: 0security-policy-client
@@ -59,7 +59,7 @@ confidence: high
 first_seen: 2026-11-30
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/central-policy/resolve.ts#L101
-notes: 0security CLI fetching its central policy from an operator-configured policy server.
+notes: Targets may not see this user agent. It is sent to the operator's own policy server, so look for it in the operator's own server logs or in egress logs from the operator host. 0security CLI fetching its central policy from an operator-configured policy server.
 
 [ua]
 ua: 0security-dataset-fetch
@@ -68,7 +68,7 @@ confidence: high
 first_seen: 2026-12-08
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/dataset-remote.ts#L182
-notes: 0security red-team engine downloading remote prompt and attack datasets (Hugging Face files and rows, image sets, or any dataset URL the operator gives).
+notes: Targets may not see this user agent. It is sent to Hugging Face or another dataset host, so look for it in that host's logs or in egress logs from the operator host. 0security red-team engine downloading remote prompt and attack datasets (Hugging Face files and rows, image sets, or any dataset URL the operator gives).
 
 [ua]
 ua: 0security-prompt-source
@@ -77,7 +77,7 @@ confidence: high
 first_seen: 2026-12-12
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/prompt-sources.ts#L165
-notes: 0security red-team engine fetching a remote prompt source for LLM red-team runs.
+notes: Targets may not see this user agent. It is sent to a remote prompt host, so look for it in that host's logs or in egress logs from the operator host. 0security red-team engine fetching a remote prompt source for LLM red-team runs.
 
 [ua]
 ua: 0security/*
@@ -88,4 +88,4 @@ confidence: medium
 first_seen: 2026-11-14
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/telemetry/analytics-pipeline.ts#L1111
-notes: 0security usage telemetry batches posted to a PostHog analytics host (opt-out); the version is the 0security release, or the literal word unknown when the build has none. Seen at the telemetry destination, not at targets.
+notes: Targets may not see this user agent. It is sent to a PostHog telemetry host, so look for it in that service's logs or in egress logs from the operator host. 0security usage telemetry batches posted to a PostHog analytics host (opt-out); the version is the 0security release, or the literal word unknown when the build has none.

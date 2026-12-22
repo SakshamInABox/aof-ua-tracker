@@ -12,7 +12,7 @@ confidence: high
 first_seen: 2026-11-20
 source: ThreatDefence review of the Mitsu source code
 source_url: https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/tui/updates.py#L186
-notes: User agent of Mitsu's update check, GET hxxps://pypi[.]org/pypi/mitsu/json when the operator opens the update panel of a PyPI install (tui/updates.py:16,186). HTTPS: visible only with TLS inspection
+notes: Targets may not see this user agent. It is sent to PyPI, so look for it in that service's logs or in egress logs from the operator host. User agent of Mitsu's update check, GET hxxps://pypi[.]org/pypi/mitsu/json when the operator opens the update panel of a PyPI install (tui/updates.py:16,186). HTTPS: visible only with TLS inspection
 
 [ua]
 ua: Mitsu/0.1 (terminal assistant; public search)

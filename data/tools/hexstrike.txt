@@ -59,3 +59,14 @@ first_seen: 2026-11-14
 source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: Added by the angelosk/hexstrike-ai fork, not upstream HexStrike-AI. Reported as hard-coded in that fork
+
+[ua]
+ua: HexStrike-Defensive-Auditor/*
+example: HexStrike-Defensive-Auditor/3.2
+regex: ^HexStrike-Defensive-Auditor/[0-9.]+$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-27
+source: Review of the NullAI-HexStrike-AI-Terminal source code
+source_url: https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal/blob/7f78ab9c79ff55f13bffe9c560e00f3338045db0/backend/main.py#L749
+notes: Third-party HexStrike build, not upstream HexStrike-AI. Sent to the target by its HTTP fingerprint API (one GET, no redirects).
