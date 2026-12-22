@@ -264,12 +264,12 @@ notes: Self-describing user agent Wiz saw among more than 15 strings across vict
 
 [ua]
 ua: scopeweaver
-generation: unknown
+generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
 source: ExtraHop
 source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
-notes: Renamed ARTEX build (ScopeWeaver) Renamed ARTEX fork; whether this is a code default is not documented.
+notes: Targets may not see this user agent. It is sent to the operator's model provider (LLM API), so look for it in model provider or gateway logs, or in egress logs from the operator host. Renamed ARTEX fork (ScopeWeaver). Confirmed in its source as the default user agent for model API requests (github[.]com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/agent/provider.go#L465). Proofpoint Emerging Threats also matches it as a substring in outbound HTTP (2026-12-21)
 
 # Added 2026-12-08: community-submitted ARTEX strings (identifiers generalised) and family patterns.
 [ua]
@@ -1021,3 +1021,30 @@ first_seen: 2026-10-30
 source: Unit 42, activity using ARTEX agentic AI (2026-10-30)
 source_url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt
 notes: Listed by Unit 42 as a self-describing user agent in ARTEX web and identity-provider probing. Treated as a run-time self-label; Unit 42 does not say where the string is set.
+
+[ua]
+ua: scopeweaver-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-29
+source: Review of the ScopeWeaver (ARTEX fork) source code
+source_url: https://github.com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/enrich/enrich.go#L241
+notes: Target-facing. Asset enrichment client of the ScopeWeaver fork, renamed from artex-enrich/1.0. It sends a GET to each new web asset
+
+[ua]
+ua: scopeweaver-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-02
+source: Review of the ScopeWeaver (ARTEX fork) source code
+source_url: https://github.com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/selfupdate/github.go#L98
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the ScopeWeaver fork, renamed from artex-selfupdate
+
+[ua]
+ua: artexprobe
+generation: unknown
+confidence: medium
+first_seen: 2026-12-16
+source: Hunt.io, field guide to hunting AI offensive frameworks (2026-12-16)
+source_url: https://hunt.io/blog/hunting-ai-offensive-frameworks
+notes: Fixed in two probe scripts (seq2.py and ser.py) that Hunt.io found, byte-identical, on a fleet of hosts serving port 18080. They call a third-party payments API. Hunt.io describes the string as an identifier the agent picked; not seen in public ARTEX code

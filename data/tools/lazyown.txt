@@ -40,3 +40,75 @@ first_seen: 2026-11-25
 source: ThreatDefence review of the LazyOwn source code
 source_url: https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/modules/bof_delivery.py#L326
 notes: One of four user agents in the runtime configuration the LazyOwn C2 builds for its BlackSandBeacon Linux client (served on /stage/config). Chrome and Firefox tokens together: no real browser sends it
+
+[ua]
+ua: LazyOwn-Debug/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-03-21
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/c2_profile.py#L425
+notes: User agent of the built-in debug C2 profile, sent with X-Debug: 1 and X-Profile: debug to URIs such as /debug/callback. Look for it in egress logs from a compromised host. The operator has to select this profile
+
+[ua]
+ua: LazyOwnOperatorConsole/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-04
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/lazygui/config/constants.py#L80
+notes: Targets may not see this user agent. It is sent to the operator's own LazyOwn teamserver, so look for it in that server's logs or in egress logs from the operator host. User agent of the LazyOwn desktop operator console
+
+[ua]
+ua: LazyOwn-ExploitRecommender/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-24
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/exploit_recommender.py#L180
+notes: Targets may not see this user agent. It is sent to the NVD API, so look for it in that service's logs or in egress logs from the operator host. CVE lookup of the exploit recommender
+
+[ua]
+ua: LazyOwn-intel/1.0 (keyless-osint)
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-10
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/osint_enrich.py#L30
+notes: Targets may not see this user agent. It is sent to OSV, CISA KEV, FIRST EPSS, HackerTarget, Google DNS and urlscan, so look for it in those services' logs or in egress logs from the operator host. OSINT enrichment module
+
+[ua]
+ua: LazyOwn-ttpscope-bridge/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-15
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/ttpscope_bridge.py#L161
+notes: Targets may not see this user agent. It is sent to raw.githubusercontent[.]com, so look for it in that service's logs or in egress logs from the operator host. Downloads the MITRE ATT&CK dataset
+
+[ua]
+ua: LazyOwn intel feed (self-hosted red-team framework)
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-26
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/lazy_cve_feed.py#L53
+notes: Targets may not see this user agent. It is sent to CISA KEV, EPSS, Exploit-DB on GitLab, the Metasploit metadata on GitHub and OSV, so look for it in those services' logs or in egress logs from the operator host. CVE feed downloader
+
+[ua]
+ua: LazyOwn-LazyShortener/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-29
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/lazyshortener.py#L59
+notes: Targets may not see this user agent. It is sent to the is[.]gd and v[.]gd URL shorteners, so look for it in those services' logs or in egress logs from the operator host. Sent when the operator shortens a link
+
+[ua]
+ua: LazyOwn feed engine (self-hosted red-team framework)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-14
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/a0e6408ac627b3374871be8011fa235f62257c1f/modules/lazy_feeds/http.py#L29
+notes: Targets may not see this user agent. It is sent to public security feeds, so look for it in those services' logs or in egress logs from the operator host. Shared downloader of the feed engine

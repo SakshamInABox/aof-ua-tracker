@@ -1,0 +1,19 @@
+# Muteki user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: muteki
+name: Muteki
+url: https://github.com/FishCodeTech/muteki
+notes: Control plane that runs coding agents in CTF, penetration testing and bug bounty workspaces. It is also used for general software work, so its updater strings are not listed.
+
+[ua]
+ua: Muteki-SRC/*
+example: Muteki-SRC/0.4.8
+regex: ^Muteki-SRC/[0-9.]+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+source: Review of the Muteki source code
+source_url: https://github.com/FishCodeTech/muteki/blob/e5aee53cd49bae5a40281fe0374021afe56351d9/crates/server/src/runs/src_api/domains/connector_query.rs#L251
+notes: Targets may not see this user agent. It is sent to asset search services (FOFA, Quake, Shodan, ZoomEye) or the operator's own ScopeSentry server, so look for it in those services' logs or in egress logs from the operator host. Asset queries of the bug bounty (SRC) workspace. The version was 0.4.8 when reviewed

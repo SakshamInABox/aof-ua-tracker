@@ -1,0 +1,17 @@
+# VulneratorAI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: vulnerator-ai
+name: VulneratorAI
+url: https://github.com/irraz/vulnerator-ai
+notes: AI pentest stack that drives a Kali container. It identifies itself with one fixed user agent by design.
+
+[ua]
+ua: VulneratorAI
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-01
+source: Review of the VulneratorAI source code
+source_url: https://github.com/irraz/vulnerator-ai/blob/c904ded6b47eb6a65467339604f5dcdcf7f0311c/docker/kali/signature.py#L14
+notes: Target-facing. Always set for its whatweb, webanalyze and wpscan runs, and for crafted Caido requests that have no user agent. Its prompts also tell the agent to pass it to curl, ffuf, sqlmap, nuclei and nmap, which the model may skip

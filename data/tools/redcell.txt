@@ -1,0 +1,26 @@
+# REDCELL user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redcell
+name: REDCELL
+url: https://github.com/martian56/redcell
+notes: Multi-agent LLM pentest platform with an operator console and a Kali container.
+
+[ua]
+ua: Mozilla/5.0 (compatible; REDCELL planning)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the REDCELL source code
+source_url: https://github.com/martian56/redcell/blob/5801ed8715aff5eeef6349f8eb103b3b29d69ca0/packages/core/redcell_core/engine/planning/gate.py#L36
+notes: Target-facing. HTTP probe during the planning stage, before a run starts. Tools used in the run itself send their own user agents
+
+[ua]
+ua: redcell-updates
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-21
+source: Review of the REDCELL source code
+source_url: https://github.com/martian56/redcell/blob/5801ed8715aff5eeef6349f8eb103b3b29d69ca0/apps/api/app/releases.py#L21
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Release update check
