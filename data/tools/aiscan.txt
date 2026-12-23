@@ -1,0 +1,16 @@
+# AIScan user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: aiscan
+name: AIScan
+notes: Name used by VulnCheck for a framework seen in its honeypot traffic. The user agent below is not in the current public chainreactors/aiscan source, so a link to that project is not confirmed.
+
+[ua]
+ua: ai-mass-rce/2.0
+generation: unknown
+confidence: medium
+first_seen: 2026-12-21
+source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
+source_url: https://www.vulncheck.com/blog/hunting-for-artex
+notes: VulnCheck saw it on 2026-06-13 from one address, in requests against Flowise and Ray, and lists it as AIScan, separate from ARTEX

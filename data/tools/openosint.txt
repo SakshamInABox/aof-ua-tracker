@@ -17,3 +17,14 @@ first_seen: 2026-10-10
 source: Review of the OpenOSINT source code
 source_url: https://github.com/OpenOSINT/OpenOSINT/blob/04b3c81b318c494bda77ee7aa76679293c20985f/openosint/exposure/headers_check.py#L23
 notes: Target-facing. Sent by the exposure check when it fetches a domain's home page to read its security headers. The version follows the package release
+
+[ua]
+ua: OpenOSINT/*
+example: OpenOSINT/2.8.0
+regex: ^OpenOSINT/(?:[0-9][0-9A-Za-z.+-]*|unknown)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-17
+source: Review of the OpenOSINT source code
+source_url: https://github.com/OpenOSINT/OpenOSINT/blob/3ba01b96c4523c29d0be6aeedfe6ca8a2cf802b9/openosint/tools/search_breach.py#L28
+notes: Targets may not see this user agent. It is sent to Have I Been Pwned and LeakCheck, so look for it in those services' logs or in egress logs from the operator host. The breach lookup is fixed at 2.8.0; the LeakCheck lookup follows the package release

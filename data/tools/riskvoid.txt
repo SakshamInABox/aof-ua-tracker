@@ -1,0 +1,53 @@
+# RiskVoid Security Agent Kit user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: riskvoid
+name: RiskVoid Security Agent Kit
+url: https://github.com/RiskVoid/Security-Agent-Kit
+notes: Self-hosted AI pentester and code reviewer (rvkit).
+
+[ua]
+ua: rvkit
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-08
+source: Review of the RiskVoid Security Agent Kit source code
+source_url: https://github.com/RiskVoid/Security-Agent-Kit/blob/2dd3306f2be721d9b4f33774a2a97a08f56e4528/kali-mcp/actions.py#L80
+notes: Target-facing. Default of the HTTP request tool when the agent sets no User-Agent. Short, so match it exactly, not as a substring
+
+[ua]
+ua: rvkit-browser
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-09
+source: Review of the RiskVoid Security Agent Kit source code
+source_url: https://github.com/RiskVoid/Security-Agent-Kit/blob/2dd3306f2be721d9b4f33774a2a97a08f56e4528/kali-mcp/browser_runner.py#L72
+notes: Target-facing. User agent of the headless browser the agent drives
+
+[ua]
+ua: rv-llm/1.0 (RiskVoid agent kit; authorised security test)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-07
+source: Review of the RiskVoid Security Agent Kit source code
+source_url: https://github.com/RiskVoid/Security-Agent-Kit/blob/2dd3306f2be721d9b4f33774a2a97a08f56e4528/kali-mcp/aitools/rv-llm#L29
+notes: Target-facing. Sent by rv-llm, the kit's prompt injection and MCP audit tool, to the AI application or MCP server under test
+
+[ua]
+ua: Mozilla/5.0 (rvkit research)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-07
+source: Review of the RiskVoid Security Agent Kit source code
+source_url: https://github.com/RiskVoid/Security-Agent-Kit/blob/2dd3306f2be721d9b4f33774a2a97a08f56e4528/harness/webfetch.py#L11
+notes: Targets may not see this user agent. It is sent to web pages the agent reads for research, so look for it in those sites' logs or in egress logs from the operator host. The fetch tool refuses hosts that are engagement targets
+
+[ua]
+ua: rvkit-intel
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-07
+source: Review of the RiskVoid Security Agent Kit source code
+source_url: https://github.com/RiskVoid/Security-Agent-Kit/blob/2dd3306f2be721d9b4f33774a2a97a08f56e4528/harness/intel.py#L40
+notes: Targets may not see this user agent. It is sent to vulnerability intelligence services, so look for it in those services' logs or in egress logs from the operator host. CVE and exploit lookups

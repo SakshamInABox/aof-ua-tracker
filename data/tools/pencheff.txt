@@ -1,0 +1,72 @@
+# Pencheff user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: pencheff
+name: Pencheff
+url: https://pypi.org/project/pencheff/
+notes: AI penetration testing agent and MCP server. Its GitHub repository is not publicly readable, so the source is the PyPI package.
+
+[ua]
+ua: Mozilla/5.0 (compatible; PencheffScanner/*)
+example: Mozilla/5.0 (compatible; PencheffScanner/0.1)
+regex: ^Mozilla/5\.0 \(compatible; PencheffScanner/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-16
+source: Review of the pencheff 0.7.0 package source (pencheff/core/http_client.py:76)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Target-facing. Default of the shared HTTP client behind the agent's web test modules
+
+[ua]
+ua: Mozilla/5.0 (compatible; PencheffSqli/*)
+example: Mozilla/5.0 (compatible; PencheffSqli/0.2)
+regex: ^Mozilla/5\.0 \(compatible; PencheffSqli/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-07
+source: Review of the pencheff 0.7.0 package source (pencheff/core/sqlprobe.py:284)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Target-facing. Default of the SQL injection probe
+
+[ua]
+ua: Mozilla/5.0 (compatible; PencheffWebScan/*)
+example: Mozilla/5.0 (compatible; PencheffWebScan/0.1)
+regex: ^Mozilla/5\.0 \(compatible; PencheffWebScan/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-07
+source: Review of the pencheff 0.7.0 package source (pencheff/core/webscan.py:149)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Target-facing. Default of the web server exposure scanner
+
+[ua]
+ua: Mozilla/5.0 (compatible; PencheffPulse/*)
+example: Mozilla/5.0 (compatible; PencheffPulse/0.2)
+regex: ^Mozilla/5\.0 \(compatible; PencheffPulse/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-07
+source: Review of the pencheff 0.7.0 package source (pencheff/core/pulse.py:149)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Target-facing. Default of the template-based scanner
+
+[ua]
+ua: Mozilla/5.0 (compatible; PencheffLLMRedTeam/*)
+example: Mozilla/5.0 (compatible; PencheffLLMRedTeam/0.1)
+regex: ^Mozilla/5\.0 \(compatible; PencheffLLMRedTeam/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-07
+source: Review of the pencheff 0.7.0 package source (pencheff/modules/llm_red_team/engine.py:417)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Target-facing. Default of the LLM red team engine, sent to the AI endpoint under test
+
+[ua]
+ua: pencheff-asm/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-07
+source: Review of the pencheff 0.7.0 package source (pencheff/modules/asm/continuous_discovery.py:124)
+source_url: https://pypi.org/project/pencheff/0.7.0/
+notes: Targets may not see this user agent. It is sent to crt[.]sh, so look for it in that service's logs or in egress logs from the operator host. Certificate transparency lookups for subdomain discovery
