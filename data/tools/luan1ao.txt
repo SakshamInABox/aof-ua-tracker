@@ -1,0 +1,19 @@
+# LuaN1aoAgent user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: luan1ao
+name: LuaN1aoAgent
+url: https://github.com/SanMuzZzZz/LuaN1aoAgent
+notes: Autonomous security agent. Its web search sends a browser string, which is not listed.
+
+[ua]
+ua: LuaN1aoAgent/* security-research
+example: LuaN1aoAgent/0.1 security-research
+regex: ^LuaN1aoAgent/[0-9.]+ security-research$
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-21
+source: Review of the LuaN1aoAgent source code
+source_url: https://github.com/SanMuzZzZz/LuaN1aoAgent/blob/78c1d38948c77788a89a8a49923bd200d0c6789c/src/tools/research-tools.ts#L10
+notes: Default user agent of the research tools: fetching any public URL the agent picks, and NVD lookups. A target sees it if the agent fetches one of its pages. The version was 0.1 when reviewed

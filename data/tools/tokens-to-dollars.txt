@@ -1,0 +1,41 @@
+# tokens-to-dollars user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: tokens-to-dollars
+name: tokens-to-dollars
+url: https://github.com/nikolas-sapa/tokens-to-dollars
+notes: Skill pack and CLI that has an AI agent hunt for bug bounty findings.
+
+[ua]
+ua: tokens-to-dollars-change-detect/* (authorized-scope-only)
+example: tokens-to-dollars-change-detect/1.1 (authorized-scope-only)
+regex: ^tokens-to-dollars-change-detect/[0-9.]+ \(authorized-scope-only\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-14
+source: Review of the tokens-to-dollars 0.1.8 npm package
+source_url: https://www.npmjs.com/package/tokens-to-dollars/v/0.1.8
+notes: Target-facing. Polls watched target pages, scripts and API schemas for changes (tools/change-detect/detect.py). Also sent to crt.sh. first_seen is the date of the reviewed release
+
+[ua]
+ua: tokens-to-dollars-bounty-radar/* (+https://github.com/tokens-to-dollars)
+example: tokens-to-dollars-bounty-radar/0.2 (+https://github.com/tokens-to-dollars)
+regex: ^tokens-to-dollars-bounty-radar/[0-9.]+ \(\+https://github\.com/tokens-to-dollars\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-14
+source: Review of the tokens-to-dollars 0.1.8 npm package
+source_url: https://www.npmjs.com/package/tokens-to-dollars/v/0.1.8
+notes: Targets may not see this user agent. It is sent to bug bounty platforms (Immunefi, Algora, Opire, Sherlock, bbscope) and the GitHub API, so look for it in those services' logs or in egress logs from the operator host. Finds paid programs (tools/bounty-radar/bounty_radar.py). first_seen is the date of the reviewed release
+
+[ua]
+ua: tokens-to-dollars-ingest/* (+https://github.com/tokens-to-dollars)
+example: tokens-to-dollars-ingest/0.2 (+https://github.com/tokens-to-dollars)
+regex: ^tokens-to-dollars-ingest/[0-9.]+ \(\+https://github\.com/tokens-to-dollars\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-14
+source: Review of the tokens-to-dollars 0.1.8 npm package
+source_url: https://www.npmjs.com/package/tokens-to-dollars/v/0.1.8
+notes: Targets may not see this user agent. It is sent to GitHub, bug bounty platforms and public write-up collections, so look for it in those services' logs or in egress logs from the operator host. Imports program scopes and past reports (tools/ingest-scope and tools/ingest-knowledge; versions 0.1 and 0.2). first_seen is the date of the reviewed release

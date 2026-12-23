@@ -1,0 +1,19 @@
+# Scanverra Pentest user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: scanverra
+name: Scanverra Pentest
+url: https://www.npmjs.com/package/@scanverra/pentest
+notes: Commercial automated pentest runner. Its documentation says it only tests hosts the customer has verified, so a hit may be an authorized scan.
+
+[ua]
+ua: ScanverraPentest/* (+https://www.scanverra.com/pentest)
+example: ScanverraPentest/0.1.0 (+https://www.scanverra.com/pentest)
+regex: ^ScanverraPentest/[0-9.]+ \(\+https://www\.scanverra\.com/pentest\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-05
+source: Review of the @scanverra/pentest 0.1.0 npm package
+source_url: https://www.npmjs.com/package/@scanverra/pentest/v/0.1.0
+notes: Target-facing. Set by the runner's scope guard, which also adds a Scanverra-Pentest-Run header to each request. Also sent to Scanverra's own API. The version follows the package release

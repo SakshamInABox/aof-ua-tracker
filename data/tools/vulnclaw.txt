@@ -1,0 +1,53 @@
+# VulnClaw user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: vulnclaw
+name: VulnClaw
+url: https://github.com/Netw0rkNoob/VulnClaw
+notes: Standalone AI penetration testing agent (CLI) with MCP tools. Its OSINT module and default model client send browser-style strings, which are not listed.
+
+[ua]
+ua: VulnClaw-http_probe_batch/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-18
+source: Review of the VulnClaw source code
+source_url: https://github.com/Netw0rkNoob/VulnClaw/blob/0b34878f84b089b21fcf85ecd445315f14df0672/vulnclaw/agent/builtin_tools.py#L1866
+notes: Target-facing. Default user agent of the http_probe_batch tool, which sends a set of HTTP requests to a target. A request can override it with its own headers
+
+[ua]
+ua: VulnClaw-replay/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-07-18
+source: Review of the VulnClaw source code
+source_url: https://github.com/Netw0rkNoob/VulnClaw/blob/0b34878f84b089b21fcf85ecd445315f14df0672/vulnclaw/report/solve_report.py#L64
+notes: Written into the raw replayable request in VulnClaw's reports when the original request had no user agent. Targets see it only if someone replays that request
+
+[ua]
+ua: VulnClaw/hackerone_scope
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-19
+source: Review of the VulnClaw source code
+source_url: https://github.com/Netw0rkNoob/VulnClaw/blob/0b34878f84b089b21fcf85ecd445315f14df0672/vulnclaw/agent/hackerone_scope.py#L146
+notes: Targets may not see this user agent. It is sent to HackerOne (hackerone[.]com/graphql), so look for it in that service's logs or in egress logs from the operator host. Bug bounty scope lookup
+
+[ua]
+ua: VulnClaw/0.3 CVE-Lookup
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-03
+source: Review of the VulnClaw source code
+source_url: https://github.com/Netw0rkNoob/VulnClaw/blob/0b34878f84b089b21fcf85ecd445315f14df0672/vulnclaw/intel/cve.py#L151
+notes: Targets may not see this user agent. It is sent to the NVD and GitHub APIs, so look for it in those services' logs or in egress logs from the operator host. CVE and public exploit lookup
+
+[ua]
+ua: vulnclaw-codex-proxy
+generation: hardcoded
+confidence: high
+first_seen: 2026-06-28
+source: Review of the VulnClaw source code
+source_url: https://github.com/Netw0rkNoob/VulnClaw/blob/0b34878f84b089b21fcf85ecd445315f14df0672/vulnclaw/agent/chatgpt_proxy.py#L61
+notes: Targets may not see this user agent. It is sent to the ChatGPT backend, so look for it in model provider or gateway logs, or in egress logs from the operator host. Default of the ChatGPT subscription proxy; override with VULNCLAW_CHATGPT_USER_AGENT

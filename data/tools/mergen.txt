@@ -15,3 +15,12 @@ first_seen: 2026-09-21
 source: ThreatDefence review of the Mergen source code; confirmed in the Mergen source
 source_url: https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72
 notes: Exact UA of the webfetch tool's retry when the first request (sent with a Chrome 143 string) gets a 403 with cf-mitigated: challenge. Target-facing. Upstream OpenCode sends opencode here.
+
+[ua]
+ua: mergen-poc-replay
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-21
+source: Review of the Mergen source code
+source_url: https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/session/poc.ts#L115
+notes: Target-facing, but only when someone runs an exported proof of concept. Mergen writes it into the curl and Python replay scripts it generates for a finding

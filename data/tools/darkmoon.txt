@@ -13,3 +13,12 @@ first_seen: 2026-11-22
 source: ThreatDefence review of the DarkMoon source code
 source_url: https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/agents/edge-proxy.md#L374
 notes: User agent of the edge-proxy agent's first request to a target (curl -sSI -A dm-edge). Written in the agent prompt, so the model usually but not always sends it
+
+[ua]
+ua: Darkmoon-OT-ReadOnly
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-07
+source: Review of the Dark Moon source code
+source_url: https://github.com/ASCIT31/Dark-Moon/blob/35111207a53b00171fd1b87beafce70822cb4759/ot/lib/darkmoon_ot_probe/ot_http.py#L69
+notes: Target-facing. Fixed user agent of the OT toolbox's read-only HTTP probe: a single GET to an industrial device's web interface with exactly four headers (Host, User-Agent, Accept, Connection: close)

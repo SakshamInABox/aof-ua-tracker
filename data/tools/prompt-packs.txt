@@ -13,3 +13,57 @@ first_seen: 2026-09-21
 source: ThreatDefence review of the vibe-pentest source
 source_url: https://github.com/ok-helloworld/vibe-pentest/blob/0b80fbf18d48d30950097c9531d6e05737901b51/scripts/deserialization_payload.py#L125
 notes: User agent of vibe-pentest's scripts/deserialization_payload.py when it downloads the ysoserial ZIP into the skill's tools/ folder; seen in proxy logs of the host that runs the skill
+
+[ua]
+ua: recon-sector/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-06
+source: Review of the recon-skills source code
+source_url: https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector/references/probe_sector.py#L32
+notes: Target-facing. Probe script of the recon-sector skill; it requests paths such as /.env, /.git/config and /info.php and tests CORS
+
+[ua]
+ua: dns-email-posture/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-26
+source: Review of the Transilience communitytools source code
+source_url: https://github.com/transilienceai/communitytools/blob/95fdc128af4ca1ae16b3226f9430f1bad97b0656/tools/dns_email_posture.py#L121
+notes: Target-facing. Fetches the MTA-STS policy and security.txt of a target domain
+
+[ua]
+ua: communitytools-kev-lookup/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-13
+source: Review of the Transilience communitytools source code
+source_url: https://github.com/transilienceai/communitytools/blob/95fdc128af4ca1ae16b3226f9430f1bad97b0656/tools/kev-lookup.py#L39
+notes: Targets may not see this user agent. It is sent to CISA (the KEV catalog), so look for it in that service's logs or in egress logs from the operator host. CVE lookup of the communitytools pentest skills
+
+[ua]
+ua: communitytools-nvd-lookup/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-09
+source: Review of the Transilience communitytools source code
+source_url: https://github.com/transilienceai/communitytools/blob/95fdc128af4ca1ae16b3226f9430f1bad97b0656/tools/nvd-lookup.py#L69
+notes: Targets may not see this user agent. It is sent to the NVD API, so look for it in that service's logs or in egress logs from the operator host. CVE lookup of the communitytools pentest skills
+
+[ua]
+ua: Mozilla/5.0 (compatible; communitytools-nvd-lookup/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-09
+source: Review of the Transilience communitytools source code
+source_url: https://github.com/transilienceai/communitytools/blob/95fdc128af4ca1ae16b3226f9430f1bad97b0656/tools/nvd-lookup.py#L156
+notes: Targets may not see this user agent. It is sent to the NVD website, so look for it in that service's logs or in egress logs from the operator host. Fallback of the communitytools CVE lookup when the API fails
+
+[ua]
+ua: claude-bughunter-cbh
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: Review of the claude-bughunter source code
+source_url: https://github.com/elementalsouls/Claude-BugHunter/blob/5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99/cbh/scope_import.py#L819
+notes: Targets may not see this user agent. It is sent to raw.githubusercontent[.]com, so look for it in that service's logs or in egress logs from the operator host. Bug bounty scope import of the claude-bughunter skill bundle

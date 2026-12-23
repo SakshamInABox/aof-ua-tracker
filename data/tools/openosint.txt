@@ -1,0 +1,19 @@
+# OpenOSINT user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: openosint
+name: OpenOSINT
+url: https://github.com/OpenOSINT/OpenOSINT
+notes: OSINT agent and MCP server. It does reconnaissance, not exploitation.
+
+[ua]
+ua: OpenOSINT-exposure/* (+https://github.com/OpenOSINT/OpenOSINT)
+example: OpenOSINT-exposure/2.43.3 (+https://github.com/OpenOSINT/OpenOSINT)
+regex: ^OpenOSINT-exposure/(?:[0-9][0-9A-Za-z.+-]*|unknown) \(\+https://github\.com/OpenOSINT/OpenOSINT\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-10
+source: Review of the OpenOSINT source code
+source_url: https://github.com/OpenOSINT/OpenOSINT/blob/04b3c81b318c494bda77ee7aa76679293c20985f/openosint/exposure/headers_check.py#L23
+notes: Target-facing. Sent by the exposure check when it fetches a domain's home page to read its security headers. The version follows the package release
