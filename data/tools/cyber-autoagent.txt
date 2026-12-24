@@ -1,0 +1,17 @@
+# Cyber-AutoAgent-ng user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cyber-autoagent
+name: Cyber-AutoAgent-ng
+url: https://github.com/double16/Cyber-AutoAgent-ng
+notes: Autonomous security assessment agent; continuation of Cyber-AutoAgent
+
+[ua]
+ua: CyberAutoAgent/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-28
+source: Review of the Cyber-AutoAgent-ng source code
+source_url: https://github.com/double16/cyber-autoagent-ng/blob/79e9eaf220711a50e62a4d42872cac39be564d5a/src/modules/utils/proxy.py#L346
+notes: Targets may not see this user agent. It is sent to the operator's own intercepting proxy, such as Burp Suite or OWASP ZAP, so look for it in traffic on the operator host. Used to download the proxy certificate

@@ -1068,3 +1068,84 @@ first_seen: 2026-12-21
 source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
 source_url: https://www.vulncheck.com/blog/hunting-for-artex
 notes: ARTEX marker that VulnCheck honeypots saw between 2026-11-26 and 2026-12-07 in requests to Langflow and LiteLLM. The report prints only this part of the string, so the wildcard covers a likely Mozilla/5.0 prefix
+
+[ua]
+ua: ArtxRecon/1.0
+generation: dynamic
+confidence: high
+first_seen: 2026-12-22
+source: Lupovis, 19 hours, 137 products, not one password (2026-12-22)
+source_url: https://www.lupovis.io/blog/artex-ai-agent-19-hours-137-products-how-to-detect
+notes: Self-named user agent of an ARTEX console that ran a 19-hour session against a Lupovis decoy. Lupovis says the agent makes these names up per run, so they rotate. Not matched by the ARTX* pattern, because there is no separator after the name
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-30
+source: Review of the FORANG (ARTEX fork) source code
+source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/server/dirscan.go#L194
+notes: Built-in directory scanner of FORANG, an ARTEX fork. Sent to the target
+
+[ua]
+ua: FORANG-Repeater
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-28
+source: Review of the FORANG (ARTEX fork) source code
+source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/web/src/app/%28main%29/function/toolbox/page.tsx#L90
+notes: Default request template of the FORANG repeater tool, which the operator can edit. Sent to the target
+
+[ua]
+ua: FORANG/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-30
+source: Review of the FORANG (ARTEX fork) source code
+source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/server/proxy_subscription.go#L202
+notes: Targets may not see this user agent. It is sent to proxy subscription links set by the operator, so look for it in that service's logs or in egress logs from the operator host. FORANG client that fetches proxy lists
+
+[ua]
+ua: forang-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+source: Review of the FORANG (ARTEX fork) source code
+source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/selfupdate/github.go#L98
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the FORANG fork, renamed from artex-selfupdate
+
+[ua]
+ua: pojun-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-02
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/selfupdate/github.go#L146
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of Pojun, an ARTEX fork
+
+[ua]
+ua: pojun-vulnintel
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-02
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/vulnintel/ghsa.go#L292
+notes: Targets may not see this user agent. It is sent to the GitHub Security Advisories API, so look for it in that service's logs or in egress logs from the operator host. Vulnerability intelligence client of Pojun, an ARTEX fork
+
+[ua]
+ua: pojun/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-01
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/llmquota/adapters_balances.go#L235
+notes: Targets may not see this user agent. It is sent to the operator's model provider (LLM API), so look for it in that service's logs or in egress logs from the operator host. Balance check of Pojun, an ARTEX fork
+
+[ua]
+ua: pojun-fofa-probe/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/server/fofa_probe.go#L158
+notes: Targets may not see this user agent. It is sent to the FOFA search API, so look for it in that service's logs or in egress logs from the operator host. FOFA account check of Pojun, an ARTEX fork
