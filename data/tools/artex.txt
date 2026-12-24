@@ -1048,3 +1048,23 @@ first_seen: 2026-12-16
 source: Hunt.io, field guide to hunting AI offensive frameworks (2026-12-16)
 source_url: https://hunt.io/blog/hunting-ai-offensive-frameworks
 notes: Fixed in two probe scripts (seq2.py and ser.py) that Hunt.io found, byte-identical, on a fleet of hosts serving port 18080. They call a third-party payments API. Hunt.io describes the string as an identifier the agent picked; not seen in public ARTEX code
+
+[ua]
+ua: ArtexFleet-Recon/1.0
+generation: unknown
+confidence: high
+first_seen: 2026-12-21
+source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
+source_url: https://www.vulncheck.com/blog/hunting-for-artex
+notes: Seen by VulnCheck honeypots on 2026-12-13 in requests to Dify that came through Cloudflare egress addresses. VulnCheck counts it as confirmed ARTEX traffic. Not matched by the ARTEX* pattern, because there is no separator after the name
+
+[ua]
+ua: *(compatible; artx-security)
+example: (compatible; artx-security)
+regex: \(compatible; artx-security\)$
+generation: unknown
+confidence: medium
+first_seen: 2026-12-21
+source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
+source_url: https://www.vulncheck.com/blog/hunting-for-artex
+notes: ARTEX marker that VulnCheck honeypots saw between 2026-11-26 and 2026-12-07 in requests to Langflow and LiteLLM. The report prints only this part of the string, so the wildcard covers a likely Mozilla/5.0 prefix
