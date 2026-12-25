@@ -24,3 +24,12 @@ first_seen: 2026-12-21
 source: Review of the REDCELL source code
 source_url: https://github.com/martian56/redcell/blob/5801ed8715aff5eeef6349f8eb103b3b29d69ca0/apps/api/app/releases.py#L21
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Release update check
+
+[ua]
+ua: redcell-plugins
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-24
+source: Review of the REDCELL source code
+source_url: https://github.com/martian56/redcell/blob/28b3cd552aec91f01973075fba039c57f0f31ac4/apps/api/app/plugin_source.py#L28
+notes: Targets may not see this user agent. It is sent to GitHub, so look for it in that service's logs or in egress logs from the operator host. Downloads plugin archives

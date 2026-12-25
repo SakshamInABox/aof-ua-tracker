@@ -15,3 +15,30 @@ first_seen: 2026-11-26
 source: Raven-Gt ai-agent-attack-signatures (IOC-560), checked in T3MP3ST source
 source_url: https://github.com/elder-plinius/T3MP3ST/blob/main/src/arsenal/js-analyze.ts#L49
 notes: js_analyze fetches the target page and then each JS chunk its script tags reference
+
+[ua]
+ua: Mozilla/5.0 (compatible; T3MP3ST-OSINT/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-02
+source: Review of the T3MP3ST source code
+source_url: https://github.com/elder-plinius/T3MP3ST/blob/29824d5625ede419ac8cdae418c8f4c72c6270f7/src/arsenal/social-osint.ts#L34
+notes: Targets may not see this user agent. It is sent to the social and developer sites that the username search checks, so look for it in those services' logs or in egress logs from the operator host. username_search tool
+
+[ua]
+ua: T3MP3ST/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-02
+source: Review of the T3MP3ST source code
+source_url: https://github.com/elder-plinius/T3MP3ST/blob/29824d5625ede419ac8cdae418c8f4c72c6270f7/src/arsenal/index.ts#L3155
+notes: Targets may not see this user agent. It is sent to the NVD API, so look for it in egress logs from the operator host. CVE lookup tool
+
+[ua]
+ua: T3MP3ST/1.0 threat-feed-ingestion
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-03
+source: Review of the T3MP3ST source code
+source_url: https://github.com/elder-plinius/T3MP3ST/blob/29824d5625ede419ac8cdae418c8f4c72c6270f7/src/threat-intel/feed.ts#L225
+notes: Targets may not see this user agent. It is sent to vulnerability feeds such as CISA KEV and EPSS, so look for it in egress logs from the operator host. Threat feed client

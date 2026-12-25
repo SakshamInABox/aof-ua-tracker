@@ -1,0 +1,48 @@
+# Ocellus user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: ocellus
+name: Ocellus
+url: https://github.com/ccobcode/ocellus
+notes: Self-hosted platform where a team of AI agents runs recon, live exploitation checks and internal network assessment against a target organization
+
+[ua]
+ua: Ocellus-Survey/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+source: Review of the Ocellus source code
+source_url: https://github.com/ccobcode/ocellus/blob/dffa3b14c91c70a4099c41f3dd46a85e806a79c0/apps/server/internal/scanner/probe.go#L581
+notes: Target-facing. The asset survey sends it when it fetches the page title and headers of a discovered web service
+
+[ua]
+ua: Mozilla/5.0 (compatible; ocellus-web-fetch/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+source: Review of the Ocellus source code
+source_url: https://github.com/ccobcode/ocellus/blob/dffa3b14c91c70a4099c41f3dd46a85e806a79c0/apps/server/runtime/internal/editor/web/web.go#L74
+notes: Web fetch tool of the Ocellus agents. It can reach targets and any other site the agents read
+
+[ua]
+ua: Ocellus-Okexpkit/CVE-*
+example: Ocellus-Okexpkit/CVE-2026-132165
+regex: ^Ocellus-Okexpkit/CVE-\d{4}-\d{4,}$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+source: Review of the Ocellus source code
+source_url: https://github.com/ccobcode/ocellus/blob/dffa3b14c91c70a4099c41f3dd46a85e806a79c0/deploy/expkit/rules/drupal-cve-2026-132165/main.py#L15
+notes: Target-facing. Sent by some of the bundled Expkit exploit checks, with the CVE number of the check at the end. Four checks use it at this commit
+
+[ua]
+ua: ocellus-node/*
+example: ocellus-node/1.3.1
+regex: ^ocellus-node/\S+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+source: Review of the Ocellus source code
+source_url: https://github.com/ccobcode/ocellus/blob/dffa3b14c91c70a4099c41f3dd46a85e806a79c0/apps/server/internal/nodeexec/client.go#L75
+notes: Targets may not see this user agent. It is sent to the operator's own Ocellus gateway, so look for it in egress logs from hosts that run an Ocellus node. The version follows the release

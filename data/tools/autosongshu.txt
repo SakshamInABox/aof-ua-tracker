@@ -1,0 +1,35 @@
+# AutoSongshu user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: autosongshu
+name: AutoSongshu
+url: https://github.com/Cian233/AutoSongshu
+notes: LLM-driven web penetration testing agent
+
+[ua]
+ua: AutoSongshu-Agent/0.1
+generation: hardcoded
+confidence: high
+first_seen: 2026-03-25
+source: Review of the AutoSongshu source code
+source_url: https://github.com/Cian233/AutoSongshu/blob/4be2cdacdd90a86e32cd4a0b15c2d864a4f23977/src/autosongshu_agent/http_client.py#L46
+notes: Target-facing. Default user agent of the HTTP client the agent uses for requests to in-scope targets
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoSongshu/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-12
+source: Review of the AutoSongshu source code
+source_url: https://github.com/Cian233/AutoSongshu/blob/4be2cdacdd90a86e32cd4a0b15c2d864a4f23977/src/autosongshu_agent/tool_impls/web.py#L96
+notes: Targets may not see this user agent. It is sent to DuckDuckGo, so look for it in egress logs from the operator host. Default web search tool
+
+[ua]
+ua: AutoSongshu-DNSOOB/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-04-12
+source: Review of the AutoSongshu source code
+source_url: https://github.com/Cian233/AutoSongshu/blob/4be2cdacdd90a86e32cd4a0b15c2d864a4f23977/skills/dns-oob/scripts/ceye_query.py#L62
+notes: Targets may not see this user agent. It is sent to the CEYE out-of-band DNS service, so look for it in egress logs from the operator host. Script of the dns-oob skill that polls for callbacks
