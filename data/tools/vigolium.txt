@@ -1,0 +1,28 @@
+# Vigolium user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: vigolium
+name: Vigolium
+url: https://github.com/vigolium/vigolium
+notes: Open-source vulnerability scanner with an AI agent mode. Also used for authorized testing.
+
+[ua]
+ua: Mozilla/5.0 (compatible; Vigolium/*; +https://github.com/vigolium/vigolium)
+example: Mozilla/5.0 (compatible; Vigolium/1.0.0; +https://github.com/vigolium/vigolium)
+regex: ^Mozilla/5\.0 \(compatible; Vigolium/[^;]+; \+https://github\.com/vigolium/vigolium\)$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-07
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/ef97262bb49d5604f9c96ca36ae1a5e632e49903/pkg/httpmsg/useragent.go#L19
+notes: Sent to the target. Default of the scanner, with or without the AI agent. The version follows the release. The tool is older than the first date in its public history
+
+[ua]
+ua: vigolium-recon/1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-07
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/ef97262bb49d5604f9c96ca36ae1a5e632e49903/pkg/agent/recon/recon.go#L49
+notes: Sent to the target. Default of the agent's recon sweep

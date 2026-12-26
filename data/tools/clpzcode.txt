@@ -91,3 +91,21 @@ first_seen: 2026-12-09
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Hunting pattern for the kit's stage user agents (CLPZ-PROF, CLPZ-ESC2, CLPZ-IDOR, clpz-diag, clpz-limpeza, clpz-estado). ThreatDefence also mentions a "medicao" stage user agent without publishing the string, so expect more stage names.
+
+[ua]
+ua: clpz-s6-tools
+generation: unknown
+confidence: medium
+first_seen: 2026-12-23
+source: ThreatDefence agentic-attack-detections (incident response)
+source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/19e7f5e/iocs/indicators.csv
+notes: Gateway and proxy stage of the CLPZ kit. Not matched by the clpz-* pattern, which expects a slash
+
+[ua]
+ua: clpz-s9
+generation: unknown
+confidence: medium
+first_seen: 2026-12-23
+source: ThreatDefence agentic-attack-detections (incident response)
+source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/19e7f5e/iocs/indicators.csv
+notes: Admin interface probing stage of the CLPZ kit. Not matched by the clpz-* pattern, which expects a slash

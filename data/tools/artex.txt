@@ -1374,3 +1374,48 @@ first_seen: 2026-11-23
 source: Review of the AntiFox (ARTEX fork) source code
 source_url: https://github.com/AntiFox-AI/antifox/blob/802228484e3ee71692fe2e1175017ce60e82635a/engine/tool/webfetch.go#L188
 notes: Sent to the target by the web fetch tool, in place of norma/0.4. Default from 2026-11-23 until a change on 2026-12-20 replaced it with a common browser string, so older installs still send it
+
+[ua]
+ua: assessment-probe/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-22
+source: Review of the ARTEX-Pro (ARTEX fork) source code
+source_url: https://github.com/wpsec/ARTEX-Pro/blob/da1028e51534eb0ea84c3f1ae9a08c3b92926a08/runner/http.go#L26
+notes: Sent to the target. Default for HTTP requests and enrichment in this fork. A code comment says it avoids the Go-http-client fingerprint. The name is generic, so confirm with other signals
+
+[ua]
+ua: Mozilla/5.0 (compatible; enricher/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-21
+source: Review of the ARTEX-CC (ARTEX fork) source code
+source_url: https://github.com/sresarehumantoo/ARTEX-CC/blob/2f1895da85960d0897877585e0a866dee6141ba7/enrich/enrich.go#L214
+notes: Sent to the target. Enrichment client of this fork. The name is generic, so confirm with other signals
+
+[ua]
+ua: vulnhunter-update-check
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-29
+source: Review of the VulnHunter (ARTEX fork) source code
+source_url: https://github.com/llpp666/vulnhunter/blob/c325e02b8e03e5aaff533cd8b9c9afbd97a5727c/server/update_check.go#L69
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check of the VulnHunter fork. Other products use the VulnHunter name
+
+[ua]
+ua: hive-update-check
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-24
+source: Review of the Hive (ARTEX fork) source code
+source_url: https://github.com/ProjectZeroDays/ARTEX/blob/9f346a558347f4e09ec9a1be5ad24ece19e7b9de/server/update_check.go#L69
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check of the Hive fork. Other products use the Hive name
+
+[ua]
+ua: cdn-quick-trace/0.1
+generation: hardcoded
+confidence: low
+first_seen: 2026-12-13
+source: Review of the kaiyang (ARTEX and Pojun fork) source code
+source_url: https://github.com/3169417664/kaiyang/blob/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2/skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py#L50
+notes: Sent to the target by a skill script that looks for the origin server behind a CDN. The script may also be used outside this fork
