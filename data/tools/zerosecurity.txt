@@ -89,3 +89,30 @@ first_seen: 2026-11-14
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/telemetry/analytics-pipeline.ts#L1111
 notes: Targets may not see this user agent. It is sent to a PostHog telemetry host, so look for it in that service's logs or in egress logs from the operator host. 0security usage telemetry batches posted to a PostHog analytics host (opt-out); the version is the 0security release, or the literal word unknown when the build has none.
+
+[ua]
+ua: 0verse-cve-kb/1.0 (+defensive-security)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+source: Review of the 0security source code (0verse package)
+source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/cve_kb/ingest.py#L39
+notes: Targets may not see this user agent. It is sent to the NVD, OSV and LOLDrivers data services, so look for it in that service's logs or in egress logs from the operator host. Vulnerability data import of 0verse, the binary analysis part of 0security
+
+[ua]
+ua: 0verse-windows-public-pdb/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+source: Review of the 0security source code (0verse package)
+source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/windows_public_pdb.py#L160
+notes: Targets may not see this user agent. It is sent to the Microsoft public symbol server, so look for it in that service's logs or in egress logs from the operator host. Symbol downloader of 0verse, the binary analysis part of 0security
+
+[ua]
+ua: 0verse-windows-provenance/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+source: Review of the 0security source code (0verse package)
+source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/windows_provenance.py#L124
+notes: Targets may not see this user agent. It is sent to the download host of the Windows file under analysis, so look for it in that service's logs or in egress logs from the operator host. Downloader of 0verse, the binary analysis part of 0security

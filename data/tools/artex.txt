@@ -1149,3 +1149,228 @@ first_seen: 2026-12-15
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/server/fofa_probe.go#L158
 notes: Targets may not see this user agent. It is sent to the FOFA search API, so look for it in that service's logs or in egress logs from the operator host. FOFA account check of Pojun, an ARTEX fork
+
+[ua]
+ua: ARNOEX-Login-Check/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/http_login_check.go#L205
+notes: Sent to the target by the built-in HTTP login check of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/cors_probe.go#L79
+notes: Sent to the target by the built-in CORS probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-WAF-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/standard_attack_tools.go#L233
+notes: Sent to the target by the built-in WAF probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/graphql_probe.go#L67
+notes: Sent to the target by the built-in GraphQL probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-JWT-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/jwt_probe.go#L224
+notes: Sent to the target by the built-in JWT probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-OpenRedirect-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/open_redirect_probe.go#L129
+notes: Sent to the target by the built-in open redirect probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-SQLi-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/sqli_probe.go#L232
+notes: Sent to the target by the built-in SQL injection probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-SSRF-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/ssrf_probe.go#L94
+notes: Sent to the target by the built-in SSRF probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: ARNOEX-OAuth-Probe/1.0 (authorized external surface verification)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/oauth_probe.go#L111
+notes: Sent to the target by the built-in OAuth probe of ARNOEX, an ARTEX fork
+
+[ua]
+ua: arnoex-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/enrich/enrich.go#L246
+notes: Sent to the target. Enrichment client of ARNOEX, an ARTEX fork, renamed from artex-enrich/1.0
+
+[ua]
+ua: arnoex-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-19
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/selfupdate/github.go#L129
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of ARNOEX, an ARTEX fork
+
+[ua]
+ua: Mozilla/5.0 (compatible; ARNOEX/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-19
+source: Review of the ARNOEX (ARTEX fork) source code
+source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/internal/einoruntime/tools/websearch.go#L166
+notes: Targets may not see this user agent. It is sent to the DuckDuckGo search page, so look for it in that service's logs or in egress logs from the operator host. Web search tool of ARNOEX, an ARTEX fork
+
+[ua]
+ua: prtseek-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-09
+source: Review of the prtseek (ARTEX fork) source code
+source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/enrich/enrich.go#L233
+notes: Sent to the target. Enrichment client of prtseek, a CTF-focused ARTEX fork, renamed from artex-enrich/1.0
+
+[ua]
+ua: prtseek/1.2 HTTP observation
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-14
+source: Review of the prtseek (ARTEX fork) source code
+source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/agent/http_observation.go#L141
+notes: Sent to the target by the agent's HTTP observation tool in prtseek, a CTF-focused ARTEX fork
+
+[ua]
+ua: prtseek-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-09
+source: Review of the prtseek (ARTEX fork) source code
+source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/selfupdate/github.go#L129
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of prtseek, an ARTEX fork
+
+[ua]
+ua: prtseek-Personal-Toolpacks/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-09
+source: Review of the prtseek (ARTEX fork) source code
+source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/server/toolpacks.go#L214
+notes: Targets may not see this user agent. It is sent to the hosts that serve its tool pack downloads, so look for it in that service's logs or in egress logs from the operator host. Tool pack downloader of prtseek, an ARTEX fork
+
+[ua]
+ua: hysec-artex-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: Review of the hysec-artex (ARTEX fork) source code
+source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/enrich/enrich.go#L233
+notes: Sent to the target. Enrichment client of the hysec-artex fork, renamed from artex-enrich/1.0
+
+[ua]
+ua: hysec-artex-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: Review of the hysec-artex (ARTEX fork) source code
+source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/selfupdate/github.go#L135
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the hysec-artex fork
+
+[ua]
+ua: hysec-artex-vulnintel
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: Review of the hysec-artex (ARTEX fork) source code
+source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/vulnintel/ghsa.go#L292
+notes: Targets may not see this user agent. It is sent to the GitHub Security Advisories API, so look for it in that service's logs or in egress logs from the operator host. Vulnerability intelligence client of the hysec-artex fork
+
+[ua]
+ua: hysec-artex-hostd
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-15
+source: Review of the hysec-artex (ARTEX fork) source code
+source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/hostd/server.go#L380
+notes: Targets may not see this user agent. It is sent to GitHub, to look up and download releases, so look for it in that service's logs or in egress logs from the operator host. Host helper service of the hysec-artex fork
+
+[ua]
+ua: wsartex-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-18
+source: Review of the WSARTEX (ARTEX fork) source code
+source_url: https://github.com/willsurpass/WSARTEX/blob/c26bca6304ce5d26b7eb2cddfabe57721400824b/enrich/enrich.go#L233
+notes: Sent to the target. Enrichment client of the WSARTEX fork, renamed from artex-enrich/1.0
+
+[ua]
+ua: apagent-enrich/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-12
+source: Review of the Autonomous Pentest Agent (ARTEX fork) source code
+source_url: https://github.com/felixreyner/autonomous-pentest-agent-en/blob/d0a57d05548727f86efba797f38306d0284ef469/enrich/enrich.go#L233
+notes: Sent to the target. Enrichment client of Autonomous Pentest Agent, a renamed copy of ARTEX
+
+[ua]
+ua: apagent-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-12
+source: Review of the Autonomous Pentest Agent (ARTEX fork) source code
+source_url: https://github.com/felixreyner/autonomous-pentest-agent-en/blob/d0a57d05548727f86efba797f38306d0284ef469/selfupdate/github.go#L103
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of Autonomous Pentest Agent, a renamed copy of ARTEX
+
+[ua]
+ua: kaiyang-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-18
+source: Review of the kaiyang (ARTEX and Pojun fork) source code
+source_url: https://github.com/3169417664/kaiyang/blob/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2/selfupdate/github.go#L146
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the kaiyang fork. Its enrichment client still sends pojun-enrich/1.0
+
+[ua]
+ua: antifox/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+source: Review of the AntiFox (ARTEX fork) source code
+source_url: https://github.com/AntiFox-AI/antifox/blob/802228484e3ee71692fe2e1175017ce60e82635a/engine/tool/webfetch.go#L188
+notes: Sent to the target by the web fetch tool, in place of norma/0.4. Default from 2026-11-23 until a change on 2026-12-20 replaced it with a common browser string, so older installs still send it

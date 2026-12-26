@@ -1,0 +1,88 @@
+# PwnTerm user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: pwnterm
+name: PwnTerm
+url: https://github.com/expiol/pwnterm
+notes: Open-source red-team agent for the terminal, written in Go. Its HTTP tools keep a user agent set by the agent or operator, and send these defaults only when none is set.
+
+[ua]
+ua: PwnTerm-Go/2
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/tools/http_tool.go#L268
+notes: Sent to the target. Default of the agent's HTTP request tool, also used to fetch OpenAPI files
+
+[ua]
+ua: PwnTerm-Go (pwnterm/*)
+example: PwnTerm-Go (pwnterm/1.0.0)
+regex: ^PwnTerm-Go \(pwnterm/[0-9.]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/utils/http.go#L69
+notes: Sent to any page the agent fetches with its web fetch tool, targets included. The version is fixed at 1.0.0 in the code and does not follow the release
+
+[ua]
+ua: PwnTerm-Oracle/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-18
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/tools/verify_tools.go#L566
+notes: Sent to the target when PwnTerm verifies a finding
+
+[ua]
+ua: PwnTerm-ProofReplay/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-18
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/verify/http.go#L37
+notes: Sent to the target when PwnTerm replays the proof of a finding
+
+[ua]
+ua: pwnterm/*
+example: pwnterm/3.6.0
+regex: ^pwnterm/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/update/update.go#L133
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check. The version follows the release
+
+[ua]
+ua: pwnterm-updater/*
+example: pwnterm-updater/3.6.0
+regex: ^pwnterm-updater/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-18
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/update/apply.go#L186
+notes: Targets may not see this user agent. It is sent to GitHub release downloads, so look for it in that service's logs or in egress logs from the operator host. Updater. The version follows the release
+
+[ua]
+ua: pwnterm-plugin/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-19
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/internal/plugin/archive.go#L465
+notes: Targets may not see this user agent. It is sent to the hosts that serve its plugin archives, so look for it in that service's logs or in egress logs from the operator host. Plugin downloader
+
+[ua]
+ua: pwnterm-npm/*
+example: pwnterm-npm/3.6.0
+regex: ^pwnterm-npm/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+source: Review of the PwnTerm source code
+source_url: https://github.com/expiol/pwnterm/blob/803da537af37ba47b7c96ff6e9a0065c46e5e77c/npm/scripts/postinstall.js#L33
+notes: Targets may not see this user agent. It is sent to GitHub release downloads, so look for it in that service's logs or in egress logs from the operator host. Installer of the npm package. The version follows the package release
