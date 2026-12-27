@@ -199,6 +199,18 @@ test('the log checker finds every listed user agent in each log format, and no o
   await page.close();
 });
 
+test('the supported formats tip opens, fits a phone, and closes', async () => {
+  const page = await open('?tab=logs');
+  await page.setViewportSize({ width: 390, height: 800 });
+  assert.equal(await page.isVisible('.formats .pop'), false);
+  await page.click('.formats summary');
+  const box = await page.locator('.formats .pop').boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 390);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('.formats .pop'), false);
+  await page.close();
+});
+
 test('the log checker counts lines per user agent, copies only what matched, and keeps logs out of the link', async () => {
   const page = await open();
   const [a, b] = main.filter((u) => !u.wildcard && u.ua.includes('/'));

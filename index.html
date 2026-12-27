@@ -71,7 +71,13 @@
   .logs textarea { display: block; width: 100%; height: 132px; padding: 9px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
                    border-radius: 6px; outline: none; resize: vertical; font: 12px/1.6 var(--mono); white-space: pre; overflow: auto; }
   .logs textarea:focus, .logs.drop textarea { border-color: var(--accent); }
-  .logs p { margin: 6px 0 16px; font-size: 12.5px; color: var(--muted); }
+  .logs .note { margin: 6px 0 16px; font-size: 12.5px; color: var(--muted); }
+  .formats { display: inline-block; }
+  .logs .formats summary { padding: 0; background: none; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .logs .formats summary::after { content: none; }
+  .logs .formats .pop { left: 0; right: auto; width: 300px; padding: 12px 14px; line-height: 1.5; }
+  .formats b { font-weight: 600; color: var(--ink); }
+  .formats p { margin: 0 0 8px; } .formats p:last-child { margin: 0; }
   .in-logs .logs { display: block; }
   .in-logs .toolbar, .in-logs .toggle, .in-logs.no-logs .bar, .in-logs.no-logs table { display: none; }
   .lines { margin-left: 10px; font-size: 12.5px; color: var(--muted); }
@@ -225,7 +231,17 @@
   <div class="tabs"><button type="button" id="tab-list" aria-pressed="true">User agents</button><button type="button" id="tab-logs" aria-pressed="false">Check logs</button></div>
   <div class="logs" id="logs">
     <textarea id="log" placeholder="Paste log lines, or drop a file here" aria-label="Log lines to check" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <p>Checked in your browser. Nothing is uploaded.</p>
+    <div class="note">Checked in your browser. Nothing is uploaded.
+      <details class="menu formats">
+        <summary>Supported formats</summary>
+        <div class="pop">
+          <b>Works with</b>
+          <p>Apache, nginx, IIS, CloudFront, CloudTrail, AWS load balancer and WAF, JSON, CSV, CEF, key=value, tab or pipe separated, raw headers, plain lists</p>
+          <b>Doesn't work with</b>
+          <p>.gz, .zip, .evtx, Excel, PDF, or files over 200&nbsp;MB</p>
+        </div>
+      </details>
+    </div>
   </div>
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search, or paste a User-Agent to match it" aria-label="Search or match a User-Agent" autocomplete="off" spellcheck="false">
