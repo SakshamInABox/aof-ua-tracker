@@ -8,7 +8,7 @@ Usage:
   python3 scripts/build.py --site _site   # also assemble the deployable site in _site/
 
 The --site build fills index.html with the list as plain HTML (for search engines
-and no-JS readers), writes a page per tool (tools/<id>/, from tool.html), and adds Dataset
+and no-JS readers), writes a page per tool (tools/<id>/), and adds Dataset
 structured data, feed.xml (RSS), sitemap.xml and robots.txt.
 
 The added and modified dates, new-7d.* and changes.json come from the Git history
@@ -300,13 +300,13 @@ def ua_html(u):
     return '<span class="star">*</span>'.join(html.escape(p) for p in parts)
 
 
-def render_rows(out):
-    """Plain HTML rows matching the table the page script draws (heuristics stay hidden)."""
+def render_rows(out, tool=None):
+    """Plain HTML rows matching the table the page script draws (heuristics stay hidden). A tool's page gets the details too."""
     names = {t["id"]: t["name"] for t in out["tools"]}
     e = lambda v: html.escape(str(v), quote=True)
     rows = []
     for u in out["user_agents"]:
-        if u["heuristic"]:
+        if u["heuristic"] or (tool and u["tool"] != tool):
             continue
         ua = ua_html(u)
         g = u["generation"] if u["generation"] in GEN_LABEL else "unknown"
@@ -316,6 +316,13 @@ def render_rows(out):
                else '<span class="disabled">No public source</span>')
         rows.append(f'<tr class="row"><td class="ua">{ua}</td><td class="tool"><a href="tools/{u["tool"]}/">{e(names.get(u["tool"], u["tool"]))}</a></td>'
                     f'<td class="gen">{gen}</td><td class="act"><span class="acts">{act}</span></td></tr>')
+        if tool:
+            seen_in = ", ".join(out["meta"]["seen_in_values"][k] for k in u["seen_in"])
+            facts = [("Example", u["example"], "wide mono"), ("Confidence", u["confidence"].capitalize(), ""),
+                     ("First reported", u["first_seen"], ""), ("Seen in", seen_in, "seen"), ("Notes", u["notes"], "notes")]
+            rows.append('<tr class="detail"><td colspan="4"><div class="code"><div class="head"><b>Regex</b></div>'
+                        f'<code>{e(u["regex"])}</code></div><dl>'
+                        + "".join(f'<div class="{c}"><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v, c in facts if v) + "</dl></td></tr>")
     return "\n".join(rows)
 
 
@@ -384,52 +391,44 @@ def rss(out, changes):
 """
 
 
-def tool_page(tool, uas, seen_in, template, index):
-    """One tool's page. Its styles and footer come from index.html, so the two never drift apart."""
+def tool_page(out, tool, index):
+    """One tool's page: index.html with its own title, intro and rows. The page script sees data-tool and keeps to that tool."""
     e = lambda v: html.escape(str(v), quote=True)
     name, url = e(tool["name"]), f"{SITE_URL}tools/{tool['id']}/"
-    count = f"{len(uas)} User-Agent string" + ("" if len(uas) == 1 else "s")
+    uas = [u for u in out["user_agents"] if u["tool"] == tool["id"] and not u["heuristic"]]
+    count = len(uas)
+    stats = [("User agents", count), ("Hard-coded", f'{sum(u["generation"] == "hardcoded" for u in uas)} of {count}'),
+             ("First reported", min((u["first_seen"] for u in uas if u["first_seen"]), default="Unknown")),
+             ("Latest addition", max(u["added"] for u in uas))]
     intro = tool["notes"] or f"User-Agent strings linked to {tool['name']}, for hunting in proxy, WAF, CDN and cloud audit logs."
     if intro[-1] not in ".!?":
         intro += "."
-    hard = sum(u["generation"] == "hardcoded" for u in uas)
-    facts = [("User agents", len(uas)), ("Hard-coded", f"{hard} of {len(uas)}"),
-             ("First reported", min((u["first_seen"] for u in uas if u["first_seen"]), default="Unknown")),
-             ("Latest addition", max(u["added"] for u in uas))]
-    entries = []
-    for u in uas:
-        meta = [f'<span><span class="dot {u["generation"]}"></span>{GEN_LABEL[u["generation"]]}</span>']
-        if u["wildcard"]:
-            meta.append('<span class="wc">wildcard</span>')
-        if u["confidence"]:
-            meta.append(f'<span>{u["confidence"].capitalize()} confidence</span>')
-        if u["first_seen"]:
-            meta.append(f'<span>First reported {u["first_seen"]}</span>')
-        if u["seen_in"]:
-            meta.append(f'<span>{e(", ".join(seen_in[k] for k in u["seen_in"]))}</span>')
-        meta.append(f'<a href="{e(u["source_url"])}" target="_blank" rel="noopener noreferrer">View source ↗</a>' if u["source_url"]
-                    else "<span>No public source</span>")
-        entries.append(f'  <section class="entry"><h2>{ua_html(u)}</h2>'
-                       + (f'<p>{e(u["notes"])}</p>' if u["notes"] else "")
-                       + (f'<p class="example">Example: <code>{e(u["example"])}</code></p>' if u["example"] else "")
-                       + '<div class="code"><div class="head"><b>Regex</b><button type="button" aria-label="Copy regex">Copy</button></div>'
-                       + f'<code>{e(u["regex"])}</code></div><div class="meta">{"".join(meta)}</div></section>')
+    about = e(f"{count} User-Agent string{'' if count == 1 else 's'} linked to {tool['name']}, with a regex, notes and source for each. "
+              "For threat hunting in proxy, WAF, CDN and cloud audit logs.")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "All user agents", "item": SITE_URL},
         {"@type": "ListItem", "position": 2, "name": tool["name"], "item": url}]}
-    footer = re.search(r"<footer>.*?</footer>", index, re.S)[0]
-    values = {
-        "name": name,
-        "url": url,
-        "description": e(f"{count} linked to {tool['name']}, with a regex, notes and source for each. For threat hunting in proxy, WAF, CDN and cloud audit logs."),
-        "jsonld": '<script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>",
-        "style": re.search(r"<style>(.*?)</style>", index, re.S)[1].rstrip(),
-        "intro": e(intro),
-        "facts": '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>",
-        "entries": "\n".join(entries),
-        "footer": re.sub(r'href="(?!https?:)', 'href="../../', footer),
-    }
-    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
+    page = index
+    for pattern, new in [
+        (r'<html lang="en">', f'<html lang="en" data-tool="{tool["id"]}">'),
+        (r"(?<=<title>).*?(?=</title>)", f"{name} User-Agents: strings and regexes | AOF User-Agent Tracker"),
+        (r'(?<=<meta name="description" content=").*?(?=">)', about),
+        (r'(?<=<link rel="canonical" href=").*?(?=">)', url),
+        (r'(?<=<meta property="og:title" content=").*?(?=">)', f"{name} User-Agents"),
+        (r'(?<=<meta property="og:description" content=").*?(?=">)', about),
+        (r'(?<=<meta property="og:url" content=").*?(?=">)', url),
+        (r"<!--JSONLD-->", '<script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>"),
+        (r"  <header>", f'  <p class="crumb"><a href="../../">All user agents</a> / {name}</p>\n  <header>'),
+        (r"(?<=<h1>).*?(?=</h1>)", f"{name} user agents"),
+        (r'(?<=<p class="lede">).*?(?=</p>)', e(intro)),
+        (r'  <div class="tabs">', '  <dl class="stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + '</dl>\n  <div class="tabs">'),
+        (r'(?<=href=")(?=feed\.xml"|data/)', "../../"),
+        (r"<!--ROWS-->.*?<!--/ROWS-->", render_rows(out, tool["id"])),
+    ]:
+        page, hits = re.subn(pattern, lambda _: new, page, flags=re.S)
+        if not hits:
+            sys.exit(f"index.html no longer contains {pattern}, which the tool pages need")
+    return page
 
 
 def build_site(out, changes, dest):
@@ -438,11 +437,10 @@ def build_site(out, changes, dest):
         shutil.rmtree(dest)
     shutil.copytree(DATA, dest / "data")
     page = (ROOT / "index.html").read_text(encoding="utf-8")
+    page = index = page.replace("<!--UPDATED-->", "Updated " + out["meta"]["updated"], 1)
     page = re.sub(r"<!--ROWS-->.*?<!--/ROWS-->", lambda _: render_rows(out), page, count=1, flags=re.S)
     page = page.replace("<!--JSONLD-->", json_ld(out), 1)
-    page = page.replace("<!--UPDATED-->", "Updated " + out["meta"]["updated"], 1)
     (dest / "index.html").write_text(page, encoding="utf-8")
-    template = (ROOT / "tool.html").read_text(encoding="utf-8")
     urls = [(SITE_URL, out["meta"]["updated"])]
     for tool in out["tools"]:
         uas = [u for u in out["user_agents"] if u["tool"] == tool["id"] and not u["heuristic"]]
@@ -450,7 +448,7 @@ def build_site(out, changes, dest):
             continue
         folder = dest / "tools" / tool["id"]
         folder.mkdir(parents=True)
-        (folder / "index.html").write_text(tool_page(tool, uas, out["meta"]["seen_in_values"], template, page), encoding="utf-8")
+        (folder / "index.html").write_text(tool_page(out, tool, index), encoding="utf-8")
         urls.append((f"{SITE_URL}tools/{tool['id']}/", max(u["modified"] for u in uas)))
     for extra in ("og.png",):
         if (ROOT / extra).exists():

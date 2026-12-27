@@ -28,7 +28,7 @@ Entries with a variable part, such as a version number or a task counter, are al
 - The page shows the first 100 matches, with a button to show more or all. Search, filters, copy and export always cover every match.
 - An opened entry can switch its regex between Exact and Any version, which still matches when the tool changes its version number.
 - The Check logs tab finds listed user agents, and other versions of them, in pasted log lines or a dropped file. It reads any text log that contains the full User-Agent, including Apache, nginx, IIS, CloudFront, CloudTrail, AWS WAF, JSON, CSV, CEF, tab-separated and key=value logs, and runs entirely in the browser.
-- Click a tool's name for its own page, such as [RedAmon](https://aof.s4.nz/tools/redamon/), with every user agent, regex, note and source in plain view.
+- Click a tool's name for its own page, such as [RedAmon](https://aof.s4.nz/tools/redamon/), which is the same list narrowed to that tool.
 - Export the current view as TXT, regex TXT, CSV or JSON.
 - Filters are kept in the URL, so a filtered view can be shared as a link.
 - Heuristics (broad patterns such as the ARTEX intent-ID suffix) are hidden and left out of copies and exports unless **Include heuristics** is on. They have their own copy and export, and `data/heuristics.txt`.
@@ -55,8 +55,7 @@ These addresses stay the same, and existing fields are never renamed or removed.
 ## Repository layout
 
 ```
-index.html                 The main page: HTML, CSS and JS inline, no dependencies
-tool.html                  Template for the page each tool gets, filled in by the build
+index.html                 The main page, and the base for each tool's page: HTML, CSS and JS inline, no dependencies
 data/tools/<tool-id>.txt   Source data: one plain text file per tool (edit these)
 scripts/build.py           Validates the data and generates data/user-agents.* (Python 3, standard library only)
                            --site _site also writes the deployable page with the list as plain HTML, a page per tool, feed.xml, sitemap.xml and robots.txt

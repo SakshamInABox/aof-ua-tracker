@@ -315,9 +315,13 @@ test('a tool name opens its page, and a row still opens in place', async () => {
   await page.click('#rows td.tool a');
   await page.waitForURL(`${base}tools/${tool}/`);
   const own = main.filter((u) => u.tool === tool);
-  assert.equal(await page.locator('.entry').count(), own.length);
-  await page.click('.entry .code button');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), own[0].regex);
+  await page.waitForSelector('#rows tr.row button');
+  assert.equal(await page.locator('#rows tr.row').count(), own.length);
+  assert.equal(await page.locator('tr.detail:visible').count(), 0);
+  assert.equal(await page.locator('tr.detail').count(), own.length, 'details stay in the page while closed');
+  await page.click('#rows tr.row td.ua');
+  assert.equal(await page.locator('tr.detail:visible').count(), 1);
+  assert.deepEqual(await copied(page, 'all'), own.slice().map((u) => u.ua));
   await page.click('.crumb a');
   await page.waitForURL(base);
   assert.deepEqual(page.errors, []);
@@ -330,9 +334,20 @@ test('every tool page fits a phone, and its links work', async () => {
   const links = new Set();
   for (const tool of new Set(main.map((u) => u.tool))) {
     await page.goto(`${base}tools/${tool}/`);
+    await page.waitForSelector('#rows tr.row button');
+    await page.click('#rows tr.row td.ua');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tool} is too wide`);
     for (const href of await page.$$eval('.crumb a, footer a', (a) => a.map((x) => x.href))) if (href.startsWith(base)) links.add(href);
   }
   for (const href of links) assert.equal((await page.request.get(href)).status(), 200, href);
   await page.close();
+});
+
+test('a tool page is readable without JavaScript', async () => {
+  const c = await browser.newContext({ javaScriptEnabled: false });
+  const page = await c.newPage();
+  const { tool } = main.find((u) => u.notes);
+  await page.goto(`${base}tools/${tool}/`);
+  assert.equal(await page.locator('tr.detail:visible').count(), main.filter((u) => u.tool === tool).length);
+  await c.close();
 });

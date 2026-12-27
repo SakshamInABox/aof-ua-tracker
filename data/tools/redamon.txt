@@ -5,7 +5,7 @@
 id: redamon
 name: RedAmon
 url: https://github.com/samugit83/redamon
-notes: Named-module UAs (RedAmon-*) are hard-coded, but the agent stealth rules tell the model to use realistic browser UAs and --random-user-agent, so agent-driven traffic is usually dynamic. Recon httpx/katana use a fixed generic Chrome 120 string.
+notes: RedAmon is an open-source penetration testing framework driven by an AI agent, which finds weaknesses, tries to exploit them and can propose code fixes. Several of its modules send a fixed RedAmon name. The agent itself is told to look like a normal browser, so a clean search for these names does not rule RedAmon out.
 
 [ua]
 ua: Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0)

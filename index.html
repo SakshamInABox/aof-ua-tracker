@@ -95,7 +95,7 @@
   .bar .count { margin-right: auto; }
   .bar .hint { color: var(--accent); }
   .menu { position: relative; }
-  .menu summary { list-style: none; cursor: pointer; padding: 6px 10px; border-radius: 6px; color: var(--ink); user-select: none; }
+  .menu summary { list-style: none; cursor: pointer; white-space: nowrap; padding: 6px 10px; border-radius: 6px; color: var(--ink); user-select: none; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu summary::after { content: " ▾"; color: var(--faint); font-size: 11px; }
   .menu summary:hover, .menu[open] summary { background: var(--hover); }
@@ -138,7 +138,17 @@
   td.act button:hover, td.act a:hover { color: var(--accent); }
   td.act .disabled { font-size: 12px; color: var(--faint); cursor: default; }
 
-  tr.row[hidden], .js #rows.pre > tr:nth-child(n+101) { display: none; }
+  tr.row[hidden], tr.detail[hidden], .js:not([data-tool]) #rows.pre > tr:nth-child(n+101) { display: none; }
+  /* A tool's own page: the same list, already narrowed to that tool */
+  .crumb { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .crumb a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .crumb a:hover { color: var(--ink); }
+  [data-tool] .about { margin-bottom: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px; margin: 0 0 22px; padding: 14px 0; font-size: 13px;
+           border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats dt { font-size: 12px; color: var(--muted); } .stats dd { margin: 0; }
+  .js[data-tool] #rows.pre > tr.detail, .js[data-tool] #rows.pre > tr:nth-child(n+201) { display: none; }
+  [data-tool] .tabs, [data-tool] #tool, [data-tool] th:nth-child(2), [data-tool] td.tool, .no-heur .toggle, .no-heur [data-copy=heur], .no-heur [data-export=heur] { display: none; }
   .more { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: -84px; padding-top: 74px;
           background: linear-gradient(transparent, var(--bg) 66%); color: var(--muted); font-size: 12px; pointer-events: none; }
   .more.flat { margin-top: 0; padding-top: 16px; background: none; }      /* the last row is open: keep it readable */
@@ -191,13 +201,15 @@
 
   @media (max-width: 720px) {
     main { padding-top: 32px; }
+    .stats { grid-template-columns: 1fr 1fr; }
     thead { display: none; }
     table, tbody, tr.detail, tr.detail td { display: block; }
     tbody tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
     tbody tr.row td { border: 0; padding: 4px 12px; }
     td.ua { grid-column: 1 / -1; width: auto; padding-top: 12px !important; }
     td.tool { grid-column: 1; } td.gen { grid-column: 2; text-align: right; }
-    td.act { grid-column: 1 / -1; text-align: left; padding-bottom: 14px !important; }
+    [data-tool] td.gen { grid-column: 1 / -1; text-align: left; }
+    td.act { grid-column: 1 / -1; width: auto; text-align: left; padding-bottom: 14px !important; }
     tbody tr.row { border-bottom: 1px solid var(--line); }
     tr.detail dl { grid-template-columns: 1fr 1fr; }
     footer { grid-template-columns: 1fr 1fr; } footer > :first-child { grid-column: 1 / -1; }
@@ -327,6 +339,7 @@
   const GEN = { hardcoded: 'Hard-coded', dynamic: 'Dynamic', unknown: 'Unknown' };
   const $ = (s) => document.querySelector(s);
   const PAGE = 100;
+  const TOOL = document.documentElement.dataset.tool, ROOT = TOOL ? '../../' : '';      // set on a tool's own page
   const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE, tab: 'list', logs: null, anyVersion: false };
 
   function el(tag, attrs = {}, ...kids) {
@@ -393,7 +406,8 @@
     const p = new URLSearchParams(location.search);
     for (const k of FILTERS) if (p.has(k)) $('#' + k).value = p.get(k);
     $('#heur').checked = p.get('heur') === '1';
-    if (p.get('tab') === 'logs') state.tab = 'logs';
+    if (TOOL) $('#tool').value = '';
+    else if (p.get('tab') === 'logs') state.tab = 'logs';
   }
 
   // Log checker. Pulls the likely User-Agent values out of one log line, whatever the format.
@@ -572,7 +586,7 @@
         acts.append(a);
       } else acts.append(el('span', { class: 'disabled', text: 'No public source', title: 'Submitted to this tracker, not published elsewhere' }));
 
-      const link = u.heuristic ? toolName(u.tool) : el('a', { href: `tools/${u.tool}/`, text: toolName(u.tool) });
+      const link = u.heuristic ? toolName(u.tool) : el('a', { href: `${ROOT}tools/${u.tool}/`, text: toolName(u.tool) });
       if (!u.heuristic) link.addEventListener('click', (e) => e.stopPropagation());
       const row = el('tr', { class: 'row' + (state.open.has(u.id) ? ' open' : ''), tabindex: '0', 'aria-expanded': String(state.open.has(u.id)) },
         el('td', { class: 'ua' }, uaNode(u)),
@@ -584,7 +598,12 @@
       row.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === row) toggle(); });
       body.append(row);
       row.hidden = i >= state.limit;      // every match stays in the page; only the first ones show
-      if (state.open.has(u.id) && !row.hidden) body.append(detailRow(u));
+      const open = state.open.has(u.id) && !row.hidden;
+      if (open || TOOL) {      // a tool's page keeps every detail in the page, so search engines can read it
+        const detail = detailRow(u);
+        detail.hidden = !open;
+        body.append(detail);
+      }
     }
     const left = state.view.length - state.limit;
     $('#more').hidden = left <= 0;
@@ -682,7 +701,7 @@
   async function init() {
     wireTheme();
     try {
-      const res = await fetch('data/user-agents.json', { cache: 'no-cache' });
+      const res = await fetch(ROOT + 'data/user-agents.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
     } catch (e) {
@@ -691,7 +710,8 @@
       return;
     }
     state.data.tools = state.data.tools || [];
-    state.data.user_agents = state.data.user_agents || [];
+    state.data.user_agents = (state.data.user_agents || []).filter((u) => !TOOL || u.tool === TOOL);
+    document.documentElement.classList.toggle('no-heur', !state.data.user_agents.some((u) => u.heuristic));
     for (const t of state.data.tools) state.tools[t.id] = t;
     for (const u of state.data.user_agents) {
       try { u._rx = u.regex ? new RegExp(u.regex) : null; } catch { u._rx = null; }

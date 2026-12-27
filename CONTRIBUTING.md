@@ -24,7 +24,7 @@ Plain text. Lines starting with `#` are comments. Each file has one `[tool]` sec
 id: neurosploit
 name: NeuroSploit
 url: https://github.com/example/neurosploit
-notes: Optional free text about the tool.
+notes: What the tool is, then what that means for its user agents. Shown at the top of its page.
 
 [ua]
 ua: NeuroSploit/*

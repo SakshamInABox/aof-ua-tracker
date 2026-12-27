@@ -5,7 +5,7 @@
 id: cyberstrikeai
 name: CyberStrikeAI
 url: https://github.com/AIPentest/CyberStrikeAI
-notes: Elastic reports its skills tell the agent to switch UA after a block, so expect rotation beyond the defaults.
+notes: CyberStrikeAI is an open-source security testing platform, written in Go, that lets an AI agent run more than 100 security tools. Team Cymru linked it to a campaign that compromised more than 500 FortiGate devices. Elastic reports that it tells the agent to change user agent after a block, so expect names beyond the ones listed here.
 
 [ua]
 ua: CyberStrikeAI-Docker-build
