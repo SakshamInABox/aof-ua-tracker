@@ -248,6 +248,7 @@ class ToolPages(unittest.TestCase):
         self.assertIn("Demo&lt;b&gt;/1.0", page)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; &amp; more", page)
         self.assertNotIn("<script>alert", page)
+        self.assertIn("/edit/main/data/tools/demo.txt", page, "a tool without a description asks for one")
         self.assertNotIn("Broad*", page)
         self.assertFalse((r.dir / "_site/tools/other").exists(), "a tool with only heuristics gets no page")
 
@@ -322,10 +323,12 @@ class RealData(unittest.TestCase):
     def test_every_tool_has_a_page_with_all_its_entries(self):
         pages = {p.parent.name: p.read_text(encoding="utf-8") for p in (self.repo.dir / "_site/tools").glob("*/index.html")}
         self.assertEqual(set(pages), {u["tool"] for u in self.main})
+        notes = {t["id"]: t["notes"] for t in self.repo.json("user-agents.json")["tools"]}
         for tool, page in pages.items():
             uas = [u for u in self.main if u["tool"] == tool]
             self.assertEqual(page.count('<tr class="row">'), len(uas), tool)
             self.assertIn(f'<link rel="canonical" href="https://aof.s4.nz/tools/{tool}/">', page)
+            self.assertEqual("/edit/main/data/tools/" in page, not notes[tool], tool)
             hard = sum(u["generation"] == "hardcoded" for u in uas)
             self.assertIn(f"<dt>Hard-coded</dt><dd>{hard} of {len(uas)}</dd>", page)
             for u in uas:

@@ -4,6 +4,7 @@
 [tool]
 id: autopt
 name: AutoPT
+notes: AutoPT is an automated web penetration testing agent driven by AI models, introduced in a 2024 research paper. The name listed here is sent each time the agent reads a web page.
 
 [ua]
 ua: AutoPT/1.0

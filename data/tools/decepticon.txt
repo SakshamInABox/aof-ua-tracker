@@ -4,6 +4,7 @@
 [tool]
 id: decepticon
 name: Decepticon
+notes: Decepticon is an open-source autonomous red team agent. Most names listed here go to its own components and to outside services such as crt.sh and AI model providers, so look for them in outbound logs, not at the target.
 
 [ua]
 ua: codex_cli_rs/0.0.0 (Unknown 0; unknown) unknown

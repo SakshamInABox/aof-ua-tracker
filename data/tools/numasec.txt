@@ -4,6 +4,7 @@
 [tool]
 id: numasec
 name: numasec
+notes: numasec is an open-source AI penetration testing agent that chains exploits together. Its application security probe sends a fixed name to targets. Other names go to AI model providers and vulnerability data services.
 
 [ua]
 ua: numasec

@@ -4,6 +4,7 @@
 [tool]
 id: nebula
 name: Nebula
+notes: Nebula is an AI penetration testing assistant for the command line that can run on local AI models. The names listed here come from its own client, containers and page fetcher, not from its attack tools.
 
 [ua]
 ua: nebula-chat

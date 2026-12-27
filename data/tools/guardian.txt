@@ -4,6 +4,7 @@
 [tool]
 id: guardian
 name: Guardian
+notes: Guardian is an open-source AI penetration testing framework that directs several AI models across 19 security tools. The name listed here comes from its screenshot tool, which loads each live page it finds.
 
 [ua]
 ua: Guardian-CLI/4 (security testing; +authorized engagement)

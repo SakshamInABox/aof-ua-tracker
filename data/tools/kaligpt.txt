@@ -4,6 +4,7 @@
 [tool]
 id: kaligpt
 name: KaliGPT
+notes: KaliGPT is an AI assistant for ethical hacking on Linux that works with several AI models. Neither name listed here mentions KaliGPT, and LocalScraper is generic enough that other tools may use it.
 
 [ua]
 ua: HackerX WebRequestFramework/1.0

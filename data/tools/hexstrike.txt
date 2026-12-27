@@ -5,6 +5,7 @@
 id: hexstrike
 name: HexStrike-AI
 url: https://github.com/0x4m4/hexstrike-ai
+notes: HexStrike-AI is a tool server that lets AI agents run more than 150 security tools. In 2025 Check Point reported attackers discussing its use against newly disclosed Citrix NetScaler flaws. Its browser and HTTP tools send fixed names. Names added by modified copies are listed here too.
 
 [ua]
 ua: HexStrike-BrowserAgent/1.0

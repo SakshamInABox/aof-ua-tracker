@@ -5,6 +5,7 @@
 id: bugtraceai
 name: BugTraceAI
 url: https://github.com/BugTraceAI/BugTraceAI-CLI
+notes: BugTraceAI is an autonomous framework in which AI agents find, check and report web application vulnerabilities. It sets its own name on nuclei scans only when they carry custom headers or cookies.
 
 [ua]
 ua: BugtraceAI/1.0

@@ -4,6 +4,7 @@
 [tool]
 id: prompt-packs
 name: prompt-packs
+notes: This is not one tool. It groups several public sets of instructions and scripts that turn a general AI coding agent into a penetration tester. Several names listed here come from their vulnerability lookup scripts.
 
 [ua]
 ua: vibe-pentest-deserialization-payload/1.0

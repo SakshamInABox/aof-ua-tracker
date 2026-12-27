@@ -4,6 +4,7 @@
 [tool]
 id: cyber-harness
 name: cyber-harness (AIScan)
+notes: cyber-harness is an AI security scanning tool from chainreactors, called AIScan until September 2026. It sends very short names such as cyber and aiscan, so match the whole value to avoid false hits.
 
 [ua]
 ua: aiscan
