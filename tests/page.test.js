@@ -32,7 +32,7 @@ async function open(query = '') {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
   await page.goto(base + query);
-  await page.waitForSelector('#rows tr.row button, #rows .empty');
+  await page.waitForSelector('#rows tr.row button, .no-logs.in-logs #rows', { state: 'attached' });
   return page;
 }
 const visible = (page) => page.locator('#rows tr.row:visible').count();
@@ -149,6 +149,65 @@ test('an opened entry shows its regex with a copy button, and every detail it ha
     await row.locator('td.ua').click();
   }
   assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+// The same user agent as each common log format writes it.
+const FORMATS = {
+  'a plain list': (ua) => ua,
+  'Apache or nginx': (ua) => `198.51.100.7 - - [26/Dec/2026:04:12:03 +0000] "GET /strix HTTP/1.1" 404 153 "https://example.com/ARTEX" "${ua.replace(/["\\]/g, '\\$&')}"`,
+  'JSON': (ua) => JSON.stringify({ app: 'strix', request: { path: '/x', userAgent: ua } }),
+  'AWS WAF': (ua) => JSON.stringify({ httpRequest: { headers: [{ name: 'Host', value: 'strix' }, { name: 'User-Agent', value: ua }] } }),
+  'tab separated': (ua) => ['1766722323.1', '198.51.100.7', 'GET', '/x', ua, '404'].join('\t'),
+  'key=value': (ua) => `level=info status=404 user_agent="${ua.replace(/["\\]/g, '\\$&')}" ms=12`,
+  'raw headers': (ua) => `User-Agent: ${ua}`,
+};
+const ORDINARY = ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'curl/8.5.0', 'python-requests/2.32.3', 'kube-probe/1.29', 'Googlebot/2.1 (+http://www.google.com/bot.html)'];
+const logCount = async (page, text) => {
+  await page.fill('#log', text);
+  const total = text.split('\n').filter((l) => l && l[0] !== '#').length;
+  await page.waitForFunction((n) => document.querySelector('#count').textContent.includes(` of ${n} line`), total);
+  return Number((await page.textContent('#count')).split(' ')[0]);
+};
+
+test('the log checker finds every listed user agent in each log format, and no ordinary ones', async () => {
+  const samples = main.map((u) => (u.wildcard ? u.example : u.ua)).filter(Boolean);
+  const page = await open('?tab=logs');
+  assert.equal(await page.isVisible('table'), false, 'nothing listed before a log is pasted');
+  for (const [name, line] of Object.entries(FORMATS)) {
+    assert.equal(await logCount(page, samples.map(line).join('\n')), samples.length, name);
+    assert.equal(await logCount(page, ORDINARY.map(line).concat('x').join('\r\n')), 0, `${name}, ordinary clients`);
+  }
+  const iis = (list) => ['#Fields: date time cs-uri-stem cs(User-Agent) sc-status', ...list.map((ua) => `2026-12-26 04:12:03 /strix ${ua.replace(/ /g, '+')} 404`)].join('\n');
+  assert.equal(await logCount(page, iis(samples.filter((ua) => !ua.includes('+')))), samples.filter((ua) => !ua.includes('+')).length, 'IIS');
+  assert.equal(await logCount(page, iis(ORDINARY)), 0, 'IIS, ordinary clients');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('the log checker counts lines per user agent, copies only what matched, and keeps logs out of the link', async () => {
+  const page = await open();
+  const [a, b] = main.filter((u) => !u.wildcard && u.ua.includes('/'));
+  const line = FORMATS['Apache or nginx'];
+  await page.click('#tab-logs');
+  assert.equal(await logCount(page, [a.ua, b.ua, a.ua, ORDINARY[0]].map(line).join('\n')), 3);
+  const rows = Object.fromEntries(await page.$$eval('#rows tr.row', (r) => r.map((x) => [x.querySelector('.ua').textContent, x.querySelector('.lines').textContent])));
+  assert.deepEqual(rows, { [a.ua]: '2 lines', [b.ua]: '1 line' });
+  assert.deepEqual((await copied(page, 'all')).sort(), [a.ua, b.ua].sort());
+  assert.equal(new URL(page.url()).search, '?tab=logs');
+  await page.click('#tab-list');
+  assert.equal(await page.locator('#rows tr.row').count(), main.length, 'the list is unchanged');
+  await page.click('#tab-logs');
+  assert.equal(await page.locator('#rows tr.row').count(), 2, 'results are kept when switching tabs');
+  await page.close();
+});
+
+test('the log checker offers heuristic matches separately', async () => {
+  const page = await open('?tab=logs');
+  assert.equal(await logCount(page, 'my-authorized-check/9\nx'), 0);
+  assert.match(await page.textContent('#count'), /1 more by heuristic/);
+  await page.click('#count button');
+  assert.equal(await page.locator('#rows tr.row').count(), 1);
   await page.close();
 });
 

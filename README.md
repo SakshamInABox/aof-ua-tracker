@@ -24,6 +24,7 @@ Entries with a variable part, such as a version number or a task counter, are al
 - Filter by tool, by generation tag, and by exact or wildcard. An opened entry says where the UA was seen.
 - Copy one UA or its regex, or copy everything in the current view: all UAs, exact UAs only, or regexes, one per line.
 - The page shows the first 100 matches, with a button to show more or all. Search, filters, copy and export always cover every match.
+- The Check logs tab finds listed user agents in pasted log lines or a dropped file. It reads plain lists, Apache and nginx, IIS, JSON, AWS WAF, tab-separated and key=value logs, and runs entirely in the browser.
 - Export the current view as TXT, regex TXT, CSV or JSON.
 - Filters are kept in the URL, so a filtered view can be shared as a link.
 - Heuristics (broad patterns such as the ARTEX intent-ID suffix) are hidden and left out of copies and exports unless **Include heuristics** is on. They have their own copy and export, and `data/heuristics.txt`.

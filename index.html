@@ -62,6 +62,20 @@
   .about dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 0; max-width: 640px; }
   .about dt { white-space: nowrap; } .about dd { margin: 0; }
 
+  .tabs { display: none; gap: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .js .tabs { display: flex; }
+  .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 6px 0; cursor: pointer; color: var(--muted); }
+  .tabs button:hover, .tabs [aria-pressed=true] { color: var(--ink); }
+  .tabs [aria-pressed=true] { border-bottom-color: var(--accent); }
+  .logs { display: none; }
+  .logs textarea { display: block; width: 100%; height: 132px; padding: 9px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+                   border-radius: 6px; outline: none; resize: vertical; font: 12px/1.6 var(--mono); white-space: pre; overflow: auto; }
+  .logs textarea:focus, .logs.drop textarea { border-color: var(--accent); }
+  .logs p { margin: 6px 0 16px; font-size: 12.5px; color: var(--muted); }
+  .in-logs .logs { display: block; }
+  .in-logs .toolbar, .in-logs .toggle, .in-logs.no-logs .bar, .in-logs.no-logs table { display: none; }
+  .lines { margin-left: 10px; font-size: 12.5px; color: var(--muted); }
+
   .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .toolbar input { flex: 1 1 300px; min-width: 0; height: 36px; padding: 0 12px; background: var(--surface);
                    border: 1px solid var(--line); border-radius: 6px; outline: none; }
@@ -203,6 +217,11 @@
     </dl>
   </details>
 
+  <div class="tabs"><button type="button" id="tab-list" aria-pressed="true">User agents</button><button type="button" id="tab-logs" aria-pressed="false">Check logs</button></div>
+  <div class="logs" id="logs">
+    <textarea id="log" placeholder="Paste log lines, or drop a file here" aria-label="Log lines to check" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p>Checked in your browser. Nothing is uploaded.</p>
+  </div>
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search, or paste a User-Agent to match it" aria-label="Search or match a User-Agent" autocomplete="off" spellcheck="false">
     <select id="tool" aria-label="Tool"><option value="">All tools</option></select>
@@ -285,7 +304,7 @@
   const GEN = { hardcoded: 'Hard-coded', dynamic: 'Dynamic', unknown: 'Unknown' };
   const $ = (s) => document.querySelector(s);
   const PAGE = 100;
-  const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE };
+  const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE, tab: 'list', logs: null };
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -343,6 +362,7 @@
     const p = new URLSearchParams();
     for (const k of FILTERS) if (f[k]) p.set(k, f[k]);
     if (f.heur) p.set('heur', '1');
+    if (state.tab === 'logs') p.set('tab', 'logs');      // the log text itself never goes in the link
     const qs = p.toString();
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
@@ -350,7 +370,83 @@
     const p = new URLSearchParams(location.search);
     for (const k of FILTERS) if (p.has(k)) $('#' + k).value = p.get(k);
     $('#heur').checked = p.get('heur') === '1';
+    if (p.get('tab') === 'logs') state.tab = 'logs';
   }
+
+  // Log checker. Pulls the likely User-Agent values out of one log line, whatever the format.
+  const AGENT_KEY = /agent|^(cs[-_]?)?ua$/i;
+  const unescape = (t) => t.replace(/\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|(["'\\/]))/g, (_, x, u, c) => c || String.fromCharCode(parseInt(x || u, 16)));
+  function fromJson(line) {
+    let root;
+    try { root = JSON.parse(line); } catch { return null; }
+    const named = [], other = [];
+    (function walk(v, agent) {
+      if (typeof v === 'string') (agent ? named : other).push(v);
+      else if (Array.isArray(v)) v.forEach((x) => walk(x, agent));
+      else if (v && typeof v === 'object') {
+        const header = typeof v.name === 'string' && AGENT_KEY.test(v.name);      // AWS WAF: {"name": "User-Agent", "value": "..."}
+        for (const [k, x] of Object.entries(v)) if (!(header && k === 'name')) walk(x, agent || header || AGENT_KEY.test(k));
+      }
+    })(root, false);
+    return named.length ? named : other;
+  }
+  function candidates(line, column) {
+    if (/^[[{"]/.test(line)) { const j = fromJson(line); if (j) return j; }
+    if (column >= 0) return [(line.split(/\s+/)[column] || '').replace(/\+/g, ' ')];      // IIS writes spaces as +
+    if (line.includes('\t')) return line.split('\t').map((x) => x.trim().replace(/^"(.*)"$/, '$1'));
+    const out = [line];
+    const quoted = line.match(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g);
+    if (quoted) out.push(...quoted.map((x) => unescape(x.slice(1, -1))));
+    const named = line.match(/(?:agent|\bua)["']?\s*[:=]\s*(.+)$/i);
+    if (named) out.push(named[1], named[1].split(/\s/)[0]);
+    if (!quoted) out.push(...line.split(/\s+/).filter((x) => /[-_+/]/.test(x)).map((x) => x.replace(/\+/g, ' ')));
+    return out.filter((x, i) => !i && !quoted || i && !/^(?:[A-Z]+ \S+ HTTP\/|https?:|\/)/.test(x));      // skip requests, referrers and paths
+  }
+  async function checkLogs(text) {
+    const run = state.run = {};
+    state.limit = PAGE;
+    if (!text.trim()) { state.logs = null; render(); return; }
+    // The most specific entry wins: exact before wildcard, then the longest. Heuristics only count when nothing else matches.
+    const order = state.data.user_agents.filter((u) => u._rx).sort((a, b) => a.heuristic - b.heuristic || a.wildcard - b.wildcard || b.ua.length - a.ua.length);
+    const any = new RegExp(order.map((u) => `(?:${u.regex})`).join('|'));
+    const known = new Map(), counts = new Map();
+    const rank = (t) => {
+      if (!known.has(t)) { if (known.size > 200000) known.clear(); known.set(t, any.test(t) ? order.findIndex((u) => u._rx.test(t)) : -1); }
+      return known.get(t);
+    };
+    let total = 0, matched = 0, heuristic = 0, column = -1, paused = performance.now();
+    for (let at = 0; at < text.length;) {
+      let end = text.indexOf('\n', at); if (end < 0) end = text.length;
+      const line = text.slice(at, end).trim(); at = end + 1;
+      if (!line) continue;
+      if (line[0] === '#') { if (/^#Fields:/i.test(line)) column = line.split(/\s+/).slice(1).findIndex((x) => /user-agent/i.test(x)); continue; }
+      total++;
+      const best = Math.min(...candidates(line, column).map(rank).filter((n) => n >= 0));
+      if (best !== Infinity) {
+        const u = order[best];
+        counts.set(u.id, (counts.get(u.id) || 0) + 1);
+        if (u.heuristic) heuristic++; else matched++;
+      }
+      if (performance.now() - paused > 50) {      // keep the page responsive on big files
+        $('#count').textContent = 'Checking…';
+        await new Promise((done) => setTimeout(done));
+        if (state.run !== run) return;
+        paused = performance.now();
+      }
+    }
+    state.logs = { total, matched, heuristic, counts };
+    render();
+  }
+  async function dropLog(file) {
+    if (file.size > 200e6) return toast('200 MB at most');
+    const text = await file.text();
+    if (text.slice(0, 5000).includes('\0')) return toast('Not a plain text file');
+    const box = $('#log');
+    box.value = file.size > 1e6 ? '' : text;      // a huge file would freeze the box, so only its name is shown
+    box.placeholder = file.size > 1e6 ? file.name : box.dataset.hint;
+    checkLogs(text);
+  }
+  function showTab(tab) { state.tab = tab; state.limit = PAGE; render(); if (tab === 'logs') $('#log').focus(); }
 
   function detailRow(u) {
     const btn = el('button', { type: 'button', 'aria-label': 'Copy regex', text: 'Copy' });
@@ -369,9 +465,15 @@
   function render() {
     const f = readFilters();
     syncUrl(f);
+    const inLogs = state.tab === 'logs', logs = state.logs;
+    $('main').classList.toggle('in-logs', inLogs);
+    $('main').classList.toggle('no-logs', !logs);
+    $('#tab-list').setAttribute('aria-pressed', String(!inLogs));
+    $('#tab-logs').setAttribute('aria-pressed', String(inLogs));
     const ql = f.q.toLowerCase();
     let regexHits = 0, hiddenHeur = 0;
     state.view = state.data.user_agents.filter((u) => {
+      if (inLogs) return !!logs && logs.counts.has(u.id) && (f.heur || !u.heuristic);
       if (u.heuristic && !f.heur) {
         if (f.q && u._rx && u._rx.test(f.q)) hiddenHeur++;
         return false;
@@ -394,6 +496,8 @@
       const gen = el('td', { class: 'gen' }, el('span', { class: 'dot ' + g }), GEN[g]);
       if (u.wildcard) gen.append(el('span', { class: 'wc', text: 'wildcard' }));
       if (u.heuristic) gen.append(el('span', { class: 'heur', text: 'heuristic' }));
+
+      if (inLogs) gen.append(el('span', { class: 'lines', text: plural(logs.counts.get(u.id), 'line') }));
 
       const acts = el('span', { class: 'acts' });
       const b1 = el('button', { text: 'Copy UA' });
@@ -428,6 +532,17 @@
     $('#more-menu').hidden = left <= PAGE;      // "Show more" already shows the rest
 
     const c = $('#count');
+    if (inLogs) {
+      if (!logs) return;
+      const n = logs.matched + (f.heur ? logs.heuristic : 0);
+      c.textContent = `${n} of ${plural(logs.total, 'line')} ${n === 1 ? 'matches' : 'match'}${n ? ' ' + plural(state.view.length, 'user agent') : ''}`;
+      if (logs.heuristic) {
+        const flip = el('button', { text: f.heur ? 'hide' : 'show' });
+        flip.addEventListener('click', () => { $('#heur').checked = !f.heur; state.limit = PAGE; render(); });
+        c.append(' · ', el('span', { class: 'hint' }, `${logs.heuristic} ${f.heur ? '' : 'more '}by heuristic (`, flip, ')'));
+      }
+      return;
+    }
     const total = state.data.user_agents.filter((u) => f.heur || !u.heuristic).length;
     c.replaceChildren(`${plural(state.view.length, 'user agent')}` + (state.view.length !== total ? ` of ${total}` : ''));
     if (f.q && regexHits) c.append(' · ', el('span', { class: 'hint', text: `${regexHits} matched by regex` }));
@@ -440,6 +555,14 @@
 
   function wire() {
     ['q', 'tool', 'gen', 'kind', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', () => { state.limit = PAGE; render(); }));
+    $('#tab-list').addEventListener('click', () => showTab('list'));
+    $('#tab-logs').addEventListener('click', () => showTab('logs'));
+    const box = $('#log'), zone = $('#logs');
+    box.dataset.hint = box.placeholder;
+    let wait;
+    box.addEventListener('input', () => { box.placeholder = box.dataset.hint; clearTimeout(wait); wait = setTimeout(() => checkLogs(box.value), 150); });
+    for (const t of ['dragover', 'dragleave', 'drop']) zone.addEventListener(t, (e) => { e.preventDefault(); zone.classList.toggle('drop', t === 'dragover'); });
+    zone.addEventListener('drop', (e) => { const file = e.dataTransfer.files[0]; if (file) dropLog(file); else { box.value = e.dataTransfer.getData('text'); checkLogs(box.value); } });
     $('#more-next').addEventListener('click', () => { state.limit += PAGE; render(); });
     $('#more-all').addEventListener('click', () => { state.limit = Infinity; closeMenus(); render(); });
     const heurs = () => state.data.user_agents.filter((u) => u.heuristic).map((u) => u.regex);
