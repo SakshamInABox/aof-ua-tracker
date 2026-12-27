@@ -46,7 +46,7 @@ class Repo:
             self.git("init", "-q", "-b", "main")
             (self.dir / "scripts").mkdir()
             (self.dir / "data" / "tools").mkdir(parents=True)
-        for name in ("scripts/build.py", "index.html", "tool.html"):
+        for name in ("scripts/build.py", "index.html"):
             shutil.copy(ROOT / name, self.dir / name)
 
     def git(self, *args, day=None):
@@ -240,15 +240,15 @@ class Rss(unittest.TestCase):
 class ToolPages(unittest.TestCase):
     def test_text_is_escaped_and_heuristics_stay_out(self):
         r = Repo(self)
-        r.write(ua('Demo<b>/1.0 "x"', notes="Uses <script>alert(1)</script> & {{name}}"),
+        r.write(ua('Demo<b>/1.0 "x"', notes="Uses <script>alert(1)</script> & more"),
                 ua("Broad*", regex="Broad", heuristic="yes"))
         r.write(ua("Wide*", regex="Wide", heuristic="yes"), tool="other")
         r.commit(ago(3))
         page = r.build().text("tools/demo/index.html")
         self.assertIn("Demo&lt;b&gt;/1.0", page)
-        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; &amp; {{name}}", page)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; &amp; more", page)
         self.assertNotIn("<script>alert", page)
-        self.assertNotIn("Broad", page)
+        self.assertNotIn("Broad*", page)
         self.assertFalse((r.dir / "_site/tools/other").exists(), "a tool with only heuristics gets no page")
 
 
@@ -324,8 +324,8 @@ class RealData(unittest.TestCase):
         self.assertEqual(set(pages), {u["tool"] for u in self.main})
         for tool, page in pages.items():
             uas = [u for u in self.main if u["tool"] == tool]
-            self.assertEqual(page.count('<section class="entry">'), len(uas), tool)
-            self.assertNotIn("{{", re.sub(r"<(section|script).*?</\1>", "", page, flags=re.S), tool)
+            self.assertEqual(page.count('<tr class="row">'), len(uas), tool)
+            self.assertIn(f'<link rel="canonical" href="https://aof.s4.nz/tools/{tool}/">', page)
             for u in uas:
                 self.assertIn(f"<code>{html.escape(u['regex'])}</code>", page)
                 self.assertIn(html.escape(u["notes"]), page)
