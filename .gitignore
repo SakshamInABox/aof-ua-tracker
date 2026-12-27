@@ -4,7 +4,12 @@ data/user-agents.csv
 data/user-agents.txt
 data/exact.txt
 data/regex.txt
+data/regex-any.txt
 data/heuristics.txt
+data/new-7d.json
+data/new-7d.txt
+data/changes.json
 _site/
+node_modules/
 __pycache__/
 .DS_Store

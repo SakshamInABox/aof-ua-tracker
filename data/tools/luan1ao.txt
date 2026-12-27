@@ -14,6 +14,7 @@ regex: ^LuaN1aoAgent/[0-9.]+ security-research$
 generation: hardcoded
 confidence: high
 first_seen: 2026-07-21
+seen_in: code
 source: Review of the LuaN1aoAgent source code
 source_url: https://github.com/SanMuzZzZz/LuaN1aoAgent/blob/78c1d38948c77788a89a8a49923bd200d0c6789c/src/tools/research-tools.ts#L10
 notes: Default user agent of the research tools: fetching any public URL the agent picks, and NVD lookups. A target sees it if the agent fetches one of its pages. The version was 0.1 when reviewed

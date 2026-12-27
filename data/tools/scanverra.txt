@@ -14,6 +14,7 @@ regex: ^ScanverraPentest/[0-9.]+ \(\+https://www\.scanverra\.com/pentest\)$
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-05
+seen_in: code
 source: Review of the @scanverra/pentest 0.1.0 npm package
 source_url: https://www.npmjs.com/package/@scanverra/pentest/v/0.1.0
 notes: Target-facing. Set by the runner's scope guard, which also adds a Scanverra-Pentest-Run header to each request. Also sent to Scanverra's own API. The version follows the package release

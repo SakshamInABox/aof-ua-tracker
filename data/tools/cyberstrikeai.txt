@@ -12,6 +12,7 @@ ua: CyberStrikeAI-Docker-build
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-14
+seen_in: code
 source: PenTestIT
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: User agent of the ramon-victor/CyberStrikeAI fork's Docker build
@@ -21,6 +22,7 @@ ua: CyberStrikeAI/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-21
+seen_in: code
 source: ThreatDefence review of the CyberStrikeAI source code
 source_url: https://github.com/AIPentest/CyberStrikeAI
 notes: User agent of CyberStrikeAI's WeChat iLink bot client to ilinkai.weixin[.]qq.com (internal/robot/ilink/client.go:21)
@@ -30,6 +32,7 @@ ua: CyberStrikeAI/1.7.11
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-14
+seen_in: code
 source: PenTestIT
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: User agent of the ramon-victor/CyberStrikeAI fork (English translation and Burp Suite plugin). Watch for any value starting with CyberStrikeAI/
@@ -39,6 +42,7 @@ ua: CyberStrikeAI/1.7.4
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-21
+seen_in: code
 source: ThreatDefence review of the CyberStrikeAI source code
 source_url: https://github.com/AIPentest/CyberStrikeAI
 notes: User agent the CyberStrikeAI console sends to FOFA, ZoomEye, Quake and Shodan search APIs (internal/handler/fofa.go:654, 1078). Seen in your proxy logs it means a console runs behind your proxy
@@ -48,6 +52,7 @@ ua: Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-13
+seen_in: code
 source: Elastic Security Labs
 source_url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
 notes: User agent CyberStrikeAI's webshell manager sends on every command, file and OS probe request to a planted webshell (internal/handler/webshell.go:799, webshell_probe.go:93)
@@ -57,6 +62,7 @@ ua: AK47-HTTP-Probe/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Named HTTP probe that Arctic Wolf attributes to CyberStrikeAI in its agentic intrusions IOC table. Not shown in public source

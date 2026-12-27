@@ -11,6 +11,8 @@ ua: PHP2Shell/1.0.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-02
+any_version: yes
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Named PHP security testing client that Arctic Wolf attributes to Cairn in its agentic intrusions IOC table. Not shown in public source

@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 0 * * *"   # daily, so the 7-day list and the RSS feed stay current
   workflow_dispatch:
 
 permissions:
@@ -14,11 +16,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the tests build the real feed, which reads the history
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate data files
         run: python3 scripts/build.py --check
+      - name: Test the build
+        run: python3 -m unittest discover tests
+      - name: Test the page
+        run: |
+          python3 scripts/build.py --site _site
+          npm install --no-save --no-package-lock playwright-core@1.63.0
+          node --test tests/page.test.js
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -35,6 +46,8 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the build reads added and modified dates from the history
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

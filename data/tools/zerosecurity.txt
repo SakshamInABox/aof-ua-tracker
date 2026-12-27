@@ -10,6 +10,7 @@ ua: 0security
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-25
+seen_in: code
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/state/device-auth.ts#L758
 notes: Targets may not see this user agent. It is sent to the Kimi sign-in service, so look for it in that service's logs or in egress logs from the operator host. 0security Kimi device sign-in, with X-Msh-Platform: 0security
@@ -19,6 +20,7 @@ ua: 0security-audit-sink
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-25
+seen_in: code
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/engine/src/storage/audit-sink.ts#L126
 notes: Targets may not see this user agent. It is sent to the operator's own audit log sink, so look for it in the operator's own server logs or in egress logs from the operator host. 0security server mode forwarding its audit log to an operator-configured sink
@@ -28,6 +30,7 @@ ua: @0/cli/update-check
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-25
+seen_in: code
 source: ThreatDefence review of the 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/utils/update-check.ts#L175
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. 0security daily release check to api.github[.]com/repos/0sec-labs/0security/releases/latest
@@ -39,6 +42,7 @@ regex: ^0security-webhook/[0-9][0-9A-Za-z.+-]*$
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-12
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/web/outbound-webhook-delivery.ts#L84
 notes: Targets may not see this user agent. It is sent to the operator's own webhook URL, so look for it in the operator's own server logs or in egress logs from the operator host. 0security server mode delivering signed event webhooks to an operator-configured URL; the version is the 0security release.
@@ -48,6 +52,7 @@ ua: 0security-siem-push
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-12
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/enterprise/src/siem/connectors.ts#L24
 notes: Targets may not see this user agent. It is sent to the operator's own SIEM, so look for it in the operator's own server logs or in egress logs from the operator host. 0security enterprise build pushing findings and audit events to an operator-configured SIEM connector.
@@ -57,6 +62,7 @@ ua: 0security-policy-client
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-30
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/cli/src/central-policy/resolve.ts#L101
 notes: Targets may not see this user agent. It is sent to the operator's own policy server, so look for it in the operator's own server logs or in egress logs from the operator host. 0security CLI fetching its central policy from an operator-configured policy server.
@@ -66,6 +72,7 @@ ua: 0security-dataset-fetch
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-08
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/dataset-remote.ts#L182
 notes: Targets may not see this user agent. It is sent to Hugging Face or another dataset host, so look for it in that host's logs or in egress logs from the operator host. 0security red-team engine downloading remote prompt and attack datasets (Hugging Face files and rows, image sets, or any dataset URL the operator gives).
@@ -75,6 +82,7 @@ ua: 0security-prompt-source
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-12
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/redteam/prompt-eval/prompt-sources.ts#L165
 notes: Targets may not see this user agent. It is sent to a remote prompt host, so look for it in that host's logs or in egress logs from the operator host. 0security red-team engine fetching a remote prompt source for LLM red-team runs.
@@ -86,6 +94,7 @@ regex: ^0security/([0-9][0-9A-Za-z.+-]*|unknown)$
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-14
+seen_in: code
 source: 0security source code
 source_url: https://github.com/0sec-labs/0security/blob/600df928ebeac97515c869df12394d4350ad6369/packages/engine/src/telemetry/analytics-pipeline.ts#L1111
 notes: Targets may not see this user agent. It is sent to a PostHog telemetry host, so look for it in that service's logs or in egress logs from the operator host. 0security usage telemetry batches posted to a PostHog analytics host (opt-out); the version is the 0security release, or the literal word unknown when the build has none.
@@ -95,6 +104,8 @@ ua: 0verse-cve-kb/1.0 (+defensive-security)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-03
+any_version: yes
+seen_in: code
 source: Review of the 0security source code (0verse package)
 source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/cve_kb/ingest.py#L39
 notes: Targets may not see this user agent. It is sent to the NVD, OSV and LOLDrivers data services, so look for it in that service's logs or in egress logs from the operator host. Vulnerability data import of 0verse, the binary analysis part of 0security
@@ -104,6 +115,8 @@ ua: 0verse-windows-public-pdb/1
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-03
+any_version: yes
+seen_in: code
 source: Review of the 0security source code (0verse package)
 source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/windows_public_pdb.py#L160
 notes: Targets may not see this user agent. It is sent to the Microsoft public symbol server, so look for it in that service's logs or in egress logs from the operator host. Symbol downloader of 0verse, the binary analysis part of 0security
@@ -113,6 +126,8 @@ ua: 0verse-windows-provenance/1
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-03
+any_version: yes
+seen_in: code
 source: Review of the 0security source code (0verse package)
 source_url: https://github.com/0sec-labs/0security/blob/31f11338537a8a2e8ab495d632f992a7f274b03c/packages/0verse/src/zeroverse/windows_provenance.py#L124
 notes: Targets may not see this user agent. It is sent to the download host of the Windows file under analysis, so look for it in that service's logs or in egress logs from the operator host. Downloader of 0verse, the binary analysis part of 0security

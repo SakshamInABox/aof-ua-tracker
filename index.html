@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AOF User-Agent Tracker: ARTEX, RedAmon and AI pentest agent User-Agents</title>
-<script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+<script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
 <meta name="description" content="Known User-Agent strings of agentic offensive frameworks (AOF) and AI pentest agents such as ARTEX and RedAmon, with regexes and exports for threat hunting.">
+<link rel="alternate" type="application/rss+xml" title="AOF User-Agent Tracker" href="feed.xml">
 <link rel="canonical" href="https://aof.s4.nz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AOF User-Agent Tracker">
@@ -62,9 +63,10 @@
   .about dt { white-space: nowrap; } .about dd { margin: 0; }
 
   .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .toolbar input { flex: 1 1 300px; min-width: 0; height: 36px; padding: 0 12px; background: var(--surface);
+  .toolbar input { flex: 1 1 260px; min-width: 0; height: 36px; padding: 0 12px; background: var(--surface);
                    border: 1px solid var(--line); border-radius: 6px; outline: none; }
   .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
+  .toolbar #tool { width: 150px; } .toolbar #seen { width: 150px; }
   .toolbar select { height: 36px; padding: 0 28px 0 10px; background: var(--surface); border: 1px solid var(--line);
                     border-radius: 6px; appearance: none; cursor: pointer; outline: none;
                     background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
@@ -113,7 +115,13 @@
   td.act button, td.act a { background: none; border: 0; padding: 2px 0; cursor: pointer; font-size: 12px; color: var(--muted);
                             text-decoration: none; }
   td.act button:hover, td.act a:hover { color: var(--accent); }
-  td.act .disabled { color: var(--faint); cursor: default; }
+  td.act .disabled { font-size: 12px; color: var(--faint); cursor: default; }
+
+  tr.row[hidden], .js #rows.pre > tr:nth-child(n+101) { display: none; }
+  .more { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .more[hidden] { display: none; }
+  .more button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .more button:hover { border-color: var(--muted); }
 
   tr.detail td { padding: 0 12px 16px; background: var(--hover); }
   tr.detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; margin: 0; padding-top: 2px; font-size: 13px; max-width: 820px; }
@@ -183,6 +191,7 @@
       <option value="exact">Exact only</option>
       <option value="wildcard">Wildcard only</option>
     </select>
+    <select id="seen" aria-label="Where it was seen"><option value="">Seen anywhere</option></select>
   </div>
 
   <div class="bar">
@@ -211,11 +220,12 @@
 
   <table>
     <thead><tr><th>User-Agent</th><th>Tool</th><th>Type</th><th></th></tr></thead>
-    <tbody id="rows"><!--ROWS--><tr><td colspan="4" class="empty">Loading…</td></tr><!--/ROWS--></tbody>
+    <tbody id="rows" class="pre"><!--ROWS--><tr><td colspan="4" class="empty">Loading…</td></tr><!--/ROWS--></tbody>
   </table>
+  <div class="more" id="more" hidden><button id="more-next" type="button"></button><button id="more-all" type="button"></button></div>
 
   <footer>
-    <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a><span id="updated"><!--UPDATED--></span></div>
+    <div>Raw data: <a href="data/user-agents.txt">txt</a> · <a href="data/exact.txt">exact</a> · <a href="data/regex.txt">regex</a> · <a href="data/heuristics.txt">heuristics</a> · <a href="data/user-agents.csv">csv</a> · <a href="data/user-agents.json">json</a> · <a href="data/new-7d.txt">new this week</a> · <a href="data/changes.json">changes</a> · <a href="feed.xml">rss</a><span id="updated"><!--UPDATED--></span></div>
     <div>Missing one? <a href="https://github.com/SakshamInABox/aof-ua-tracker/blob/main/CONTRIBUTING.md">Open a pull request</a>.</div>
   </footer>
 </main>
@@ -225,7 +235,8 @@
 (() => {
   const GEN = { hardcoded: 'Hard-coded', dynamic: 'Dynamic', unknown: 'Unknown' };
   const $ = (s) => document.querySelector(s);
-  const state = { data: null, tools: {}, view: [], open: new Set() };
+  const PAGE = 100;
+  const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE };
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -237,6 +248,7 @@
   }
   const normGen = (g) => (g in GEN ? g : 'unknown');
   const toolName = (id) => (state.tools[id] && state.tools[id].name) || id || 'Unknown';
+  const seenIn = (u) => (u.seen_in || []).map((k) => (state.data.meta.seen_in_values || {})[k] || k).join(', ');
   const isUrl = (s) => /^https?:\/\//i.test(s || '');
   const srcUrl = (u) => (isUrl(u.source_url) ? u.source_url : isUrl(u.source) ? u.source : '');
 
@@ -272,7 +284,7 @@
     return f;
   }
 
-  const FILTERS = ['q', 'tool', 'gen', 'kind'];
+  const FILTERS = ['q', 'tool', 'gen', 'kind', 'seen'];
   function readFilters() {
     const f = Object.fromEntries(FILTERS.map((k) => [k, $('#' + k).value.trim()]));
     f.heur = $('#heur').checked;
@@ -297,7 +309,7 @@
     add('Example', u.example, true);
     add('Regex', u.regex, true);
     add('Notes', u.notes);
-    add('Source', u.source);
+    add('Seen in', seenIn(u));
     add('Confidence', u.confidence);
     add('First reported', u.first_seen);
     return el('tr', { class: 'detail' }, el('td', { colspan: 4 }, dl));
@@ -317,6 +329,7 @@
       if (f.gen && normGen(u.generation) !== f.gen) return false;
       if (f.kind === 'exact' && u.wildcard) return false;
       if (f.kind === 'wildcard' && !u.wildcard) return false;
+      if (f.seen && !(u.seen_in || []).includes(f.seen)) return false;
       if (!f.q) return true;
       const text = [u.ua, u.example, u.regex, u.notes, u.source, toolName(u.tool)].join(' ').toLowerCase();
       if (text.includes(ql)) return true;
@@ -324,9 +337,9 @@
       return false;
     });
 
-    const body = $('#rows'); body.replaceChildren();
+    const body = $('#rows'); body.replaceChildren(); body.classList.remove('pre');
     if (!state.view.length) body.append(el('tr', {}, el('td', { colspan: 4, class: 'empty', text: 'Nothing matches.' })));
-    for (const u of state.view) {
+    for (const [i, u] of state.view.entries()) {
       const g = normGen(u.generation);
       const gen = el('td', { class: 'gen' }, el('span', { class: 'dot ' + g }), GEN[g]);
       if (u.wildcard) gen.append(el('span', { class: 'wc', text: 'wildcard' }));
@@ -343,7 +356,7 @@
         const a = el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'View source ↗' });
         a.addEventListener('click', (e) => e.stopPropagation());
         acts.append(a);
-      } else acts.append(el('span', { class: 'disabled', text: 'No source', title: 'No source link' }));
+      } else acts.append(el('span', { class: 'disabled', text: 'No public source', title: 'Submitted to this tracker, not published elsewhere' }));
 
       const row = el('tr', { class: 'row' + (state.open.has(u.id) ? ' open' : ''), tabindex: '0', 'aria-expanded': String(state.open.has(u.id)) },
         el('td', { class: 'ua' }, uaNode(u)),
@@ -354,8 +367,14 @@
       row.addEventListener('click', (e) => { if (!window.getSelection().toString()) toggle(); });
       row.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === row) toggle(); });
       body.append(row);
-      if (state.open.has(u.id)) body.append(detailRow(u));
+      row.hidden = i >= state.limit;      // every match stays in the page; only the first ones show
+      if (state.open.has(u.id) && !row.hidden) body.append(detailRow(u));
     }
+    const left = state.view.length - state.limit;
+    $('#more').hidden = left <= 0;
+    $('#more-next').textContent = `Show ${Math.min(PAGE, left)} more`;
+    $('#more-all').textContent = `Show all ${state.view.length}`;
+    $('#more-all').hidden = left <= PAGE;
 
     const c = $('#count');
     const total = state.data.user_agents.filter((u) => f.heur || !u.heuristic).length;
@@ -363,13 +382,15 @@
     if (f.q && regexHits) c.append(' · ', el('span', { class: 'hint', text: `${regexHits} matched by regex` }));
     if (hiddenHeur) {
       const show = el('button', { text: 'show' });
-      show.addEventListener('click', () => { $('#heur').checked = true; render(); });
+      show.addEventListener('click', () => { $('#heur').checked = true; state.limit = PAGE; render(); });
       c.append(' · ', el('span', { class: 'hint' }, `also matches ${plural(hiddenHeur, 'heuristic')} (`, show, ')'));
     }
   }
 
   function wire() {
-    ['q', 'tool', 'gen', 'kind', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', render));
+    ['q', 'tool', 'gen', 'kind', 'seen', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', () => { state.limit = PAGE; render(); }));
+    $('#more-next').addEventListener('click', () => { state.limit += PAGE; render(); });
+    $('#more-all').addEventListener('click', () => { state.limit = Infinity; render(); });
     const heurs = () => state.data.user_agents.filter((u) => u.heuristic).map((u) => u.regex);
     const closeMenus = () => document.querySelectorAll('.menu[open]').forEach((m) => m.removeAttribute('open'));
     document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
@@ -391,9 +412,9 @@
         case 'regex': download('aof-user-agents-regex.txt', 'text/plain', lines(v.map((u) => u.regex))); break;
         case 'heur': download('aof-user-agents-heuristics.txt', 'text/plain', lines(heurs())); break;
         case 'csv': {
-          const cols = ['tool', 'ua', 'wildcard', 'heuristic', 'example', 'regex', 'generation', 'confidence', 'first_seen', 'source', 'source_url', 'notes'];
+          const cols = ['tool', 'ua', 'wildcard', 'heuristic', 'example', 'regex', 'generation', 'confidence', 'first_seen', 'source', 'source_url', 'notes', 'id', 'seen_in', 'added', 'modified', 'regex_any'];
           const out = [cols.join(',')].concat(v.map((u) =>
-            cols.map((c) => csvCell(c === 'tool' ? toolName(u.tool) : c === 'generation' ? normGen(u.generation) : u[c])).join(',')));
+            cols.map((c) => csvCell(c === 'tool' ? toolName(u.tool) : c === 'generation' ? normGen(u.generation) : Array.isArray(u[c]) ? u[c].join(', ') : u[c])).join(',')));
           download('aof-user-agents.csv', 'text/csv', out.join('\r\n') + '\r\n'); break;
         }
         case 'json': {
@@ -441,6 +462,7 @@
     }
     const ids = [...new Set(state.data.user_agents.map((u) => u.tool))].sort((a, b) => toolName(a).localeCompare(toolName(b)));
     for (const id of ids) $('#tool').append(el('option', { value: id, text: toolName(id) }));
+    for (const [k, label] of Object.entries((state.data.meta || {}).seen_in_values || {})) $('#seen').append(el('option', { value: k, text: label }));
     if (state.data.meta && state.data.meta.updated) $('#updated').textContent = ' · updated ' + state.data.meta.updated;
     applyUrl();
     wire();

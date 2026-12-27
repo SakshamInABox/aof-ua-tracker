@@ -10,6 +10,7 @@ ua: ARIA-X/0.1 (authorized security research)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-22
+seen_in: code
 source: ThreatDefence review of the ARIA-X source code
 source_url: https://github.com/01NGVI-QINGYI/ARIA-X/blob/995c267f2522ef6cf2aa360c6c2b9c8419f0a4b1/src/aria_x/tools/net.py#L38
 notes: Fixed user agent of ARIA-X v0.1.0 and v0.2.0
@@ -19,6 +20,7 @@ ua: ARIA-X/0.2.1 (authorized security research)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+seen_in: code
 source: ThreatDefence review of the ARIA-X source code
 source_url: https://github.com/01NGVI-QINGYI/ARIA-X/blob/80a7500dbcacdb177c4578ff982c99e3b33e2b1e/src/aria_x/tools/net.py#L39
 notes: User agent of ARIA-X v0.2.1 (same f-string as v0.3.0)
@@ -30,6 +32,7 @@ regex: ^ARIA-X/[0-9.]+ \(authorized security research\)$
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-25
+seen_in: code
 source: ThreatDefence review of the ARIA-X source code
 source_url: https://github.com/01NGVI-QINGYI/ARIA-X/blob/015e197014173de89c0905e1a314629c7b8eec96/src/aria_x/tools/net.py#L40
 notes: User agent ARIA-X v0.3.0 sends on every request of its http_request and web_probe tools, and on its DuckDuckGo research searches. Built from __version__, so other versions differ only in the number; the model can replace it through the tool's headers argument

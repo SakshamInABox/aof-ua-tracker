@@ -1,0 +1,137 @@
+// Tests for the page itself, run against _site/ in a real browser.
+// Run: python3 scripts/build.py --site _site && node --test tests/page.test.js
+// Needs playwright (or playwright-core) and Chrome. Every expectation is worked out from the data, so new entries never break it.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+let pw, bundled = true;
+try { pw = require('playwright'); } catch { pw = require('playwright-core'); bundled = false; }
+const SITE = path.join(__dirname, '..', '_site');
+const PAGE = 100;
+const all = JSON.parse(fs.readFileSync(path.join(SITE, 'data/user-agents.json'), 'utf8')).user_agents;
+const main = all.filter((u) => !u.heuristic);
+let server, browser, context, base;
+
+before(async () => {
+  server = http.createServer((req, res) => {
+    const file = path.join(SITE, path.normalize(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+    fs.readFile(file, (e, body) => { res.writeHead(e ? 404 : 200, { 'content-type': file.endsWith('.html') ? 'text/html' : 'text/plain' }); res.end(body); });
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}/`;
+  browser = await pw.chromium.launch(bundled ? {} : { channel: 'chrome' });
+  context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+async function open(query = '') {
+  const page = await context.newPage();
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e)));
+  await page.goto(base + query);
+  await page.waitForSelector('#rows tr.row button, #rows .empty');
+  return page;
+}
+const visible = (page) => page.locator('#rows tr.row:visible').count();
+async function copied(page, kind) {
+  await page.click('#copy-menu summary');
+  await page.click(`[data-copy=${kind}]`);
+  return (await page.evaluate(() => navigator.clipboard.readText())).split('\n');
+}
+async function exported(page, kind) {
+  await page.click('#export-menu summary');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click(`[data-export=${kind}]`)]);
+  return fs.readFileSync(await d.path(), 'utf8');
+}
+
+test('shows the first entries, then more, then all', async () => {
+  const page = await open();
+  assert.equal(await visible(page), Math.min(PAGE, main.length));
+  assert.equal(await page.locator('#rows tr.row').count(), main.length, 'every entry stays in the page');
+  await page.click('#more-next');
+  assert.equal(await visible(page), Math.min(PAGE * 2, main.length));
+  await page.click('#rows tr.row >> nth=150');
+  assert.equal(await visible(page), Math.min(PAGE * 2, main.length), 'opening an entry keeps the rows shown');
+  await page.click('#more-all');
+  assert.equal(await visible(page), main.length);
+  assert.equal(await page.isVisible('#more'), false);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('copy and export cover entries that are not shown yet', async () => {
+  const page = await open();
+  assert.deepEqual(await copied(page, 'all'), main.map((u) => u.ua));
+  assert.deepEqual(await copied(page, 'exact'), main.filter((u) => !u.wildcard).map((u) => u.ua));
+  assert.deepEqual(await copied(page, 'regex'), main.map((u) => u.regex));
+  assert.deepEqual(JSON.parse(await exported(page, 'json')).user_agents, main);
+  assert.equal(await exported(page, 'txt'), fs.readFileSync(path.join(SITE, 'data/user-agents.txt'), 'utf8'));
+  const columns = (s) => s.split(/\r?\n/)[0];
+  assert.equal(columns(await exported(page, 'csv')), columns(fs.readFileSync(path.join(SITE, 'data/user-agents.csv'), 'utf8')));
+  await page.close();
+});
+
+test('search finds entries beyond the first page, and pasting a user agent matches by regex', async () => {
+  const page = await open();
+  await page.click('#more-next');
+  const last = main[main.length - 1];
+  await page.fill('#q', last.ua);
+  assert.ok((await page.locator('#rows td.ua:visible').allTextContents()).includes(last.ua));
+  const wild = main.find((u) => u.wildcard && u.example && !JSON.stringify([u.ua, u.notes]).includes(u.example));
+  await page.fill('#q', wild.example);
+  assert.ok((await page.locator('#rows td.ua').allTextContents()).includes(wild.ua));
+  await page.fill('#q', '');
+  assert.equal(await visible(page), Math.min(PAGE, main.length), 'a new search starts from the first page');
+  await page.fill('#q', 'no such user agent anywhere');
+  assert.equal(await visible(page), 0);
+  assert.equal(await page.isVisible('#more'), false);
+  await page.close();
+});
+
+test('every filter gives the right entries, limits exports, and survives in the link', async () => {
+  const checks = {
+    seen: [...new Set(main.flatMap((u) => u.seen_in))].map((v) => [v, (u) => u.seen_in.includes(v)]),
+    gen: ['hardcoded', 'dynamic', 'unknown'].map((v) => [v, (u) => u.generation === v]),
+    kind: [['exact', (u) => !u.wildcard], ['wildcard', (u) => u.wildcard]],
+    tool: [[main[0].tool, (u) => u.tool === main[0].tool]],
+  };
+  const page = await open();
+  for (const [id, cases] of Object.entries(checks)) {
+    for (const [value, keep] of cases) {
+      await page.selectOption('#' + id, value);
+      assert.deepEqual(await page.locator('#rows td.ua').allTextContents(), main.filter(keep).map((u) => u.ua), `${id}=${value}`);
+    }
+    await page.selectOption('#' + id, '');
+  }
+  await page.selectOption('#seen', main[0].seen_in[0] || '');
+  const want = await copied(page, 'all');
+  const again = await open(new URL(page.url()).search);
+  assert.deepEqual(await copied(again, 'all'), want);
+  await page.close(); await again.close();
+});
+
+test('heuristics stay out until they are switched on', async () => {
+  const page = await open();
+  await page.check('#heur');
+  assert.equal(await page.locator('#rows tr.row').count(), all.length);
+  await page.close();
+});
+
+test('the full list is readable without JavaScript', async () => {
+  const c = await browser.newContext({ javaScriptEnabled: false });
+  const page = await c.newPage();
+  await page.goto(base);
+  assert.equal(await visible(page), main.length);
+  await c.close();
+});
+
+test('every link to a local file works', async () => {
+  const page = await open();
+  for (const href of await page.$$eval('footer a, link[rel=alternate]', (a) => a.map((x) => x.href))) {
+    if (href.startsWith(base)) assert.equal((await page.request.get(href)).status(), 200, href);
+  }
+  await page.close();
+});
