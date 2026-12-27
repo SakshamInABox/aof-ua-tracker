@@ -21,7 +21,7 @@ Entries with a variable part, such as a version number or a task counter, are al
 ## Using the site
 
 - Search across strings, tools and notes, or paste a full User-Agent to see which entries match it through their regex.
-- Filter by tool, by generation tag, by exact or wildcard, and by where the UA was seen.
+- Filter by tool, by generation tag, and by exact or wildcard. An opened entry says where the UA was seen.
 - Copy one UA or its regex, or copy everything in the current view: all UAs, exact UAs only, or regexes, one per line.
 - The page shows the first 100 matches, with buttons to show more. Search, filters, copy and export always cover every match.
 - Export the current view as TXT, regex TXT, CSV or JSON.

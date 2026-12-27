@@ -11,7 +11,7 @@ let pw, bundled = true;
 try { pw = require('playwright'); } catch { pw = require('playwright-core'); bundled = false; }
 const SITE = path.join(__dirname, '..', '_site');
 const PAGE = 100;
-const all = JSON.parse(fs.readFileSync(path.join(SITE, 'data/user-agents.json'), 'utf8')).user_agents;
+const { meta, user_agents: all } = JSON.parse(fs.readFileSync(path.join(SITE, 'data/user-agents.json'), 'utf8'));
 const main = all.filter((u) => !u.heuristic);
 let server, browser, context, base;
 
@@ -93,7 +93,6 @@ test('search finds entries beyond the first page, and pasting a user agent match
 
 test('every filter gives the right entries, limits exports, and survives in the link', async () => {
   const checks = {
-    seen: [...new Set(main.flatMap((u) => u.seen_in))].map((v) => [v, (u) => u.seen_in.includes(v)]),
     gen: ['hardcoded', 'dynamic', 'unknown'].map((v) => [v, (u) => u.generation === v]),
     kind: [['exact', (u) => !u.wildcard], ['wildcard', (u) => u.wildcard]],
     tool: [[main[0].tool, (u) => u.tool === main[0].tool]],
@@ -106,7 +105,7 @@ test('every filter gives the right entries, limits exports, and survives in the 
     }
     await page.selectOption('#' + id, '');
   }
-  await page.selectOption('#seen', main[0].seen_in[0] || '');
+  await page.selectOption('#tool', main[0].tool);
   const want = await copied(page, 'all');
   const again = await open(new URL(page.url()).search);
   assert.deepEqual(await copied(again, 'all'), want);
@@ -129,6 +128,7 @@ test('an opened entry shows its regex with a copy button, and every detail it ha
     assert.equal(shown.Notes, u.notes || undefined);
     assert.equal(shown['First reported'], u.first_seen || undefined);
     assert.equal(shown.Confidence?.toLowerCase(), u.confidence || undefined);
+    assert.equal(shown['Seen in'], u.seen_in.map((k) => meta.seen_in_values[k]).join(', '));
     assert.equal('Source' in shown, false, 'View source covers it');
     await row.locator('td.ua').click();
   }
