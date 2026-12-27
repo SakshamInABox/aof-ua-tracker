@@ -4,7 +4,7 @@
 [tool]
 id: artex
 name: ARTEX
-notes: ARTEX is an open-source AI penetration testing platform, published in July 2026, in which AI agents plan and run attacks on web applications. Microsoft has reported both state-sponsored and criminal groups abusing it. The original code was taken down in October 2026, but forks remain active. Later builds send a random desktop browser user agent by default, so the names listed here come from older builds, forks, or an agent or operator choosing its own.
+notes: ARTEX is an open-source AI penetration testing platform, published in July 2026, in which AI agents plan and run attacks on web applications. Microsoft has reported both state-sponsored and criminal groups abusing it. The original code was taken down in October 2026, but forks and renamed copies remain active. This list covers them too, such as AntiFox, ARNOEX and Pojun, so not every name contains ARTEX. Later ARTEX builds send a random desktop browser user agent by default, so the other names come from older builds or were chosen by an agent or operator.
 
 [ua]
 ua: antifox-enrich/1.0
