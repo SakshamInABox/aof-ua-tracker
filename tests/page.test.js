@@ -113,6 +113,29 @@ test('every filter gives the right entries, limits exports, and survives in the 
   await page.close(); await again.close();
 });
 
+test('an opened entry shows its regex with a copy button, and every detail it has', async () => {
+  const page = await open();
+  const samples = [main.find((u) => u.example), main.find((u) => !u.example), main.find((u) => !u.source_url)].filter(Boolean);
+  for (const u of samples) {
+    await page.fill('#q', u.ua);
+    const row = page.locator('#rows tr.row').nth((await page.locator('#rows td.ua').allTextContents()).indexOf(u.ua));
+    await row.locator('td.ua').click();
+    const detail = page.locator('#rows tr.detail');
+    assert.equal(await detail.locator('.code code').textContent(), u.regex);
+    await detail.getByRole('button', { name: 'Copy regex' }).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), u.regex);
+    const shown = Object.fromEntries(await detail.locator('dl > div').evaluateAll((d) => d.map((x) => [x.children[0].textContent, x.children[1].textContent])));
+    assert.equal(shown.Example, u.example || undefined);
+    assert.equal(shown.Notes, u.notes || undefined);
+    assert.equal(shown['First reported'], u.first_seen || undefined);
+    assert.equal(shown.Confidence?.toLowerCase(), u.confidence || undefined);
+    assert.equal('Source' in shown, false, 'View source covers it');
+    await row.locator('td.ua').click();
+  }
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
 test('heuristics stay out until they are switched on', async () => {
   const page = await open();
   await page.check('#heur');

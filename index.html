@@ -123,11 +123,21 @@
   .more button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
   .more button:hover { border-color: var(--muted); }
 
-  tr.detail td { padding: 0 12px 16px; background: var(--hover); }
-  tr.detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; margin: 0; padding-top: 2px; font-size: 13px; max-width: 820px; }
-  tr.detail dt { color: var(--muted); }
-  tr.detail dd { margin: 0; overflow-wrap: anywhere; }
-  tr.detail .mono { font-family: var(--mono); font-size: 12.5px; }
+  tr.detail td { padding: 12px 12px 16px; background: var(--hover); font-size: 13px; }
+  .code { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .code .head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 4px 12px;
+                border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .code button { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 3px 6px;
+                 cursor: pointer; font-size: 12px; color: var(--muted); }
+  .code button:hover { color: var(--ink); }
+  .code button::before { content: ""; width: 7px; height: 7px; border: 1.3px solid currentColor; border-radius: 2px;
+                         box-shadow: 2.5px -2.5px 0 -1.2px var(--surface), 2.5px -2.5px 0 0 currentColor; }
+  .code code { display: block; padding: 9px 12px; font: 12.5px/1.6 var(--mono); overflow-wrap: anywhere; }
+  tr.detail dl { display: grid; grid-template-columns: 104px 124px 1fr; gap: 10px 16px; margin: 12px 0 0; }
+  tr.detail dt { color: var(--muted); font-size: 12px; font-weight: 500; }
+  tr.detail dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  tr.detail .wide { grid-column: 1 / -1; }
+  tr.detail .mono dd { font-family: var(--mono); font-size: 12.5px; }
   .empty { padding: 48px 12px; text-align: center; color: var(--muted); }
 
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; }
@@ -147,8 +157,8 @@
     td.tool { grid-column: 1; } td.gen { grid-column: 2; text-align: right; }
     td.act { grid-column: 1 / -1; text-align: left; padding-bottom: 14px !important; }
     tbody tr.row { border-bottom: 1px solid var(--line); }
-    tr.detail dl { grid-template-columns: 1fr; gap: 2px; }
-    tr.detail dt { margin-top: 6px; }
+    tr.detail dl { grid-template-columns: 1fr 1fr; }
+    tr.detail .notes { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -304,15 +314,17 @@
   }
 
   function detailRow(u) {
+    const btn = el('button', { type: 'button', 'aria-label': 'Copy regex', text: 'Copy' });
+    btn.addEventListener('click', () => copy(u.regex, 'Copied regex'));
+    const code = el('div', { class: 'code' }, el('div', { class: 'head' }, 'Regex', btn), el('code', { text: u.regex }));
     const dl = el('dl');
-    const add = (k, v, mono) => { if (v) dl.append(el('dt', { text: k }), el('dd', { class: mono ? 'mono' : '', text: v })); };
-    add('Example', u.example, true);
-    add('Regex', u.regex, true);
-    add('Notes', u.notes);
-    add('Seen in', seenIn(u));
-    add('Confidence', u.confidence);
+    const add = (k, v, cls) => { if (v) dl.append(el('div', { class: cls || '' }, el('dt', { text: k }), el('dd', { text: v }))); };
+    add('Example', u.example, 'wide mono');
+    add('Confidence', u.confidence && u.confidence[0].toUpperCase() + u.confidence.slice(1));
     add('First reported', u.first_seen);
-    return el('tr', { class: 'detail' }, el('td', { colspan: 4 }, dl));
+    add('Notes', u.notes, 'notes');
+    add('Seen in', seenIn(u), 'wide');
+    return el('tr', { class: 'detail' }, el('td', { colspan: 4 }, code, dl));
   }
 
   function render() {
