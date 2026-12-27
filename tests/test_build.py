@@ -5,6 +5,7 @@ a copy of this repository. Standard library only; the JavaScript regex check nee
 """
 import csv
 import datetime
+import html
 import json
 import os
 import pathlib
@@ -45,7 +46,7 @@ class Repo:
             self.git("init", "-q", "-b", "main")
             (self.dir / "scripts").mkdir()
             (self.dir / "data" / "tools").mkdir(parents=True)
-        for name in ("scripts/build.py", "index.html"):
+        for name in ("scripts/build.py", "index.html", "tool.html"):
             shutil.copy(ROOT / name, self.dir / name)
 
     def git(self, *args, day=None):
@@ -236,6 +237,21 @@ class Rss(unittest.TestCase):
         self.assertEqual(r.build().feed(), [])
 
 
+class ToolPages(unittest.TestCase):
+    def test_text_is_escaped_and_heuristics_stay_out(self):
+        r = Repo(self)
+        r.write(ua('Demo<b>/1.0 "x"', notes="Uses <script>alert(1)</script> & {{name}}"),
+                ua("Broad*", regex="Broad", heuristic="yes"))
+        r.write(ua("Wide*", regex="Wide", heuristic="yes"), tool="other")
+        r.commit(ago(3))
+        page = r.build().text("tools/demo/index.html")
+        self.assertIn("Demo&lt;b&gt;/1.0", page)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; &amp; {{name}}", page)
+        self.assertNotIn("<script>alert", page)
+        self.assertNotIn("Broad", page)
+        self.assertFalse((r.dir / "_site/tools/other").exists(), "a tool with only heuristics gets no page")
+
+
 class Validation(unittest.TestCase):
     def check(self, *entries):
         r = Repo(self)
@@ -302,6 +318,19 @@ class RealData(unittest.TestCase):
 
     def test_page_html_lists_every_entry(self):
         self.assertEqual(self.repo.text("index.html").count('<tr class="row">'), len(self.main))
+
+    def test_every_tool_has_a_page_with_all_its_entries(self):
+        pages = {p.parent.name: p.read_text(encoding="utf-8") for p in (self.repo.dir / "_site/tools").glob("*/index.html")}
+        self.assertEqual(set(pages), {u["tool"] for u in self.main})
+        for tool, page in pages.items():
+            uas = [u for u in self.main if u["tool"] == tool]
+            self.assertEqual(page.count('<section class="entry">'), len(uas), tool)
+            self.assertNotIn("{{", re.sub(r"<(section|script).*?</\1>", "", page, flags=re.S), tool)
+            for u in uas:
+                self.assertIn(f"<code>{html.escape(u['regex'])}</code>", page)
+                self.assertIn(html.escape(u["notes"]), page)
+        listed = re.findall(r"<loc>https://aof\.s4\.nz/(.*?)</loc>", self.repo.text("sitemap.xml"))
+        self.assertEqual(sorted(listed), sorted(["", *(f"tools/{t}/" for t in pages)]))
 
     def test_ids_are_unique_and_dates_are_in_order(self):
         self.assertEqual(len({u["id"] for u in self.uas}), len(self.uas))

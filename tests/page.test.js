@@ -305,3 +305,34 @@ test('every link to a local file works', async () => {
   }
   await page.close();
 });
+
+test('a tool name opens its page, and a row still opens in place', async () => {
+  const page = await open();
+  await page.click('#rows tr.row td.ua');
+  assert.equal(new URL(page.url()).pathname, '/');
+  assert.equal(await page.locator('tr.detail').count(), 1);
+  const { tool } = main[0];
+  await page.click('#rows td.tool a');
+  await page.waitForURL(`${base}tools/${tool}/`);
+  const own = main.filter((u) => u.tool === tool);
+  assert.equal(await page.locator('.entry').count(), own.length);
+  await page.click('.entry .code button');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), own[0].regex);
+  await page.click('.crumb a');
+  await page.waitForURL(base);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('every tool page fits a phone, and its links work', async () => {
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 390, height: 800 });
+  const links = new Set();
+  for (const tool of new Set(main.map((u) => u.tool))) {
+    await page.goto(`${base}tools/${tool}/`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tool} is too wide`);
+    for (const href of await page.$$eval('.crumb a, footer a', (a) => a.map((x) => x.href))) if (href.startsWith(base)) links.add(href);
+  }
+  for (const href of links) assert.equal((await page.request.get(href)).status(), 200, href);
+  await page.close();
+});

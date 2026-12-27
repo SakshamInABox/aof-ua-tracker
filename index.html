@@ -119,6 +119,8 @@
   td.ua { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; width: 46%; }
   td.ua .star { color: var(--wc); font-weight: 600; }
   td.tool { color: var(--muted); white-space: nowrap; }
+  td.tool a { text-decoration: none; }
+  td.tool a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   td.gen { white-space: nowrap; font-size: 13px; }
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
   .dot.dynamic { background: var(--dyn); } .dot.hardcoded { background: var(--hard); } .dot.unknown { background: var(--unk); }
@@ -570,9 +572,11 @@
         acts.append(a);
       } else acts.append(el('span', { class: 'disabled', text: 'No public source', title: 'Submitted to this tracker, not published elsewhere' }));
 
+      const link = u.heuristic ? toolName(u.tool) : el('a', { href: `tools/${u.tool}/`, text: toolName(u.tool) });
+      if (!u.heuristic) link.addEventListener('click', (e) => e.stopPropagation());
       const row = el('tr', { class: 'row' + (state.open.has(u.id) ? ' open' : ''), tabindex: '0', 'aria-expanded': String(state.open.has(u.id)) },
         el('td', { class: 'ua' }, uaNode(u)),
-        el('td', { class: 'tool', text: toolName(u.tool) }),
+        el('td', { class: 'tool' }, link),
         gen,
         el('td', { class: 'act' }, acts));
       const toggle = () => { state.open.has(u.id) ? state.open.delete(u.id) : state.open.add(u.id); render(); };
