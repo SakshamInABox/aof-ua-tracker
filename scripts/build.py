@@ -386,7 +386,7 @@ def build_site(out, changes, dest):
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     page = re.sub(r"<!--ROWS-->.*?<!--/ROWS-->", lambda _: render_rows(out), page, count=1, flags=re.S)
     page = page.replace("<!--JSONLD-->", json_ld(out), 1)
-    page = page.replace("<!--UPDATED-->", " · updated " + out["meta"]["updated"], 1)
+    page = page.replace("<!--UPDATED-->", "Updated " + out["meta"]["updated"], 1)
     (dest / "index.html").write_text(page, encoding="utf-8")
     for extra in ("og.png",):
         if (ROOT / extra).exists():
