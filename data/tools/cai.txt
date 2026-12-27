@@ -4,6 +4,7 @@
 [tool]
 id: cai
 name: CAI
+notes: CAI (Cybersecurity AI) is an open-source framework from Alias Robotics for building AI security agents, both offensive and defensive. Its web fetch tool imitates Chrome, but writes the version in a shorter form than real Chrome does.
 
 [ua]
 ua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36

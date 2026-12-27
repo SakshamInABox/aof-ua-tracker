@@ -5,6 +5,7 @@
 id: xalgorix
 name: Xalgorix
 url: https://github.com/xalgorix/xalgorix
+notes: Xalgorix is an open-source AI penetration testing tool that finds vulnerabilities and then verifies the exploits separately. The names listed here come from its update check and callback service, so a target is unlikely to see them.
 
 [ua]
 ua: xalgorix-origin-calibration/1

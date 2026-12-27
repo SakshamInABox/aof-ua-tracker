@@ -4,6 +4,7 @@
 [tool]
 id: lazyown
 name: LazyOwn
+notes: LazyOwn is a self-hosted red team framework with its own command and control server. Some names listed here go to public security feeds from the operator's machine. Others are used by its implants, so they point to a compromised host.
 
 [ua]
 ua: lazyown-depconfuse/1.0

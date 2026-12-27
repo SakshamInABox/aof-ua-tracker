@@ -4,6 +4,7 @@
 [tool]
 id: darkmoon
 name: Dark Moon
+notes: Dark Moon is an open-source AI penetration testing platform that directs specialist agents for web, Active Directory, Kubernetes and other targets. One name listed here is fixed in its code. The other is written in an agent's instructions, so it is not always sent.
 
 [ua]
 ua: dm-edge

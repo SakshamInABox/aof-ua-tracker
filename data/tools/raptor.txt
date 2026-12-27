@@ -4,6 +4,7 @@
 [tool]
 id: raptor
 name: RAPTOR
+notes: RAPTOR is an open-source security research framework built on Claude Code, used for both offensive and defensive work. Its web scanner sends a fixed name to targets. Most other names listed here go to outside services, not to the target.
 
 [ua]
 ua: cve-env/0.1 (agentic CVE env builder)

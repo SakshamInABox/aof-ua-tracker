@@ -4,6 +4,7 @@
 [tool]
 id: neurosploit
 name: NeuroSploit
+notes: NeuroSploit is an open-source AI penetration testing framework that works with several AI model providers. It sends its own name when testing a target and when controlling a planted web shell. The operator can change the default name.
 
 [ua]
 ua: Mozilla/5.0 (compatible; NeuroSploit-WebShell/1.0)

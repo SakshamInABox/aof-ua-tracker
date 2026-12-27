@@ -5,6 +5,7 @@
 id: pentagi
 name: PentAGI
 url: https://github.com/vxcontrol/pentagi
+notes: PentAGI is an open-source system from VXControl in which several AI agents plan, research and run penetration tests with little human direction. Most names listed here come from its installer and search tools, so a target may never see them.
 
 [ua]
 ua: PentAGI/*

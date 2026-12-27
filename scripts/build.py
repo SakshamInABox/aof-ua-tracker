@@ -400,9 +400,11 @@ def tool_page(out, tool, index):
     stats = [("User agents", count), ("Hard-coded", f'{sum(u["generation"] == "hardcoded" for u in uas)} of {count}'),
              ("First reported", min((u["first_seen"] for u in uas if u["first_seen"]), default="Unknown")),
              ("Latest addition", max(u["added"] for u in uas))]
-    intro = tool["notes"] or f"User-Agent strings linked to {tool['name']}, for hunting in proxy, WAF, CDN and cloud audit logs."
-    if intro[-1] not in ".!?":
-        intro += "."
+    if tool["notes"]:
+        intro = e(tool["notes"].rstrip(".") + ".")
+    else:
+        intro = (f"We haven't found much public information about {name} yet. Know this tool? "
+                 f'<a href="{REPO_URL}/edit/main/data/tools/{tool["id"]}.txt">Open a pull request</a> to add a description.')
     about = e(f"{count} User-Agent string{'' if count == 1 else 's'} linked to {tool['name']}, with a regex, notes and source for each. "
               "For threat hunting in proxy, WAF, CDN and cloud audit logs.")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -420,7 +422,7 @@ def tool_page(out, tool, index):
         (r"<!--JSONLD-->", '<script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>"),
         (r"  <header>", f'  <p class="crumb"><a href="../../">All user agents</a> / {name}</p>\n  <header>'),
         (r"(?<=<h1>).*?(?=</h1>)", f"{name} user agents"),
-        (r'(?<=<p class="lede">).*?(?=</p>)', e(intro)),
+        (r'(?<=<p class="lede">).*?(?=</p>)', intro),
         (r'  <div class="tabs">', '  <dl class="stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + '</dl>\n  <div class="tabs">'),
         (r'(?<=href=")(?=feed\.xml"|data/)', "../../"),
         (r"<!--ROWS-->.*?<!--/ROWS-->", render_rows(out, tool["id"])),

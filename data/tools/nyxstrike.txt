@@ -4,6 +4,7 @@
 [tool]
 id: nyxstrike
 name: NyxStrike
+notes: NyxStrike connects AI agents to security tools and runs attacks from reconnaissance to exploitation. It was inspired by HexStrike-AI, and some names listed here are HexStrike names with the brand removed.
 
 [ua]
 ua: commonhuman-core/openapi-discover

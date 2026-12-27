@@ -4,6 +4,7 @@
 [tool]
 id: clearwing
 name: Clearwing
+notes: Clearwing is an autonomous offensive security framework from Lazarus AI that combines a network penetration testing agent with a source code bug hunter. Some names listed here reach targets, and others go only to AI model providers and vulnerability data services.
 
 [ua]
 ua: clearwing (aiohttp openai fallback)

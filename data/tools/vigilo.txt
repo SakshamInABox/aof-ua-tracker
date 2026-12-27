@@ -4,6 +4,7 @@
 [tool]
 id: vigilo
 name: Vigilo
+notes: Vigilo is CERT-EU's free, open-source tool that uses AI agents to test your own applications. A match may be an agreed test, so check with the application's owner first.
 
 [ua]
 ua: Vigilo-Greybox/1 (authorised security test)

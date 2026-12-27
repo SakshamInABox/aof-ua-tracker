@@ -4,6 +4,7 @@
 [tool]
 id: apex
 name: Pensar Apex
+notes: Pensar Apex is an AI penetration testing agent for the command line that can test with or without access to the source code. It sends its own name by default, and also adds it to tools it runs, such as curl, nuclei and sqlmap.
 
 [ua]
 ua: Mozilla/5.0 (compatible; PensarBot/1.0; +https://pensar.dev)
