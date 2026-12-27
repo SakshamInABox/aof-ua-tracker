@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}} User-Agents: strings and regexes | AOF User-Agent Tracker</title>
+<script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AOF User-Agent Tracker">
+<meta property="og:title" content="{{name}} User-Agents">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://aof.s4.nz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+{{jsonld}}
+<style>{{style}}
+  .crumb { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+  .crumb a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .crumb a:hover { color: var(--ink); }
+  h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+  .lede { max-width: 660px; margin: 0 0 28px; overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 14px 0; font-size: 13px;
+           border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts dt { font-size: 12px; color: var(--muted); } .facts dd { margin: 0; }
+  .entry { padding: 20px 0; border-top: 1px solid var(--line); } .facts + .entry { border-top: 0; }
+  .entry h2 { margin: 0 0 6px; font: 500 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+  .entry .star { color: var(--wc); }
+  .entry p { margin: 0 0 10px; max-width: 760px; overflow-wrap: anywhere; }
+  .entry .example { font-size: 13px; color: var(--muted); } .entry .example code { font-family: var(--mono); font-size: 12.5px; }
+  .entry .code { margin-bottom: 10px; } .entry .code button { display: none; } .js .entry .code button { display: inline-flex; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); }
+  .meta a { text-underline-offset: 3px; } .meta a:hover { color: var(--accent); } .meta .wc { margin: 0; }
+  @media (max-width: 720px) { .facts { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../">All user agents</a> / {{name}}</p>
+  <h1>{{name}} user agents</h1>
+  <p class="lede">{{intro}}</p>
+  {{facts}}
+{{entries}}
+  {{footer}}
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const toast = document.querySelector('#toast');
+  document.querySelectorAll('.code button').forEach((b) => b.addEventListener('click', async () => {
+    const code = b.closest('.code').querySelector('code');
+    try { await navigator.clipboard.writeText(code.textContent); }
+    catch { window.getSelection().selectAllChildren(code); document.execCommand('copy'); }
+    toast.textContent = 'Copied regex'; toast.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => toast.classList.remove('show'), 1400);
+  }));
+})();
+</script>
+</body>
+</html>
