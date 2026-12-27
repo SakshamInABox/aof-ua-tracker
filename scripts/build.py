@@ -395,7 +395,11 @@ def tool_page(out, tool, index):
     """One tool's page: index.html with its own title, intro and rows. The page script sees data-tool and keeps to that tool."""
     e = lambda v: html.escape(str(v), quote=True)
     name, url = e(tool["name"]), f"{SITE_URL}tools/{tool['id']}/"
-    count = sum(u["tool"] == tool["id"] and not u["heuristic"] for u in out["user_agents"])
+    uas = [u for u in out["user_agents"] if u["tool"] == tool["id"] and not u["heuristic"]]
+    count = len(uas)
+    stats = [("User agents", count), ("Hard-coded", f'{sum(u["generation"] == "hardcoded" for u in uas)} of {count}'),
+             ("First reported", min((u["first_seen"] for u in uas if u["first_seen"]), default="Unknown")),
+             ("Latest addition", max(u["added"] for u in uas))]
     intro = tool["notes"] or f"User-Agent strings linked to {tool['name']}, for hunting in proxy, WAF, CDN and cloud audit logs."
     if intro[-1] not in ".!?":
         intro += "."
@@ -417,6 +421,7 @@ def tool_page(out, tool, index):
         (r"  <header>", f'  <p class="crumb"><a href="../../">All user agents</a> / {name}</p>\n  <header>'),
         (r"(?<=<h1>).*?(?=</h1>)", f"{name} user agents"),
         (r'(?<=<p class="lede">).*?(?=</p>)', e(intro)),
+        (r'  <div class="tabs">', '  <dl class="stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + '</dl>\n  <div class="tabs">'),
         (r'(?<=href=")(?=feed\.xml"|data/)', "../../"),
         (r"<!--ROWS-->.*?<!--/ROWS-->", render_rows(out, tool["id"])),
     ]:

@@ -5,7 +5,7 @@
 id: cyberstrike
 name: CyberStrike
 url: https://github.com/CyberStrikeus/CyberStrike
-notes: Not related to CyberStrikeAI. Its web fetch tool first sends a normal Chrome 143 string.
+notes: CyberStrike is an AI agent for the terminal that runs reconnaissance, vulnerability discovery and exploitation against a target. It is not related to CyberStrikeAI. Its web fetch tool first sends an ordinary Chrome 143 user agent, and uses its own name only if that is blocked.
 
 [ua]
 ua: cyberstrike

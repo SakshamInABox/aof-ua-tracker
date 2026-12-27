@@ -4,7 +4,7 @@
 [tool]
 id: artex
 name: ARTEX
-notes: Hard-coded defaults (norma/0.4, artex-enrich/1.0) were removed from later builds, which pick a random desktop browser UA from a 20-entry pool per request or tool call (override: ARTEX_HTTP_USER_AGENT). Most in-the-wild artex-* UAs were chosen at run time by agents or operators. Original repo taken down Oct 2026.
+notes: ARTEX is an open-source AI penetration testing platform, published in July 2026, in which AI agents plan and run attacks on web applications. Microsoft has reported both state-sponsored and criminal groups abusing it. The original code was taken down in October 2026, but forks remain active. Later builds send a random desktop browser user agent by default, so the names listed here come from older builds, forks, or an agent or operator choosing its own.
 
 [ua]
 ua: antifox-enrich/1.0

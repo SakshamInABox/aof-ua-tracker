@@ -143,6 +143,10 @@
   .crumb { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
   .crumb a { text-decoration-color: var(--line); text-underline-offset: 3px; }
   .crumb a:hover { color: var(--ink); }
+  [data-tool] .about { margin-bottom: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px; margin: 0 0 22px; padding: 14px 0; font-size: 13px;
+           border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats dt { font-size: 12px; color: var(--muted); } .stats dd { margin: 0; }
   .js[data-tool] #rows.pre > tr.detail, .js[data-tool] #rows.pre > tr:nth-child(n+201) { display: none; }
   [data-tool] .tabs, [data-tool] #tool, [data-tool] th:nth-child(2), [data-tool] td.tool, .no-heur .toggle, .no-heur [data-copy=heur], .no-heur [data-export=heur] { display: none; }
   .more { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: -84px; padding-top: 74px;
@@ -197,6 +201,7 @@
 
   @media (max-width: 720px) {
     main { padding-top: 32px; }
+    .stats { grid-template-columns: 1fr 1fr; }
     thead { display: none; }
     table, tbody, tr.detail, tr.detail td { display: block; }
     tbody tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }

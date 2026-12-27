@@ -326,6 +326,8 @@ class RealData(unittest.TestCase):
             uas = [u for u in self.main if u["tool"] == tool]
             self.assertEqual(page.count('<tr class="row">'), len(uas), tool)
             self.assertIn(f'<link rel="canonical" href="https://aof.s4.nz/tools/{tool}/">', page)
+            hard = sum(u["generation"] == "hardcoded" for u in uas)
+            self.assertIn(f"<dt>Hard-coded</dt><dd>{hard} of {len(uas)}</dd>", page)
             for u in uas:
                 self.assertIn(f"<code>{html.escape(u['regex'])}</code>", page)
                 self.assertIn(html.escape(u["notes"]), page)
