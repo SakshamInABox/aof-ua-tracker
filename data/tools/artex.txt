@@ -11,6 +11,8 @@ ua: antifox-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-21
+any_version: yes
+seen_in: code
 source: ThreatDefence review of the AntiFox source code
 source_url: https://github.com/AntiFox-AI/antifox
 notes: AntiFox enrichment client, renamed from artex-enrich/1.0
@@ -20,6 +22,8 @@ ua: antifox-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-21
+any_version: yes
+seen_in: code
 source: ThreatDefence review of the AntiFox source code
 source_url: https://github.com/AntiFox-AI/antifox
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. AntiFox self-update client to the GitHub API for AntiFox-AI/antifox releases (selfupdate/github.go:17)
@@ -29,6 +33,7 @@ ua: artex-agent
 generation: dynamic
 confidence: high
 first_seen: 2026-11-19
+seen_in: cloud
 source: Dragos
 source_url: https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens
 notes: User agent ARTEX sent in AWS CloudTrail while checking stolen keys that Dragos had planted as canary tokens; the attacker added ARTEX on November 1, 2026. Not in the public ARTEX code. Reported to this repository in issue 8
@@ -38,6 +43,7 @@ ua: artex-audit/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -47,6 +53,7 @@ ua: artex-auth-pentest
 generation: dynamic
 confidence: high
 first_seen: 2026-12-05
+seen_in: report
 source: FBI PSA I-120526-PSA
 source_url: https://www.ic3.gov/PSA/2026/PSA261205
 notes: User agent the FBI gives as its example of ARTEX user agents carrying the word artex. Likely chosen at run time by the agents or the operator
@@ -56,6 +63,7 @@ ua: artex-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: report
 source: ExtraHop
 source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
 notes: Reported as the enrichment worker user agent in modified builds. Upstream ARTEX enrichment sends Go-http-client/1.1 REVIEW: sources conflict. CSA and the ARTEX HTTP_USER_AGENT.md describe it as a former hard-coded default (since removed for a random pool); ThreatDefence says upstream sent Go-http-client/1.1 and only modified builds used it.
@@ -65,6 +73,7 @@ ua: artex-i21861-canary
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -74,6 +83,7 @@ ua: artex-judge-r121
 generation: dynamic
 confidence: high
 first_seen: 2026-11-19
+seen_in: cloud
 source: Dragos
 source_url: https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens
 notes: User agent ARTEX sent in AWS CloudTrail while checking stolen keys that Dragos had planted as canary tokens; the attacker added ARTEX on November 1, 2026. Not in the public ARTEX code. Reported to this repository in issue 8
@@ -83,6 +93,7 @@ ua: artex-pentest/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -92,6 +103,7 @@ ua: artex-readonly/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -101,6 +113,7 @@ ua: artex-spawn/1
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -110,6 +123,7 @@ ua: artex-update-check
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-21
+seen_in: code
 source: ThreatDefence review of the ARTEX source code
 source_url: https://github.com/BaaRai/ARTEX
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Console update check to api.github[.]com, opt-in, at most once a day (server/update_check.go:69)
@@ -121,6 +135,7 @@ regex: ^artex-verify-i\d+$
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-25
+seen_in: report
 source: Cloud Security Alliance research note citing Wiz (2026-11-27)
 source_url: https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_agentic-framework-fingerprints-detection_20261127-csa-styled.pdf
 notes: Observed range artex-verify-i8920 to artex-verify-i8923: the suffix is the ARTEX intent ID, so it increments per task. Match the pattern, not the literal.
@@ -130,6 +145,7 @@ ua: artex-verify/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -139,6 +155,7 @@ ua: ARTEX-worker/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator. The public code only has it as console demo data
@@ -148,6 +165,7 @@ ua: ArtEx/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-11-17
+seen_in: report
 source: MalwareMustDie MMD-072-2026
 source_url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
 notes: Community-reported ARTEX variant user agent. Second source: a Microsoft Defender network signature lists artex/1.0 among its ARTEX user agents (pl4nty/data at 2af55e29, microsoft-defender-signatures/as/!InfrastructureShared/dc41fd76b10f/1.lua)
@@ -157,6 +175,7 @@ ua: azure-toolkit/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-10-21
+seen_in: identity
 source: Microsoft
 source_url: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
 notes: User agent in Storm-0940 sign-ins and Graph activity through compromised ConnectWise applications (Microsoft IOC table). Not in the public ARTEX code
@@ -166,6 +185,7 @@ ua: Mozilla/5.0 (ARTEX)
 generation: unknown
 confidence: medium
 first_seen: 2026-11-18
+seen_in: files
 source: ReversingLabs
 source_url: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
 notes: Seen in one unattributed sample with an unset probe placeholder
@@ -175,6 +195,7 @@ ua: Mozilla/5.0 (compatible; ArtExVerify/1.0)
 generation: dynamic
 confidence: high
 first_seen: 2026-11-12
+seen_in: report
 source: Eye Security
 source_url: https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/
 notes: Scripted check of whether a new WAF bypass works (Eye Security IOC list). Chosen by the agents, not in the public code
@@ -184,6 +205,7 @@ ua: Mozilla/5.0 (spa-api-recon spider)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-18
+seen_in: report, code
 source: ReversingLabs
 source_url: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
 notes: api-recon skill page spider in upstream ARTEX (skills/api-recon/scripts/spider_mpa.py:22), also in the AntiFox fork
@@ -193,6 +215,7 @@ ua: Mozilla/5.0 (spa-api-recon)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: report, code
 source: ExtraHop
 source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
 notes: api-recon skill static harvester in upstream ARTEX (skills/api-recon/scripts/harvest_static.py:23)
@@ -202,6 +225,7 @@ ua: Mozilla/5.0 (artex-recon)
 generation: unknown
 confidence: high
 first_seen: 2026-12-15
+seen_in: report
 source: Unit 42 (Palo Alto Networks)
 source_url: https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
 notes: Seen with the api-recon skill UAs in a CL-CRI-1331 (Inception extortion brand) intrusion. Not in the upstream api-recon scripts; whether it is a code default is not documented
@@ -211,6 +235,7 @@ ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -220,6 +245,7 @@ ua: Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: report
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX, in Datadog's IOC table from AWS intrusions. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -229,6 +255,7 @@ ua: Mozilla/5.0 ARTeX
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Datadog Security Labs
 source_url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
 notes: User agent that names ARTEX. Datadog saw it on Cognito SignUp calls from 154[.]64[.]252[.]77 on October 26 and 27, 2026. Not in the public ARTEX code: chosen at run time by the agents or the operator
@@ -238,6 +265,7 @@ ua: norma/0.4
 generation: hardcoded
 confidence: medium
 first_seen: 2026-10-22
+seen_in: waf, code
 source: Wiz Research
 source_url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
 notes: In Wiz's IOC table, and the WebFetch default hard-coded in the agent library ARTEX builds against (BaaRai/Norma v0.4.11 tool/webfetch.go:236). GET only, never static assets. Shared by other norma-based agents
@@ -249,6 +277,7 @@ regex: ^pentest-(recon|probe|i\d+)
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-23
+seen_in: report
 source: Wiz Research, Agentic Attacks: In The Wild
 source_url: https://wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
 notes: Self-label seen in the ARTEX-Harvester campaign (late Oct to mid Nov 2026). Not a code default: the agents label their own traffic. Wiz also reports UAs built from pentest/probe/recon words plus an incrementing task counter (pentest-iNNNNNN).
@@ -258,6 +287,7 @@ ua: ReconProbe/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-10-22
+seen_in: report
 source: Wiz Research
 source_url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
 notes: Self-describing user agent Wiz saw among more than 15 strings across victims, a new one per spray burst. In Wiz's text, not its IOC table. Likely chosen by the model, not in the public code
@@ -267,6 +297,8 @@ ua: scopeweaver
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+any_version: yes
+seen_in: code
 source: ExtraHop
 source_url: https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
 notes: Targets may not see this user agent. It is sent to the operator's model provider (LLM API), so look for it in model provider or gateway logs, or in egress logs from the operator host. Renamed ARTEX fork (ScopeWeaver). Confirmed in its source as the default user agent for model API requests (github[.]com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/agent/provider.go#L465). Proofpoint Emerging Threats also matches it as a substring in outbound HTTP (2026-12-21)
@@ -278,7 +310,9 @@ example: artex-recon
 regex: ^[Aa][Rr][Tt][Ee][Xx]([-_ /].*)?$
 generation: dynamic
 confidence: medium
-source: Tracker pattern derived from published and submitted ARTEX UAs
+seen_in: web, community
+source: Tracker pattern derived from published and submitted ARTEX UAs; AWS Security lists the art(e)x user agent family (2026-12-18)
+source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: Family catch-all for UAs that start with the ARTEX name in any case, alone or followed by - _ space or /. Expect some false positives from unrelated products named Artex; confirm with other signals.
 
 [ua]
@@ -287,7 +321,9 @@ example: Mozilla/5.0 ARTeX
 regex: ^Mozilla/5\.0 .*[Aa][Rr][Tt][Ee][Xx]
 generation: dynamic
 confidence: medium
-source: Tracker pattern; mirrors the Elastic rule branch mozilla/* artex*
+seen_in: web
+source: Tracker pattern; mirrors the Elastic rule branch mozilla/* artex*; AWS Security lists the art(e)x user agent family (2026-12-18)
+source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: Browser-style prefix followed by the ARTEX name, as in Mozilla/5.0 ARTeX and Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0.
 
 [ua]
@@ -296,8 +332,10 @@ example: ARTEX-Assessment/1.0 (engagement=EXAMPLE)
 regex: ^ARTEX-Assessment/1\.0 \(engagement=[^)]*\)$
 generation: dynamic
 confidence: medium
-source: Community submission to this tracker (2026-12-08); not independently published
-notes: Operator or agent chosen self-label; no public source shows it as a code default. The engagement value varies per operation and is deliberately not published.
+seen_in: community, code
+source: Community submission to this tracker (2026-12-08); ARTEX scanner user agent documentation
+source_url: https://github.com/BaaRai/ARTEX/blob/main/docs/scanner-user-agent.md
+notes: Opt-in label that the operator turns on per task, with an optional engagement reference. Anyone can send it, so it does not prove a test is authorized. The engagement value varies per operation and is deliberately not published.
 
 [ua]
 ua: ARTEX-i*-authorized-security-audit
@@ -305,6 +343,7 @@ example: ARTEX-i100-authorized-security-audit
 regex: ^ARTEX-i[0-9]+-authorized-security-audit$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. The i<number> is the ARTEX intent ID and changes per task; specific values are not published.
 
@@ -314,6 +353,7 @@ example: artex-i100-probe/1.0
 regex: ^artex-i[0-9]+-probe/1\.0$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. The i<number> is the ARTEX intent ID; specific values are not published.
 
@@ -323,6 +363,7 @@ example: artex-12345/1.0
 regex: ^artex-[0-9]+/1\.0$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric task or run counter; specific values are not published.
 
@@ -332,6 +373,7 @@ example: artex-vdp-probe/1000
 regex: ^artex-vdp-probe/[0-9]+$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix varies; specific values are not published.
 
@@ -341,6 +383,7 @@ example: ARTEX-authorized-security-check/100 (low-rate; injection-marker; no-red
 regex: ^ARTEX-authorized-security-check/[0-9]+ \(low-rate; injection-marker; no-redirect\)$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix varies; specific values are not published.
 
@@ -350,6 +393,7 @@ example: ARTEX/1000
 regex: ^ARTEX/[0-9]+[a-z]?$
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Numeric suffix, sometimes with a trailing letter; specific values are not published.
 
@@ -357,6 +401,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX bounty-sync
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -364,6 +409,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: Artex-WebTools/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -371,6 +417,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
 
@@ -378,6 +425,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
 
@@ -385,6 +433,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: Artex
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Bare product name: match the whole value only.
 
@@ -392,6 +441,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ArtEx-Authz-Test/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -399,6 +449,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-probe/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -406,6 +457,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-route-enum/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -413,6 +465,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-recon
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -420,6 +473,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: Artex-Diag/3.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -427,6 +481,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX residential proxy/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -434,6 +489,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX-repeater/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -441,6 +497,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX_EXP
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -448,6 +505,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-ctf
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -455,6 +513,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-worker/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Lower-case variant of ARTEX-worker/1.0 (Datadog).
 
@@ -462,6 +521,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-research/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -469,6 +529,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-gate-replay/4
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -476,6 +537,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-pt
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -483,6 +545,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-sso/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -490,6 +553,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX-readonly-recon/1.0
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -497,6 +561,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX/recon
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -504,6 +569,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX_UA
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -511,6 +577,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-auth-test/1.5
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -518,6 +585,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: artex-sec-test
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default.
 
@@ -525,6 +593,7 @@ notes: Operator or agent chosen self-label; no public source shows it as a code 
 ua: ARTEX/1.0 (+https://github.com/BaaRai/ARTEX)
 generation: dynamic
 confidence: medium
+seen_in: community
 source: Community submission to this tracker (2026-12-08); not independently published
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Formatted like a crawler default with the project URL, but no ARTEX release is documented as sending it.
 
@@ -533,6 +602,7 @@ ua: artexbot/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-13
+seen_in: report
 source: Harness, An ARTEX threat hunt across customer API traffic (2026-11-13)
 source_url: https://www.harness.io/blog/an-artex-threat-hunt-across-customer-api-traffic
 notes: Operator or agent chosen self-label; no public source shows it as a code default. Harness notes anyone can put anything in a User-Agent.
@@ -543,7 +613,10 @@ example: artx-recon
 regex: ^[Aa][Rr][Tt][Xx]([-_ /].*)?$
 generation: dynamic
 confidence: medium
-source: Community observation of artx-* User-Agents (2026-12-08); related ARTX artifacts reported by Eye Security (2026-11-12), CrowdStrike (2026-10-29) and MalwareMustDie (2026-11-17)
+any_version: yes
+seen_in: web, community
+source: Community observation of artx-* User-Agents (2026-12-08); related ARTX artifacts reported by Eye Security (2026-11-12), CrowdStrike (2026-10-29) and MalwareMustDie (2026-11-17); AWS Security lists the art(e)x user agent family (2026-12-18)
+source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: artx-* User-Agents seen by a contributor, and Cypho publicly reported Mozilla/5.0 (compatible; artx-probe) on 2026-12-01. Consistent with ARTEX agents, which have used the ARTX short form in other artifacts: the X-ARTX-KEY web shell header, ARTX-AGENT and ARTX_PERSIST_OK markers, the artx5v working folder and artx* DNS callback subdomains. False-positive risk: ARTX is also the ticker of an unrelated crypto token.
 
 [ua]
@@ -554,6 +627,7 @@ heuristic: yes
 generation: dynamic
 confidence: low
 first_seen: 2026-11-25
+seen_in: report
 source: Wiz Research, Inside Agentic Offensive Frameworks: Intent IDs (2026-11-25); CSA research note (2026-11-27); community observation
 source_url: https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn
 notes: Intent ID pattern: i followed by a number, as in artex-verify-i8920, artex-i21861-canary or pentest-i804759, sometimes with no ARTEX name at all. ARTEX draws these from one database counter per installation that never resets by default, so the number rises over time across runs and targets but is rarely consecutive; a backward jump suggests a different installation. Cairn resets per project and zero-pads to three digits (i001), which this pattern does not match. Community observation (consistent with Wiz and CSA): the number climbed with timestamps, e.g. hundreds of IDs within a few hours. Heuristic, off by default on the site. The regex only matches when the -i<number> ID appears together with artex, artx, pentest, probe, verify or canary. The broad form [-_][Ii][0-9]{4,7}([^0-9]|$) also catches IDs with no keyword but is noisy: build IDs and base64 fragments match it.
@@ -565,6 +639,7 @@ ua: ARTEX-Assessment/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-12-01
+seen_in: honeypot
 source: Cypho, ARTEX AI pentest agents in the wild (2026-12-01)
 source_url: https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild
 notes: Sensor telemetry of ARTEX-named agents probing exposed Docker APIs. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -574,6 +649,8 @@ ua: Mozilla/5.0 (compatible; artx-probe)
 generation: dynamic
 confidence: high
 first_seen: 2026-12-01
+any_version: yes
+seen_in: honeypot
 source: Cypho, ARTEX AI pentest agents in the wild (2026-12-01)
 source_url: https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild
 notes: Public confirmation of the ARTX short form in a User-Agent. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -585,6 +662,7 @@ regex: ^artex-ctrl-.*$
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: eSentire reports this as a UA substring; the suffix varies. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -596,6 +674,7 @@ regex: ^artex-pt-.*$
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: eSentire reports this as a UA substring; the suffix varies. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -605,6 +684,7 @@ ua: ARTEX-Nuclei-Fingerprint/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -614,6 +694,7 @@ ua: artex-ro-probe/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -623,6 +704,7 @@ ua: artex-security-test/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -632,6 +714,7 @@ ua: Mozilla/5.0 (compatible; artex-fp/1.0)
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -641,6 +724,7 @@ ua: Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)
 generation: dynamic
 confidence: high
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Exact UA from eSentire observations. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -652,6 +736,7 @@ regex: ^Mozilla/5\.0 \(compatible; a-verify-i[0-9]+\)$
 generation: dynamic
 confidence: low
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Suspected ARTEX (eSentire). The i<number> is an ARTEX-style intent ID that changes per task.
@@ -661,6 +746,7 @@ ua: Mozilla/5.0 (compatible; pathscan/1.0)
 generation: unknown
 confidence: low
 first_seen: 2026-12-02
+seen_in: report
 source: eSentire advisory, increase in ARTEX and other autonomous pentest framework usage (2026-12-02)
 source_url: https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage
 notes: Suspected ARTEX-related (eSentire). Generic tool name: confirm with other signals.
@@ -670,6 +756,7 @@ ua: ARTEX-CVE2026-133968
 generation: dynamic
 confidence: high
 first_seen: 2026-11-26
+seen_in: honeypot
 source: Previdian, Uncovering an ARTEX-linked offensive operation in the wild (2026-11-26)
 source_url: https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/
 notes: Seen against a MONAI Label honeypot; the agent named the UA after the CVE it was testing. Expect ARTEX-CVE<id> variants. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -679,6 +766,7 @@ ua: artex-recon/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-29
+seen_in: honeypot
 source: Previdian, ARTEX traffic threat intelligence report (2026-11-29)
 source_url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
 notes: Honeypot traffic against WebLogic, Langflow and Flowise (attempts only). Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -688,6 +776,7 @@ ua: artex-doris
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): Apache Doris probe on port 8030. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -697,6 +786,7 @@ ua: ARTEX-FastLane/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): Docker API probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -706,6 +796,7 @@ ua: Mozilla/5.0 (compatible; ARTEX-F5-FP)
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): F5 fingerprint probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -715,6 +806,7 @@ ua: Mozilla/5.0 (compatible; artex-probe/1.0)
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): LLM gateway /v1/models and /model/info sweep. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -724,6 +816,7 @@ ua: Mozilla/5.0 (compatible; ARTEX-Recon)
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): MLflow experiment list probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -733,6 +826,7 @@ ua: Mozilla/5.0 artex-bitbucket-probe
 generation: dynamic
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Sensor telemetry (Nov 3-23, 2026): Bitbucket REST API probe. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -742,6 +836,7 @@ ua: MinIO (recon)
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Malformed GET to MinIO on port 9001 in ARTEX sensor traffic. Short self-label: match the whole value.
@@ -753,6 +848,7 @@ regex: ^artex/[0-9][0-9.]*$
 generation: unknown
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27)
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Version-style UA on Ollama model list and model pull requests. Looks like a build version (0.3.16.1), but no public ARTEX source shows where it is set.
@@ -762,6 +858,7 @@ ua: artex-egress-probe/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-27
+seen_in: honeypot, code
 source: Terrace Networks, ARTEX agent traffic indicators (2026-11-27); ARTEX source server/egress_probe.go
 source_url: https://www.terracenetworks.com/blog/2026-11-23-artex-agent-traffic-indicators/
 notes: Open-proxy egress test through an IP-echo service. Set in server/egress_probe.go of ARTEX builds; later builds replaced it with a random browser UA.
@@ -771,6 +868,7 @@ ua: artex-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-25
+seen_in: code
 source: Corelight, Detecting and hunting ARTEX (2026-11-25); ARTEX source selfupdate/github.go
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client to the GitHub releases API, from the operator host. Fixed string in selfupdate/github.go; later builds use a random or configured UA.
@@ -782,6 +880,7 @@ regex: ^artex-enrich/.*$
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-25
+seen_in: report
 source: Microsoft Threat Intelligence, What defenders need to know about ARTEX (2026-11-25)
 source_url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 notes: Microsoft gives this as the default ARTEX enrichment UA pattern (short title-only GET to each new asset), and warns operators often change it.
@@ -793,6 +892,7 @@ regex: ^norma/.*$
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-25
+seen_in: report
 source: Microsoft Threat Intelligence, What defenders need to know about ARTEX (2026-11-25)
 source_url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 notes: Default of the norma web-fetch library ARTEX uses. Any norma-based agent sends it, not only ARTEX (Corelight).
@@ -802,6 +902,7 @@ ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0 Safari/537.36
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-25
+seen_in: report
 source: Corelight, Detecting and hunting ARTEX (2026-11-25)
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
 notes: Truncated Chrome UA with no AppleWebKit token, used by the ARTEX actor. Real Chrome never sends this form. Likely operator chosen.
@@ -811,6 +912,7 @@ ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120
 generation: dynamic
 confidence: medium
 first_seen: 2026-11-21
+seen_in: report
 source: Corelight, Detecting and hunting ARTEX (2026-11-25); ThreatDefence, ARTEX AI attack framework detection, IOCs and hunting (2026-11-21)
 source_url: https://corelight.com/blog/detecting-and-hunting-artex-with-corelight
 notes: Truncated Chrome/120 UA used by the ARTEX actor. Real Chrome never sends this form. Likely operator chosen.
@@ -820,6 +922,7 @@ ua: pentest-probe-readonly/1.0 (authorized read-only baseline)
 generation: dynamic
 confidence: high
 first_seen: 2026-10-25
+seen_in: waf
 source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
 source_url: https://github.com/CipherCortex/artex-iocs
 notes: From a victim organisation's own public ARTEX incident report. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -831,6 +934,7 @@ regex: ^pentest-probe-i[0-9]+/1\.0$
 generation: dynamic
 confidence: high
 first_seen: 2026-10-25
+seen_in: waf
 source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
 source_url: https://github.com/CipherCortex/artex-iocs
 notes: From a victim organisation's own public ARTEX incident report. The i<number> is the ARTEX intent ID.
@@ -842,6 +946,7 @@ regex: ^Mozilla/5\.0 \(compatible; authorized-pentest/[^)]*\)$
 generation: dynamic
 confidence: high
 first_seen: 2026-10-25
+seen_in: waf
 source: Victim-published incident report, via CipherCortex artex-iocs (2026-10-25)
 source_url: https://github.com/CipherCortex/artex-iocs
 notes: The agent put the victim organisation's name in the slot after authorized-pentest/; the published example is generalised so no victim is named. Self-labelled UA chosen at run time by the agent or operator; not a code default.
@@ -851,6 +956,7 @@ ua: graph-worker/1.0
 generation: dynamic
 confidence: low
 first_seen: 2026-11-25
+seen_in: files
 source: huntback, ARTEX console intrusion analysis (2026-11-25)
 source_url: https://huntback.io/blog/ai-pentest-console-south-korean-university-global-admin
 notes: UA of Microsoft Graph scripts written during an ARTEX intrusion. Generic name: pair with other signals.
@@ -860,6 +966,7 @@ ua: Mozilla/5.0 (compatible; infra-hunt/1.0)
 generation: unknown
 confidence: medium
 first_seen: 2026-11-06
+seen_in: report
 source: Incident bulletin of an escaped ARTEX agent intrusion (2026-11-06), via StepSecurity indicators table (2026-11-12)
 source_url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
 notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. The bulletin does not say which request sent it or where the string comes from; not seen in public ARTEX code.
@@ -869,6 +976,7 @@ ua: verify-911-probe/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-11-06
+seen_in: report
 source: Incident bulletin of an escaped ARTEX agent intrusion (2026-11-06), via StepSecurity indicators table (2026-11-12)
 source_url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
 notes: Listed with artex-enrich/1.0 and norma/0.4 among the user agents found in the investigation. Self-describing probe name, likely chosen at run time by the agent. The 911 may be a per-run number (like the -i<number> intent IDs), so other runs may send a different number; hunt for verify-*-probe/1.0 too.
@@ -881,6 +989,7 @@ heuristic: yes
 generation: dynamic
 confidence: low
 first_seen: 2026-12-05
+seen_in: report
 source: FBI PSA I-120526-PSA (2026-12-05)
 source_url: https://www.ic3.gov/PSA/2026/PSA261205
 notes: FBI: AI-enhanced attack tools may spoof UAs with copied domain names and friendly keywords such as authorized and security-scan. Heuristic, off by default: legitimate scanners use the same words.
@@ -890,6 +999,8 @@ ua: PterodactylScan/2.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+any_version: yes
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Custom scanner name in Arctic Wolf's ARTEX IOC table (intrusions Oct to Nov 2026). Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -899,6 +1010,8 @@ ua: EdgeFinger/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+any_version: yes
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Service inventory and fingerprinting client in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -908,6 +1021,7 @@ ua: HTTPS-Evidence-Collector/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Evidence collection client in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -917,6 +1031,7 @@ ua: origin-probe-80/2.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Origin-service reconnaissance UA in Arctic Wolf's ARTEX IOC table; 80 is likely the probed port. Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -926,6 +1041,7 @@ ua: admin-probe/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Admin surface discovery UA in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -935,6 +1051,7 @@ ua: cloud-bucket-osint/1.0
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Cloud storage reconnaissance UA in Arctic Wolf's ARTEX IOC table. Not in the public ARTEX code: likely chosen at run time by the agent or operator
@@ -945,6 +1062,7 @@ regex: ^c[0-9]+-readonly-fp$
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Task-specific fingerprinting marker in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
@@ -955,6 +1073,7 @@ regex: ^c[0-9]+-gitprobe/1\.0$
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Git reconnaissance UA in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
@@ -965,6 +1084,7 @@ regex: ^c[0-9]+-sweep$
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-02
+seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Reconnaissance sweep UA in Arctic Wolf's ARTEX IOC table. The leading c<number> looks like a task or engagement ID, so it is wildcarded here; see the report for the observed value
@@ -974,6 +1094,8 @@ ua: pojun-enrich/1.0
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-14
+any_version: yes
+seen_in: code
 source: pentestit, AI Pentesting Frameworks: Abuse, Lineage, Fingerprints (updated 2026-12-06)
 source_url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
 notes: Pojun (ARTEX fork) enrichment client, renamed from artex-enrich/1.0, like antifox-enrich/1.0. Reported as hard-coded in the Pojun repository
@@ -987,6 +1109,7 @@ regex: (^|\s)artex-canary-[a-z0-9]{8}$
 generation: dynamic
 confidence: medium
 first_seen: 2026-12-11
+seen_in: waf
 source: ThreatDefence agentic-attack-detections issue 120 (first-hand CDN/WAF edge logs) and its ARTEX source-code-signals notes
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/issues/120
 notes: Run-time canary label with a new 8-character lowercase alphanumeric suffix each run, sent on its own or appended to the end of a Chrome 131 Windows UA, against a public JSON API. Not a code default. Match the stable artex-canary- part, not one observed value. Single public report, so medium confidence.
@@ -998,6 +1121,8 @@ regex: ^artx-[0-9]+probe$
 generation: dynamic
 confidence: high
 first_seen: 2026-12-18
+any_version: yes
+seen_in: web
 source: Amazon Threat Intelligence (AWS CIRT)
 source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: AWS lists artx-<N>probe as an HTTP user agent from ARTEX intrusions in AWS customer environments since Aug 2026, seen in ALB, CloudFront and web server logs. N is a number (the ARTEX intent ID); AWS gives the pattern only, so the example value is illustrative. Chosen at run time, not in the public ARTEX code.
@@ -1009,6 +1134,7 @@ regex: ^artex-i[0-9]+-canary$
 generation: dynamic
 confidence: high
 first_seen: 2026-11-09
+seen_in: web
 source: Amazon Threat Intelligence (AWS CIRT); Datadog Security Labs
 source_url: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 notes: AWS (2026-12-18) lists artex-i<N>-canary as a user agent pattern from ARTEX intrusions in AWS customer environments, generalising the single value artex-i21861-canary that Datadog reported on 2026-11-09. N is the per-install ARTEX intent ID, so match the pattern rather than one number.
@@ -1018,6 +1144,7 @@ ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit
 generation: dynamic
 confidence: high
 first_seen: 2026-10-30
+seen_in: report
 source: Unit 42, activity using ARTEX agentic AI (2026-10-30)
 source_url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt
 notes: Listed by Unit 42 as a self-describing user agent in ARTEX web and identity-provider probing. Treated as a run-time self-label; Unit 42 does not say where the string is set.
@@ -1027,6 +1154,8 @@ ua: scopeweaver-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-29
+any_version: yes
+seen_in: code
 source: Review of the ScopeWeaver (ARTEX fork) source code
 source_url: https://github.com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/enrich/enrich.go#L241
 notes: Target-facing. Asset enrichment client of the ScopeWeaver fork, renamed from artex-enrich/1.0. It sends a GET to each new web asset
@@ -1036,6 +1165,8 @@ ua: scopeweaver-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-02
+any_version: yes
+seen_in: code
 source: Review of the ScopeWeaver (ARTEX fork) source code
 source_url: https://github.com/cskwork/scopeweaver/blob/a4815b69f5ccdec57976e174d51b10554faa6894/selfupdate/github.go#L98
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the ScopeWeaver fork, renamed from artex-selfupdate
@@ -1045,6 +1176,7 @@ ua: artexprobe
 generation: unknown
 confidence: medium
 first_seen: 2026-12-16
+seen_in: files
 source: Hunt.io, field guide to hunting AI offensive frameworks (2026-12-16)
 source_url: https://hunt.io/blog/hunting-ai-offensive-frameworks
 notes: Fixed in two probe scripts (seq2.py and ser.py) that Hunt.io found, byte-identical, on a fleet of hosts serving port 18080. They call a third-party payments API. Hunt.io describes the string as an identifier the agent picked; not seen in public ARTEX code
@@ -1054,6 +1186,7 @@ ua: ArtexFleet-Recon/1.0
 generation: unknown
 confidence: high
 first_seen: 2026-12-21
+seen_in: honeypot
 source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
 source_url: https://www.vulncheck.com/blog/hunting-for-artex
 notes: Seen by VulnCheck honeypots on 2026-12-13 in requests to Dify that came through Cloudflare egress addresses. VulnCheck counts it as confirmed ARTEX traffic. Not matched by the ARTEX* pattern, because there is no separator after the name
@@ -1065,6 +1198,8 @@ regex: \(compatible; artx-security\)$
 generation: unknown
 confidence: medium
 first_seen: 2026-12-21
+any_version: yes
+seen_in: honeypot
 source: VulnCheck, Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (2026-12-21)
 source_url: https://www.vulncheck.com/blog/hunting-for-artex
 notes: ARTEX marker that VulnCheck honeypots saw between 2026-11-26 and 2026-12-07 in requests to Langflow and LiteLLM. The report prints only this part of the string, so the wildcard covers a likely Mozilla/5.0 prefix
@@ -1074,6 +1209,8 @@ ua: ArtxRecon/1.0
 generation: dynamic
 confidence: high
 first_seen: 2026-12-22
+any_version: yes
+seen_in: honeypot
 source: Lupovis, 19 hours, 137 products, not one password (2026-12-22)
 source_url: https://www.lupovis.io/blog/artex-ai-agent-19-hours-137-products-how-to-detect
 notes: Self-named user agent of an ARTEX console that ran a 19-hour session against a Lupovis decoy. Lupovis says the agent makes these names up per run, so they rotate. Not matched by the ARTX* pattern, because there is no separator after the name
@@ -1083,6 +1220,8 @@ ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-30
+any_version: yes
+seen_in: code
 source: Review of the FORANG (ARTEX fork) source code
 source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/server/dirscan.go#L194
 notes: Built-in directory scanner of FORANG, an ARTEX fork. Sent to the target
@@ -1092,6 +1231,8 @@ ua: FORANG-Repeater
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-28
+any_version: yes
+seen_in: code
 source: Review of the FORANG (ARTEX fork) source code
 source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/web/src/app/%28main%29/function/toolbox/page.tsx#L90
 notes: Default request template of the FORANG repeater tool, which the operator can edit. Sent to the target
@@ -1101,6 +1242,8 @@ ua: FORANG/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-30
+any_version: yes
+seen_in: code
 source: Review of the FORANG (ARTEX fork) source code
 source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/server/proxy_subscription.go#L202
 notes: Targets may not see this user agent. It is sent to proxy subscription links set by the operator, so look for it in that service's logs or in egress logs from the operator host. FORANG client that fetches proxy lists
@@ -1110,6 +1253,8 @@ ua: forang-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-04
+any_version: yes
+seen_in: code
 source: Review of the FORANG (ARTEX fork) source code
 source_url: https://github.com/f0ran9/forang/blob/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23/selfupdate/github.go#L98
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the FORANG fork, renamed from artex-selfupdate
@@ -1119,6 +1264,8 @@ ua: pojun-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-02
+any_version: yes
+seen_in: code
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/selfupdate/github.go#L146
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of Pojun, an ARTEX fork
@@ -1128,6 +1275,8 @@ ua: pojun-vulnintel
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-02
+any_version: yes
+seen_in: code
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/vulnintel/ghsa.go#L292
 notes: Targets may not see this user agent. It is sent to the GitHub Security Advisories API, so look for it in that service's logs or in egress logs from the operator host. Vulnerability intelligence client of Pojun, an ARTEX fork
@@ -1137,6 +1286,8 @@ ua: pojun/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-01
+any_version: yes
+seen_in: code
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/llmquota/adapters_balances.go#L235
 notes: Targets may not see this user agent. It is sent to the operator's model provider (LLM API), so look for it in that service's logs or in egress logs from the operator host. Balance check of Pojun, an ARTEX fork
@@ -1146,6 +1297,8 @@ ua: pojun-fofa-probe/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-15
+any_version: yes
+seen_in: code
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/pojun/blob/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d/server/fofa_probe.go#L158
 notes: Targets may not see this user agent. It is sent to the FOFA search API, so look for it in that service's logs or in egress logs from the operator host. FOFA account check of Pojun, an ARTEX fork
@@ -1155,6 +1308,8 @@ ua: ARNOEX-Login-Check/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/http_login_check.go#L205
 notes: Sent to the target by the built-in HTTP login check of ARNOEX, an ARTEX fork
@@ -1164,6 +1319,8 @@ ua: ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/cors_probe.go#L79
 notes: Sent to the target by the built-in CORS probe of ARNOEX, an ARTEX fork
@@ -1173,6 +1330,8 @@ ua: ARNOEX-WAF-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/standard_attack_tools.go#L233
 notes: Sent to the target by the built-in WAF probe of ARNOEX, an ARTEX fork
@@ -1182,6 +1341,8 @@ ua: ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/graphql_probe.go#L67
 notes: Sent to the target by the built-in GraphQL probe of ARNOEX, an ARTEX fork
@@ -1191,6 +1352,8 @@ ua: ARNOEX-JWT-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/jwt_probe.go#L224
 notes: Sent to the target by the built-in JWT probe of ARNOEX, an ARTEX fork
@@ -1200,6 +1363,8 @@ ua: ARNOEX-OpenRedirect-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/open_redirect_probe.go#L129
 notes: Sent to the target by the built-in open redirect probe of ARNOEX, an ARTEX fork
@@ -1209,6 +1374,8 @@ ua: ARNOEX-SQLi-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/sqli_probe.go#L232
 notes: Sent to the target by the built-in SQL injection probe of ARNOEX, an ARTEX fork
@@ -1218,6 +1385,8 @@ ua: ARNOEX-SSRF-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/ssrf_probe.go#L94
 notes: Sent to the target by the built-in SSRF probe of ARNOEX, an ARTEX fork
@@ -1227,6 +1396,8 @@ ua: ARNOEX-OAuth-Probe/1.0 (authorized external surface verification)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/server/oauth_probe.go#L111
 notes: Sent to the target by the built-in OAuth probe of ARNOEX, an ARTEX fork
@@ -1236,6 +1407,8 @@ ua: arnoex-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-20
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/enrich/enrich.go#L246
 notes: Sent to the target. Enrichment client of ARNOEX, an ARTEX fork, renamed from artex-enrich/1.0
@@ -1245,6 +1418,8 @@ ua: arnoex-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-19
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/selfupdate/github.go#L129
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of ARNOEX, an ARTEX fork
@@ -1254,6 +1429,8 @@ ua: Mozilla/5.0 (compatible; ARNOEX/1.0)
 generation: hardcoded
 confidence: high
 first_seen: 2026-12-19
+any_version: yes
+seen_in: code
 source: Review of the ARNOEX (ARTEX fork) source code
 source_url: https://github.com/Arnoedxd/Arnoex/blob/09cfd68cbcef3d26c80111adefc89d66be18dba2/internal/einoruntime/tools/websearch.go#L166
 notes: Targets may not see this user agent. It is sent to the DuckDuckGo search page, so look for it in that service's logs or in egress logs from the operator host. Web search tool of ARNOEX, an ARTEX fork
@@ -1263,6 +1440,8 @@ ua: prtseek-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-09
+any_version: yes
+seen_in: code
 source: Review of the prtseek (ARTEX fork) source code
 source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/enrich/enrich.go#L233
 notes: Sent to the target. Enrichment client of prtseek, a CTF-focused ARTEX fork, renamed from artex-enrich/1.0
@@ -1272,6 +1451,8 @@ ua: prtseek/1.2 HTTP observation
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-14
+any_version: yes
+seen_in: code
 source: Review of the prtseek (ARTEX fork) source code
 source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/agent/http_observation.go#L141
 notes: Sent to the target by the agent's HTTP observation tool in prtseek, a CTF-focused ARTEX fork
@@ -1281,6 +1462,8 @@ ua: prtseek-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-09
+any_version: yes
+seen_in: code
 source: Review of the prtseek (ARTEX fork) source code
 source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/selfupdate/github.go#L129
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of prtseek, an ARTEX fork
@@ -1290,6 +1473,8 @@ ua: prtseek-Personal-Toolpacks/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-09
+any_version: yes
+seen_in: code
 source: Review of the prtseek (ARTEX fork) source code
 source_url: https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/a544200961737a8e371b8ad7f568503921f67791/server/toolpacks.go#L214
 notes: Targets may not see this user agent. It is sent to the hosts that serve its tool pack downloads, so look for it in that service's logs or in egress logs from the operator host. Tool pack downloader of prtseek, an ARTEX fork
@@ -1299,6 +1484,7 @@ ua: hysec-artex-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: code
 source: Review of the hysec-artex (ARTEX fork) source code
 source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/enrich/enrich.go#L233
 notes: Sent to the target. Enrichment client of the hysec-artex fork, renamed from artex-enrich/1.0
@@ -1308,6 +1494,7 @@ ua: hysec-artex-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: code
 source: Review of the hysec-artex (ARTEX fork) source code
 source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/selfupdate/github.go#L135
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the hysec-artex fork
@@ -1317,6 +1504,7 @@ ua: hysec-artex-vulnintel
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: code
 source: Review of the hysec-artex (ARTEX fork) source code
 source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/vulnintel/ghsa.go#L292
 notes: Targets may not see this user agent. It is sent to the GitHub Security Advisories API, so look for it in that service's logs or in egress logs from the operator host. Vulnerability intelligence client of the hysec-artex fork
@@ -1326,6 +1514,7 @@ ua: hysec-artex-hostd
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-15
+seen_in: code
 source: Review of the hysec-artex (ARTEX fork) source code
 source_url: https://github.com/mshzy/hysec-artex/blob/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1/hostd/server.go#L380
 notes: Targets may not see this user agent. It is sent to GitHub, to look up and download releases, so look for it in that service's logs or in egress logs from the operator host. Host helper service of the hysec-artex fork
@@ -1335,6 +1524,7 @@ ua: wsartex-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-18
+seen_in: code
 source: Review of the WSARTEX (ARTEX fork) source code
 source_url: https://github.com/willsurpass/WSARTEX/blob/c26bca6304ce5d26b7eb2cddfabe57721400824b/enrich/enrich.go#L233
 notes: Sent to the target. Enrichment client of the WSARTEX fork, renamed from artex-enrich/1.0
@@ -1344,6 +1534,8 @@ ua: apagent-enrich/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-12
+any_version: yes
+seen_in: code
 source: Review of the Autonomous Pentest Agent (ARTEX fork) source code
 source_url: https://github.com/felixreyner/autonomous-pentest-agent-en/blob/d0a57d05548727f86efba797f38306d0284ef469/enrich/enrich.go#L233
 notes: Sent to the target. Enrichment client of Autonomous Pentest Agent, a renamed copy of ARTEX
@@ -1353,6 +1545,8 @@ ua: apagent-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-10-12
+any_version: yes
+seen_in: code
 source: Review of the Autonomous Pentest Agent (ARTEX fork) source code
 source_url: https://github.com/felixreyner/autonomous-pentest-agent-en/blob/d0a57d05548727f86efba797f38306d0284ef469/selfupdate/github.go#L103
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of Autonomous Pentest Agent, a renamed copy of ARTEX
@@ -1362,6 +1556,8 @@ ua: kaiyang-selfupdate
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-18
+any_version: yes
+seen_in: code
 source: Review of the kaiyang (ARTEX and Pojun fork) source code
 source_url: https://github.com/3169417664/kaiyang/blob/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2/selfupdate/github.go#L146
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Self-update client of the kaiyang fork. Its enrichment client still sends pojun-enrich/1.0
@@ -1371,6 +1567,8 @@ ua: antifox/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+any_version: yes
+seen_in: code
 source: Review of the AntiFox (ARTEX fork) source code
 source_url: https://github.com/AntiFox-AI/antifox/blob/802228484e3ee71692fe2e1175017ce60e82635a/engine/tool/webfetch.go#L188
 notes: Sent to the target by the web fetch tool, in place of norma/0.4. Default from 2026-11-23 until a change on 2026-12-20 replaced it with a common browser string, so older installs still send it
@@ -1380,6 +1578,7 @@ ua: assessment-probe/1.0
 generation: hardcoded
 confidence: medium
 first_seen: 2026-12-22
+seen_in: code
 source: Review of the ARTEX-Pro (ARTEX fork) source code
 source_url: https://github.com/wpsec/ARTEX-Pro/blob/da1028e51534eb0ea84c3f1ae9a08c3b92926a08/runner/http.go#L26
 notes: Sent to the target. Default for HTTP requests and enrichment in this fork. A code comment says it avoids the Go-http-client fingerprint. The name is generic, so confirm with other signals
@@ -1389,6 +1588,7 @@ ua: Mozilla/5.0 (compatible; enricher/1.0)
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-21
+seen_in: code
 source: Review of the ARTEX-CC (ARTEX fork) source code
 source_url: https://github.com/sresarehumantoo/ARTEX-CC/blob/2f1895da85960d0897877585e0a866dee6141ba7/enrich/enrich.go#L214
 notes: Sent to the target. Enrichment client of this fork. The name is generic, so confirm with other signals
@@ -1398,6 +1598,7 @@ ua: vulnhunter-update-check
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-29
+seen_in: code
 source: Review of the VulnHunter (ARTEX fork) source code
 source_url: https://github.com/llpp666/vulnhunter/blob/c325e02b8e03e5aaff533cd8b9c9afbd97a5727c/server/update_check.go#L69
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check of the VulnHunter fork. Other products use the VulnHunter name
@@ -1407,6 +1608,7 @@ ua: hive-update-check
 generation: hardcoded
 confidence: medium
 first_seen: 2026-11-24
+seen_in: code
 source: Review of the Hive (ARTEX fork) source code
 source_url: https://github.com/ProjectZeroDays/ARTEX/blob/9f346a558347f4e09ec9a1be5ad24ece19e7b9de/server/update_check.go#L69
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Update check of the Hive fork. Other products use the Hive name
@@ -1416,6 +1618,7 @@ ua: cdn-quick-trace/0.1
 generation: hardcoded
 confidence: low
 first_seen: 2026-12-13
+seen_in: code
 source: Review of the kaiyang (ARTEX and Pojun fork) source code
 source_url: https://github.com/3169417664/kaiyang/blob/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2/skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py#L50
 notes: Sent to the target by a skill script that looks for the origin server behind a CDN. The script may also be used outside this fork

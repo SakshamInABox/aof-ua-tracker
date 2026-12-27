@@ -12,6 +12,7 @@ ua: mcp-vanguard/2.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-02-22
+seen_in: code
 source: Review of the mcp-vanguard source code
 source_url: https://github.com/skyvanguard/mcp-vanguard/blob/5595f3adbbc491959d4083372e23934ea7551624/src/tools/exploit/sqli-test.ts#L221
 notes: Target-facing. Sent by its exploit tests (SQL injection, SSRF, XSS, LFI, command injection, open redirect), cloud and container checks, and technology detection. Also sent to OSINT services
@@ -21,6 +22,7 @@ ua: mcp-vanguard/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-01-30
+seen_in: code
 source: Review of the mcp-vanguard source code
 source_url: https://github.com/skyvanguard/mcp-vanguard/blob/5595f3adbbc491959d4083372e23934ea7551624/src/tools/web/param-miner.ts#L174
 notes: Target-facing for parameter mining and robots.txt or sitemap fetches. Also sent to crt.sh, the Wayback Machine and CVE lookup services
@@ -30,6 +32,7 @@ ua: mcp-vanguard/1.0 CORS-Check
 generation: hardcoded
 confidence: high
 first_seen: 2026-01-30
+seen_in: code
 source: Review of the mcp-vanguard source code
 source_url: https://github.com/skyvanguard/mcp-vanguard/blob/5595f3adbbc491959d4083372e23934ea7551624/src/tools/web/cors-check.ts#L162
 notes: Target-facing. CORS misconfiguration check
@@ -39,6 +42,7 @@ ua: mcp-vanguard/1.0 SecurityHeadersCheck
 generation: hardcoded
 confidence: high
 first_seen: 2026-01-30
+seen_in: code
 source: Review of the mcp-vanguard source code
 source_url: https://github.com/skyvanguard/mcp-vanguard/blob/5595f3adbbc491959d4083372e23934ea7551624/src/tools/web/headers.ts#L170
 notes: Target-facing. Security header check

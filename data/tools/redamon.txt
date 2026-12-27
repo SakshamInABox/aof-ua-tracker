@@ -12,6 +12,7 @@ ua: Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+seen_in: code
 source: ThreatDefence review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon
 notes: RedAmon endpoint validation in its JavaScript recon module, off by default (recon/main_recon_modules/js_recon.py)
@@ -21,6 +22,7 @@ ua: Mozilla/5.0 (compatible; RedAmon/4.7)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+seen_in: code
 source: ThreatDefence review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon
 notes: RedAmon subdomain takeover checks, a module that is off by default (recon/main_recon_modules/subdomain_takeover.py:1183)
@@ -30,6 +32,7 @@ ua: RedAmon-AISurfaceRecon/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+seen_in: code
 source: ThreatDefence review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon
 notes: RedAmon AI attack surface probe, on by default: a one-token chat request POSTed to model API paths and an MCP initialize sent to /mcp, /sse and /messages (recon/main_recon_modules/ai_surface_recon.py)
@@ -39,6 +42,7 @@ ua: RedAmon-CachePoison/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-23
+seen_in: code
 source: ThreatDefence review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon
 notes: RedAmon web cache poisoning tests, off by default (recon/cache_scan/scanner.py:103)
@@ -47,6 +51,7 @@ notes: RedAmon web cache poisoning tests, off by default (recon/cache_scan/scann
 ua: RedAmon-Tradecraft/1.0
 generation: hardcoded
 confidence: high
+seen_in: code
 source: RedAmon source at commit e1dfdff (agentic/orchestrator_helpers/tradecraft_lookup.py:98); CVE-2026-111323 write-up
 source_url: https://github.com/samugit83/redamon/blob/e1dfdff671b7e76d3a002eeba37b01d92cb949e1/agentic/orchestrator_helpers/tradecraft_lookup.py
 notes: Earlier Tradecraft UA (RedAmon up to about 7.0.1), later bumped to RedAmon-Tradecraft/2.0. Also sent by the /tradecraft/verify fetch abused in CVE-2026-111323 (SSRF).
@@ -55,6 +60,7 @@ notes: Earlier Tradecraft UA (RedAmon up to about 7.0.1), later bumped to RedAmo
 ua: RedAmon-Tradecraft/2.0
 generation: hardcoded
 confidence: high
+seen_in: code
 source: RedAmon source (agentic/tradecraft/net.py:43)
 source_url: https://github.com/samugit83/redamon/blob/master/agentic/tradecraft/net.py
 notes: Module constant on Tradecraft lookup fetches. A caller-supplied User-Agent header overrides it.
@@ -64,6 +70,7 @@ ua: Mozilla/5.0 (compatible; RedAmon/1.0)
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-26
+seen_in: code
 source: Raven-Gt ai-agent-attack-signatures (IOC-471), checked in RedAmon source
 source_url: https://github.com/samugit83/redamon/blob/442debbf95ff6f4cace7f9f8e134780aa3eb7d60/recon/main_recon_modules/js_recon.py#L697
 notes: User agent of the JS recon module's reachability probe of each JS file on the target (line number moves between versions)
@@ -73,6 +80,7 @@ ua: Mozilla/5.0 (X11; Linux x86_64) RedAmon/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-13
+seen_in: code
 source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
 source_url: https://github.com/samugit83/redamon/blob/442debbf95ff6f4cace7f9f8e134780aa3eb7d60/recon/helpers/resource_enum/kiterunner_helpers.py#L100
 notes: User agent of the Kiterunner API discovery helper (resource enumeration, off by default)
@@ -82,6 +90,7 @@ ua: RedAmon-WorkspaceImport/1.0
 generation: hardcoded
 confidence: high
 first_seen: 2026-11-03
+seen_in: code
 source: Review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/agentic/workspace_import/fetch.py#L36
 notes: Targets may not see this user agent. It is sent to the host of the workspace being imported, such as GitHub, so look for it in that host's logs or in egress logs from the operator host. Workspace import fetcher (agentic/workspace_import), sent on every redirect hop when RedAmon pulls a workspace from a URL, with a GitHub token on GitHub URLs. Operator-side fetch, usually not target-facing.
@@ -91,6 +100,7 @@ ua: RedAmon-JsRecon
 generation: hardcoded
 confidence: high
 first_seen: 2026-04-03
+seen_in: code
 source: Review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/recon/helpers/js_recon/validators.py#L122
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Bare form, distinct from Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0). JS recon validates GitHub tokens it finds in a target's JavaScript with GET hxxps://api.github[.]com/user, so the request reaches GitHub with the leaked token, not the target.
@@ -100,6 +110,7 @@ ua: rEdAm0n1337XsS
 generation: dynamic
 confidence: medium
 first_seen: 2026-04-18
+seen_in: code
 source: Review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/agentic/prompts/xss_prompts.py#L156
 notes: XSS canary the agent's XSS prompt tells the model to inject into every parameter, including as the whole User-Agent header via curl. The model decides whether to use it, so it can also show up in query strings, POST bodies, Referer and cookies: hunt for the string in every field.

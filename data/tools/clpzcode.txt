@@ -14,6 +14,7 @@ regex: ^Claude-User \(claude-code/99\.0\.0[^;]*; \+https://github\.com/clpzbug/c
 generation: hardcoded
 confidence: high
 first_seen: 2026-06-05
+seen_in: code
 source: clpzcode source code, via ThreatDefence agentic-attack-detections
 source_url: https://github.com/clpzbug/clpzcode/blob/5721e23570758764f1ccb87dccf91a372bb39408/src/utils/http.ts#L57-L63
 notes: WebFetch user agent when a non-Anthropic model provider is set. Version is pinned to 99.0.0 at build (scripts/build.ts:145). The CLI normally adds an entrypoint suffix such as " (cli)", " (sdk-cli)" or " (mcp)" after the version. Not sent by genuine Claude Code, which points at support[.]anthropic[.]com.
@@ -23,6 +24,7 @@ ua: clpzcode
 generation: hardcoded
 confidence: medium
 first_seen: 2026-06-05
+seen_in: code
 source: clpzcode source code
 source_url: https://github.com/clpzbug/clpzcode/blob/5721e23570758764f1ccb87dccf91a372bb39408/src/utils/releaseNotes.ts#L178
 notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Release-notes check against the GitHub releases API, from the operator host (src/utils/releaseNotes.ts).
@@ -32,6 +34,8 @@ ua: CLPZ-PROF/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: app
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Profiling stage of the CLPZ kit, seen in application server error logs next to scripted logins. Not in the public clpzcode code; likely chosen at run time.
@@ -41,6 +45,8 @@ ua: CLPZ-ESC2/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: app
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Escalation stage of the CLPZ kit, seen in application server error logs next to scripted logins. The 2 suggests other numbered stages may exist.
@@ -50,6 +56,8 @@ ua: CLPZ-IDOR/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: app
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: IDOR-testing stage of the CLPZ kit, seen in application server error logs.
@@ -59,6 +67,8 @@ ua: clpz-diag/1
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Diagnostics stage, sent while the kit reconfigured an exposed API gateway admin API.
@@ -68,6 +78,8 @@ ua: clpz-limpeza/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Cleanup stage (limpeza is Portuguese for cleaning).
@@ -77,6 +89,8 @@ ua: clpz-estado/1.0
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: State-check stage (estado is Portuguese for state).
@@ -88,6 +102,8 @@ regex: ^[Cc][Ll][Pp][Zz]-[A-Za-z0-9]+/
 generation: unknown
 confidence: medium
 first_seen: 2026-12-09
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv
 notes: Hunting pattern for the kit's stage user agents (CLPZ-PROF, CLPZ-ESC2, CLPZ-IDOR, clpz-diag, clpz-limpeza, clpz-estado). ThreatDefence also mentions a "medicao" stage user agent without publishing the string, so expect more stage names.
@@ -97,6 +113,8 @@ ua: clpz-s6-tools
 generation: unknown
 confidence: medium
 first_seen: 2026-12-23
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/19e7f5e/iocs/indicators.csv
 notes: Gateway and proxy stage of the CLPZ kit. Not matched by the clpz-* pattern, which expects a slash
@@ -106,6 +124,8 @@ ua: clpz-s9
 generation: unknown
 confidence: medium
 first_seen: 2026-12-23
+any_version: yes
+seen_in: report
 source: ThreatDefence agentic-attack-detections (incident response)
 source_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/19e7f5e/iocs/indicators.csv
 notes: Admin interface probing stage of the CLPZ kit. Not matched by the clpz-* pattern, which expects a slash

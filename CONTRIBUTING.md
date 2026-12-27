@@ -48,9 +48,11 @@ notes: Default UA of its HTTP client; the version follows the release.
 | `regex` | no | A regex for matching. If left out, one is generated from `ua` (`^...$`, with `*` as `.*`). Give your own when you know the variable part more precisely, such as `\d+` for a counter. It must work in both JavaScript and Python, so do not use inline flags such as `(?i)`. |
 | `confidence` | no | `high`, `medium` or `low`. |
 | `first_seen` | no | Date of first public report, `YYYY-MM-DD`. |
+| `seen_in` | recommended | Where the source says the UA was seen: `waf`, `web`, `app`, `cloud`, `identity`, `honeypot`, `files` (malware samples or attacker scripts), `report` (a report that does not name the log), `community` (submitted here, not published) or `code` (read in the source code). Separate several with commas. Only use what the source states. |
 | `source` | recommended | Who reported it, or what code it comes from. |
 | `source_url` | recommended | Link to the report or to the line of source code (pin a commit where you can). |
 | `notes` | no | Context: when it is sent, how to override it, which logs show it. Defang URLs and IPs. |
+| `any_version` | no | Whether to publish a second regex that ignores the version and letter case. Left out, it is `yes` when the UA contains the tool's name and `no` otherwise. Set `yes` for a distinctive name such as a renamed fork, or `no` for a name other software might use. |
 | `heuristic` | no | `yes` for a broad pattern that is useful for hunting but can match unrelated traffic. It is hidden by default and left out of the main copy and export lists, and needs an explicit `regex`. |
 
 ### Choosing `generation`
