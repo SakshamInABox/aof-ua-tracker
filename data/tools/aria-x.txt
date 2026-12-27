@@ -36,3 +36,13 @@ seen_in: code
 source: ThreatDefence review of the ARIA-X source code
 source_url: https://github.com/01NGVI-QINGYI/ARIA-X/blob/015e197014173de89c0905e1a314629c7b8eec96/src/aria_x/tools/net.py#L40
 notes: User agent ARIA-X v0.3.0 sends on every request of its http_request and web_probe tools, and on its DuckDuckGo research searches. Built from __version__, so other versions differ only in the number; the model can replace it through the tool's headers argument
+
+[ua]
+ua: aria-x-race/0.9
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-27
+seen_in: code
+source: Review of the ARIA-X source code
+source_url: https://github.com/01NGVI-QINGYI/ARIA-X/blob/a7fa761fdcfd29c94126e37f83988a144d0b36c1/src/aria_x/tools/race.py#L137
+notes: Sent to the target by the race_http tool, new in v0.9.0, which fires 2 to 20 requests at the same URL at once. The number is written in the file and does not follow the release version

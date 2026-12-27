@@ -1,0 +1,48 @@
+# StrikeAgent user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: strikeagent
+name: StrikeAgent
+url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash
+notes: StrikeAgent_AtkBrain-Flash, an AI agent for external penetration testing.
+
+[ua]
+ua: Mozilla/5.0 (compatible; StrikeAgent-AtkBrain-Flash-triage/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-07
+seen_in: code
+source: Review of the StrikeAgent source code
+source_url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash/blob/e1fbb6219d2fdc6333d476f6a758793661148c52/backend/atkbrain/cluster.py#L807
+notes: Sent to the target when the tool fetches a page to triage it. It connects to the resolved IP address and sets the Host header itself
+
+[ua]
+ua: StrikeAgent-AtkBrain-Flash-identity/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-07
+seen_in: code
+source: Review of the StrikeAgent source code
+source_url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash/blob/e1fbb6219d2fdc6333d476f6a758793661148c52/backend/atkbrain/engine/entry_identity.py#L171
+notes: Sent to the target by the check that identifies what an entry point is running
+
+[ua]
+ua: StrikeAgent-AtkBrain-Flash/proxy-check
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-12
+seen_in: code
+source: Review of the StrikeAgent source code
+source_url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash/blob/e1fbb6219d2fdc6333d476f6a758793661148c52/backend/atkbrain/proxy/pool.py#L786
+notes: Targets may not see this user agent. It is sent to public proxy lists and IP lookup services, so look for it in those services' logs or in egress logs from the operator host. Used when the tool loads and tests its proxy pool
+
+[ua]
+ua: StrikeAgent_AtkBrain-Flash
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-12
+seen_in: code
+source: Review of the StrikeAgent source code
+source_url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash/blob/e1fbb6219d2fdc6333d476f6a758793661148c52/backend/atkbrain/app_version.py#L57
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. Used by the version check

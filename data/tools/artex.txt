@@ -1622,3 +1622,14 @@ seen_in: code
 source: Review of the kaiyang (ARTEX and Pojun fork) source code
 source_url: https://github.com/3169417664/kaiyang/blob/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2/skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py#L50
 notes: Sent to the target by a skill script that looks for the origin server behind a CDN. The script may also be used outside this fork
+
+[ua]
+ua: Moonfall-recon/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-19
+seen_in: code
+source: Review of the YUELuo (ARTEX fork) source code
+source_url: https://github.com/2561769445/ycode-attack-kill/blob/9af78e4db1f8876ab10c34fcff05c9b62cdbf3fe/agent/tools_web.go#L194
+notes: Sent to the target by the path probing, SSRF, WAF and web login tools of the YUELuo (Moonfall) fork. The WAF tool lets the agent set other headers. Its enrichment client still sends artex-enrich/1.0
+any_version: yes
