@@ -202,6 +202,38 @@ test('the log checker counts lines per user agent, copies only what matched, and
   await page.close();
 });
 
+test('the log checker also finds other versions of a listed user agent, and says so', async () => {
+  const page = await open('?tab=logs');
+  const listed = new Set(main.map((u) => u.ua));
+  const bumped = main.filter((u) => u.regex_any && !u.wildcard && /\/\d+\.\d+/.test(u.ua))
+    .map((u) => u.ua.replace(/\/\d+\.\d+(?!.*\/\d+\.\d+)/, '/987.6')).filter((ua) => !listed.has(ua));
+  const fits = bumped.filter((ua) => main.some((u) => u.regex_any && new RegExp(u.regex_any.slice(4), 'i').test(ua)));
+  assert.ok(fits.length > 50);
+  assert.equal(await logCount(page, fits.map(FORMATS['Apache or nginx']).join('\n')), fits.length);
+  const u = main.find((x) => x.ua === 'Mozilla/5.0 (compatible; RedAmon/4.7)');
+  await logCount(page, [u.ua, u.ua.replace('4.7', '987.6')].join('\n'));
+  assert.ok((await page.locator('#rows .lines').allTextContents()).some((t) => /other version/.test(t)));
+  await page.close();
+});
+
+test('the regex switch shows and copies the any-version regex, and only appears where there is one', async () => {
+  const page = await open();
+  await page.click('#more-menu summary');
+  await page.click('#more-all');
+  const has = main.findIndex((u) => u.regex_any), not = main.findIndex((u) => !u.regex_any);
+  for (const i of [Math.max(has, not), Math.min(has, not)]) await page.locator('#rows tr.row').nth(i).locator('td.ua').click();
+  const block = (i) => page.locator('#rows tr.row').nth(i).locator('xpath=following-sibling::tr[1]').locator('.code');
+  assert.equal(await block(has).locator('code').textContent(), main[has].regex, 'exact comes first');
+  await block(has).getByRole('button', { name: 'Any version' }).click();
+  assert.equal(await block(has).locator('code').textContent(), main[has].regex_any);
+  await block(has).getByRole('button', { name: 'Copy regex' }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), main[has].regex_any);
+  assert.equal(await block(not).locator('code').textContent(), main[not].regex);
+  assert.equal(await block(not).getByRole('button', { name: 'Any version' }).count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
 test('the log checker offers heuristic matches separately', async () => {
   const page = await open('?tab=logs');
   assert.equal(await logCount(page, 'my-authorized-check/9\nx'), 0);

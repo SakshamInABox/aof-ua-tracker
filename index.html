@@ -155,6 +155,9 @@
   .code button:hover { color: var(--ink); }
   .code button::before { content: ""; width: 7px; height: 7px; border: 1.3px solid currentColor; border-radius: 2px;
                          box-shadow: 2.5px -2.5px 0 -1.2px var(--surface), 2.5px -2.5px 0 0 currentColor; }
+  .code .switch { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+  .code .switch button::before { content: none; }
+  .code .switch [aria-pressed=true] { color: var(--ink); font-weight: 500; }
   .code code { display: block; padding: 9px 12px; font: 12.5px/1.6 var(--mono); overflow-wrap: anywhere; }
   tr.detail dl { display: grid; grid-template-columns: 104px 124px 150px 1fr; gap: 10px 16px; margin: 12px 0 0; }
   tr.detail dt { color: var(--muted); font-size: 12px; font-weight: 500; }
@@ -304,7 +307,7 @@
   const GEN = { hardcoded: 'Hard-coded', dynamic: 'Dynamic', unknown: 'Unknown' };
   const $ = (s) => document.querySelector(s);
   const PAGE = 100;
-  const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE, tab: 'list', logs: null };
+  const state = { data: null, tools: {}, view: [], open: new Set(), limit: PAGE, tab: 'list', logs: null, anyVersion: false };
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -406,12 +409,17 @@
     const run = state.run = {};
     state.limit = PAGE;
     if (!text.trim()) { state.logs = null; render(); return; }
-    // The most specific entry wins: exact before wildcard, then the longest. Heuristics only count when nothing else matches.
-    const order = state.data.user_agents.filter((u) => u._rx).sort((a, b) => a.heuristic - b.heuristic || a.wildcard - b.wildcard || b.ua.length - a.ua.length);
-    const any = new RegExp(order.map((u) => `(?:${u.regex})`).join('|'));
+    // The most specific entry wins: exact before wildcard, then the longest. Other versions of a listed user agent come next, heuristics last.
+    const listed = state.data.user_agents.filter((u) => u._rx).sort((a, b) => a.wildcard - b.wildcard || b.ua.length - a.ua.length);
+    const order = [
+      ...listed.filter((u) => !u.heuristic).map((u) => ({ u, rx: u._rx })),
+      ...listed.filter((u) => !u.heuristic && u.regex_any).map((u) => ({ u, rx: new RegExp(u.regex_any.replace(/^\(\?i\)/, ''), 'i'), other: true })),
+      ...listed.filter((u) => u.heuristic).map((u) => ({ u, rx: u._rx })),
+    ];
+    const any = new RegExp(order.map((o) => `(?:${o.rx.source})`).join('|'), 'i');      // quick first pass
     const known = new Map(), counts = new Map();
     const rank = (t) => {
-      if (!known.has(t)) { if (known.size > 200000) known.clear(); known.set(t, any.test(t) ? order.findIndex((u) => u._rx.test(t)) : -1); }
+      if (!known.has(t)) { if (known.size > 200000) known.clear(); known.set(t, any.test(t) ? order.findIndex((o) => o.rx.test(t)) : -1); }
       return known.get(t);
     };
     let total = 0, matched = 0, heuristic = 0, column = -1, paused = performance.now();
@@ -423,8 +431,10 @@
       total++;
       const best = Math.min(...candidates(line, column).map(rank).filter((n) => n >= 0));
       if (best !== Infinity) {
-        const u = order[best];
-        counts.set(u.id, (counts.get(u.id) || 0) + 1);
+        const { u, other } = order[best];
+        const c = counts.get(u.id) || { lines: 0, other: 0 };
+        c.lines++; if (other) c.other++;
+        counts.set(u.id, c);
         if (u.heuristic) heuristic++; else matched++;
       }
       if (performance.now() - paused > 50) {      // keep the page responsive on big files
@@ -450,8 +460,17 @@
 
   function detailRow(u) {
     const btn = el('button', { type: 'button', 'aria-label': 'Copy regex', text: 'Copy' });
-    btn.addEventListener('click', () => copy(u.regex, 'Copied regex'));
-    const code = el('div', { class: 'code' }, el('div', { class: 'head' }, 'Regex', btn), el('code', { text: u.regex }));
+    const shown = state.anyVersion && u.regex_any ? u.regex_any : u.regex;
+    btn.addEventListener('click', () => copy(shown, 'Copied regex'));
+    const label = el('span', { class: 'switch' }, 'Regex');
+    if (u.regex_any) {
+      for (const [text, any] of [['Exact', false], ['Any version', true]]) {
+        const b = el('button', { type: 'button', 'aria-pressed': String(state.anyVersion === any), text });
+        b.addEventListener('click', () => { state.anyVersion = any; render(); });
+        label.append(b);
+      }
+    }
+    const code = el('div', { class: 'code' }, el('div', { class: 'head' }, label, btn), el('code', { text: shown }));
     const dl = el('dl');
     const add = (k, v, cls) => { if (v) dl.append(el('div', { class: cls || '' }, el('dt', { text: k }), el('dd', { text: v }))); };
     add('Example', u.example, 'wide mono');
@@ -497,7 +516,10 @@
       if (u.wildcard) gen.append(el('span', { class: 'wc', text: 'wildcard' }));
       if (u.heuristic) gen.append(el('span', { class: 'heur', text: 'heuristic' }));
 
-      if (inLogs) gen.append(el('span', { class: 'lines', text: plural(logs.counts.get(u.id), 'line') }));
+      if (inLogs) {
+        const { lines: n, other } = logs.counts.get(u.id);
+        gen.append(el('span', { class: 'lines', text: plural(n, 'line') + (other ? `, ${other < n ? other + ' ' : ''}other version` : '') }));
+      }
 
       const acts = el('span', { class: 'acts' });
       const b1 = el('button', { text: 'Copy UA' });
