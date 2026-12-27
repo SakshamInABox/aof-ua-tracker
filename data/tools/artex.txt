@@ -1633,3 +1633,13 @@ source: Review of the YUELuo (ARTEX fork) source code
 source_url: https://github.com/2561769445/ycode-attack-kill/blob/9af78e4db1f8876ab10c34fcff05c9b62cdbf3fe/agent/tools_web.go#L194
 notes: Sent to the target by the path probing, SSRF, WAF and web login tools of the YUELuo (Moonfall) fork. The WAF tool lets the agent set other headers. Its enrichment client still sends artex-enrich/1.0
 any_version: yes
+
+[ua]
+ua: Mozilla/5.0 (compatible; artx)
+generation: unknown
+confidence: high
+first_seen: 2026-12-26
+seen_in: honeypot
+source: James Brine honeypots, via CipherCortex artex-iocs
+source_url: https://jamesbrine.com.au/intel/artex/
+notes: Used while checking for exposed files. Whether it is a code default or chosen by the agent is not documented

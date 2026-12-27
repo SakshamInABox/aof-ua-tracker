@@ -85,3 +85,14 @@ seen_in: code
 source: ThreatDefence review of the Cybermes source code
 source_url: https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/pkg/subdomain/subdomain.go#L183
 notes: Targets may not see this user agent. It is sent to crt.sh, so look for it in that service's logs or in egress logs from the operator host. User agent of the cybermes_subdomain_discovery MCP tool's query to hxxps://crt.sh/?q=%25.<domain>&output=json when subfinder is missing or fails (pkg/subdomain/subdomain.go:170,183). HTTPS: visible only with TLS inspection
+
+[ua]
+ua: Mozilla/5.0 ReconAgent/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-23
+seen_in: code
+source: Review of the Cybermes source code
+source_url: https://github.com/Zyrexnn/Cybermes/blob/0f03877f2e1f15ec1e3d4f8b0a6e1b5f76d02760/skills/security/git-history-secret-mining/scripts/validate_leaked_key.py#L23
+notes: Sent to the target by a skill script that checks whether a key leaked in git history still works. The name is generic, so other software may use it
+any_version: no
