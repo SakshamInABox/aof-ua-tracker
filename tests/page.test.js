@@ -55,10 +55,26 @@ test('shows the first entries, then more, then all', async () => {
   assert.equal(await visible(page), Math.min(PAGE * 2, main.length));
   await page.click('#rows tr.row >> nth=150');
   assert.equal(await visible(page), Math.min(PAGE * 2, main.length), 'opening an entry keeps the rows shown');
+  assert.equal(await page.textContent('#more-count'), `Showing ${Math.min(PAGE * 2, main.length)} of ${main.length}`);
+  await page.click('#more-menu summary');
   await page.click('#more-all');
   assert.equal(await visible(page), main.length);
   assert.equal(await page.isVisible('#more'), false);
   assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('the last row stays usable under the fade, and Show all goes away when one click shows the rest', async () => {
+  const page = await open();
+  const last = page.locator('#rows tr.row').nth(PAGE - 1);
+  await last.getByRole('button', { name: 'Copy UA' }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), main[PAGE - 1].ua);
+  await last.locator('td.ua').click();
+  assert.ok(await page.locator('#more.flat').count(), 'an opened last row is not faded');
+  while (await page.isVisible('#more-menu')) await page.click('#more-next');
+  assert.ok(main.length - await visible(page) <= PAGE);
+  await page.click('#more-next');
+  assert.equal(await visible(page), main.length);
   await page.close();
 });
 
@@ -140,6 +156,20 @@ test('heuristics stay out until they are switched on', async () => {
   const page = await open();
   await page.check('#heur');
   assert.equal(await page.locator('#rows tr.row').count(), all.length);
+  await page.close();
+});
+
+test('everything fits the width of a phone', async () => {
+  const page = await open();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.click('#more-menu summary');
+  await page.click('#more-all');
+  await page.click('#rows tr.row td.ua');
+  const wide = await page.evaluate(() => {
+    const edge = document.querySelector('main').getBoundingClientRect().right - 24 + 1;
+    return [...document.querySelectorAll('#rows tr, #rows td, footer *')].filter((e) => e.getBoundingClientRect().right > edge).map((e) => e.textContent.slice(0, 60));
+  });
+  assert.deepEqual(wide, []);
   await page.close();
 });
 

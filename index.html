@@ -117,10 +117,20 @@
   td.act .disabled { font-size: 12px; color: var(--faint); cursor: default; }
 
   tr.row[hidden], .js #rows.pre > tr:nth-child(n+101) { display: none; }
-  .more { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .more { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: -84px; padding-top: 74px;
+          background: linear-gradient(transparent, var(--bg) 66%); color: var(--muted); font-size: 12px; pointer-events: none; }
+  .more.flat { margin-top: 0; padding-top: 16px; background: none; }      /* the last row is open: keep it readable */
   .more[hidden] { display: none; }
-  .more button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
-  .more button:hover { border-color: var(--muted); }
+  .split { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; pointer-events: auto; }
+  .split > button, .split summary { border: 0; background: none; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .split:has(.menu:not([hidden])) > button { padding-right: 12px; border-radius: 999px 0 0 999px; }
+  .split > button:hover { background: var(--hover); }
+  .split summary { display: grid; place-items: center; height: 100%; padding: 0 13px 0 11px; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
+  .split summary::after { content: none; }
+  .split svg { width: 12px; height: 12px; }
+  .split .menu[open] svg { transform: rotate(180deg); }
+  .split .pop { min-width: 150px; }
+  .split .pop button { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink); }
 
   tr.detail td { padding: 12px 12px 16px; background: var(--hover); font-size: 13px; }
   .code { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
@@ -155,7 +165,8 @@
   @media (max-width: 720px) {
     main { padding-top: 32px; }
     thead { display: none; }
-    tbody tr.row { display: grid; grid-template-columns: 1fr auto; }
+    table, tbody, tr.detail, tr.detail td { display: block; }
+    tbody tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
     tbody tr.row td { border: 0; padding: 4px 12px; }
     td.ua { grid-column: 1 / -1; width: auto; padding-top: 12px !important; }
     td.tool { grid-column: 1; } td.gen { grid-column: 2; text-align: right; }
@@ -236,7 +247,16 @@
     <thead><tr><th>User-Agent</th><th>Tool</th><th>Type</th><th></th></tr></thead>
     <tbody id="rows" class="pre"><!--ROWS--><tr><td colspan="4" class="empty">Loading…</td></tr><!--/ROWS--></tbody>
   </table>
-  <div class="more" id="more" hidden><button id="more-next" type="button"></button><button id="more-all" type="button"></button></div>
+  <div class="more" id="more" hidden>
+    <div class="split">
+      <button id="more-next" type="button">Show more</button>
+      <details class="menu" id="more-menu">
+        <summary aria-label="More options"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary>
+        <div class="pop"><button id="more-all" type="button">Show all <small></small></button></div>
+      </details>
+    </div>
+    <span id="more-count"></span>
+  </div>
 
   <footer>
     <div><h2>AOF User-Agent Tracker</h2><p id="updated"><!--UPDATED--></p></div>
@@ -402,9 +422,10 @@
     }
     const left = state.view.length - state.limit;
     $('#more').hidden = left <= 0;
-    $('#more-next').textContent = `Show ${Math.min(PAGE, left)} more`;
-    $('#more-all').textContent = `Show all ${state.view.length}`;
-    $('#more-all').hidden = left <= PAGE;
+    $('#more').classList.toggle('flat', left > 0 && state.open.has(state.view[state.limit - 1].id));
+    $('#more-count').textContent = `Showing ${state.limit} of ${state.view.length}`;
+    $('#more-all small').textContent = state.view.length;
+    $('#more-menu').hidden = left <= PAGE;      // "Show more" already shows the rest
 
     const c = $('#count');
     const total = state.data.user_agents.filter((u) => f.heur || !u.heuristic).length;
@@ -420,7 +441,7 @@
   function wire() {
     ['q', 'tool', 'gen', 'kind', 'heur'].forEach((k) => $('#' + k).addEventListener(k === 'q' ? 'input' : 'change', () => { state.limit = PAGE; render(); }));
     $('#more-next').addEventListener('click', () => { state.limit += PAGE; render(); });
-    $('#more-all').addEventListener('click', () => { state.limit = Infinity; render(); });
+    $('#more-all').addEventListener('click', () => { state.limit = Infinity; closeMenus(); render(); });
     const heurs = () => state.data.user_agents.filter((u) => u.heuristic).map((u) => u.regex);
     const closeMenus = () => document.querySelectorAll('.menu[open]').forEach((m) => m.removeAttribute('open'));
     document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
