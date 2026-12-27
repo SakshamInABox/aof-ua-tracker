@@ -381,9 +381,15 @@
   // Log checker. Pulls the likely User-Agent values out of one log line, whatever the format.
   const AGENT_KEY = /agent|^(cs[-_]?)?ua$/i;
   const unescape = (t) => t.replace(/\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|(["'\\/]))/g, (_, x, u, c) => c || String.fromCharCode(parseInt(x || u, 16)));
-  function fromJson(line) {
-    let root;
-    try { root = JSON.parse(line); } catch { return null; }
+  const parse = (t) => { try { return JSON.parse(t); } catch { return undefined; } };
+  const decode = (t) => { try { return decodeURIComponent(t); } catch { return t; } };
+  // One file can hold many events: a list, or a wrapper such as CloudTrail's {"Records": [...]}
+  function events(v) {
+    if (Array.isArray(v)) return v.flatMap(events);
+    const list = v && typeof v === 'object' && Object.entries(v).find(([k, x]) => /^(records|events|hits|logs|items|results|entries|value)$/i.test(k) && x && typeof x === 'object');
+    return list ? events(list[1]) : [v];
+  }
+  function fromJson(event) {
     const named = [], other = [];
     (function walk(v, agent) {
       if (typeof v === 'string') (agent ? named : other).push(v);
@@ -392,20 +398,36 @@
         const header = typeof v.name === 'string' && AGENT_KEY.test(v.name);      // AWS WAF: {"name": "User-Agent", "value": "..."}
         for (const [k, x] of Object.entries(v)) if (!(header && k === 'name')) walk(x, agent || header || AGENT_KEY.test(k));
       }
-    })(root, false);
+    })(event, false);
     return named.length ? named : other;
   }
-  function candidates(line, column) {
-    if (/^[[{"]/.test(line)) { const j = fromJson(line); if (j) return j; }
-    if (column >= 0) return [(line.split(/\s+/)[column] || '').replace(/\+/g, ' ')];      // IIS writes spaces as +
-    if (line.includes('\t')) return line.split('\t').map((x) => x.trim().replace(/^"(.*)"$/, '$1'));
-    const out = [line];
+  function fromLine(line, column) {
+    if (column >= 0) { const v = decode(line.split(/\s+/)[column] || ''); return [v, v.replace(/\+/g, ' ')]; }      // IIS writes spaces as +, CloudFront as %20
+    if (line.includes('\t')) return line.split('\t').map((x) => decode(x.trim().replace(/^"(.*)"$/, '$1')));
+    const out = [];
     const quoted = line.match(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g);
     if (quoted) out.push(...quoted.map((x) => unescape(x.slice(1, -1))));
-    const named = line.match(/(?:agent|\bua)["']?\s*[:=]\s*(.+)$/i);
-    if (named) out.push(named[1], named[1].split(/\s/)[0]);
+    const named = line.match(/(?:agent|\bua|requestClientApplication)["']?\s*[:=]\s*(.+)$/i);
+    if (named) out.push(named[1], named[1].split(/\s+[\w.[\]-]+=/)[0], named[1].split(/\s/)[0]);
+    if (/[,|]/.test(line)) out.push(...line.split(/[,|]/).map((x) => x.trim()));
     if (!quoted) out.push(...line.split(/\s+/).filter((x) => /[-_+/]/.test(x)).map((x) => x.replace(/\+/g, ' ')));
-    return out.filter((x, i) => !i && !quoted || i && !/^(?:[A-Z]+ \S+ HTTP\/|https?:|\/)/.test(x));      // skip requests, referrers and paths
+    const values = out.filter((x) => !/^(?:[A-Z]+ \S+ HTTP\/|https?:|\/)/.test(x)).map(decode);      // skip requests, referrers and paths
+    return quoted ? values : [line, ...values];
+  }
+  // Every event in the text, as a list of values that could be its User-Agent.
+  function* readLogs(text) {
+    const whole = /^\s*[[{]/.test(text) ? parse(text) : undefined;
+    if (whole !== undefined) { for (const e of events(whole)) yield fromJson(e); return; }
+    let column = -1;
+    for (let at = 0; at < text.length;) {
+      let end = text.indexOf('\n', at); if (end < 0) end = text.length;
+      const line = text.slice(at, end).trim(); at = end + 1;
+      if (!line) continue;
+      if (line[0] === '#') { if (/^#Fields:/i.test(line)) column = line.split(/\s+/).slice(1).findIndex((x) => /user-agent/i.test(x)); continue; }
+      const json = /^[[{]/.test(line) ? parse(line) : undefined;
+      if (json !== undefined) for (const e of events(json)) yield fromJson(e);
+      else yield fromLine(line, column);
+    }
   }
   async function checkLogs(text) {
     const run = state.run = {};
@@ -424,14 +446,10 @@
       if (!known.has(t)) { if (known.size > 200000) known.clear(); known.set(t, any.test(t) ? order.findIndex((o) => o.rx.test(t)) : -1); }
       return known.get(t);
     };
-    let total = 0, matched = 0, heuristic = 0, column = -1, paused = performance.now();
-    for (let at = 0; at < text.length;) {
-      let end = text.indexOf('\n', at); if (end < 0) end = text.length;
-      const line = text.slice(at, end).trim(); at = end + 1;
-      if (!line) continue;
-      if (line[0] === '#') { if (/^#Fields:/i.test(line)) column = line.split(/\s+/).slice(1).findIndex((x) => /user-agent/i.test(x)); continue; }
+    let total = 0, matched = 0, heuristic = 0, paused = performance.now();
+    for (const values of readLogs(text)) {
       total++;
-      const best = Math.min(...candidates(line, column).map(rank).filter((n) => n >= 0));
+      const best = Math.min(...values.map(rank).filter((n) => n >= 0));
       if (best !== Infinity) {
         const { u, other } = order[best];
         const c = counts.get(u.id) || { lines: 0, other: 0 };

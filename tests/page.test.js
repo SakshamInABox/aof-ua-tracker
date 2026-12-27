@@ -160,6 +160,9 @@ const FORMATS = {
   'AWS WAF': (ua) => JSON.stringify({ httpRequest: { headers: [{ name: 'Host', value: 'strix' }, { name: 'User-Agent', value: ua }] } }),
   'tab separated': (ua) => ['1766722323.1', '198.51.100.7', 'GET', '/x', ua, '404'].join('\t'),
   'key=value': (ua) => `level=info status=404 user_agent="${ua.replace(/["\\]/g, '\\$&')}" ms=12`,
+  'key=value without quotes': (ua) => `status=404 user_agent=${ua} ms=12`,
+  'CEF': (ua) => `CEF:0|Vendor|WAF|1|100|Blocked|5|src=198.51.100.7 requestClientApplication=${ua} act=deny`,
+  'syslog with JSON': (ua) => `Dec 26 04:12:03 host waf: ${JSON.stringify({ src: '198.51.100.7', user_agent: ua })}`,
   'raw headers': (ua) => `User-Agent: ${ua}`,
 };
 const ORDINARY = ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'curl/8.5.0', 'python-requests/2.32.3', 'kube-probe/1.29', 'Googlebot/2.1 (+http://www.google.com/bot.html)'];
@@ -181,6 +184,17 @@ test('the log checker finds every listed user agent in each log format, and no o
   const iis = (list) => ['#Fields: date time cs-uri-stem cs(User-Agent) sc-status', ...list.map((ua) => `2026-12-26 04:12:03 /strix ${ua.replace(/ /g, '+')} 404`)].join('\n');
   assert.equal(await logCount(page, iis(samples.filter((ua) => !ua.includes('+')))), samples.filter((ua) => !ua.includes('+')).length, 'IIS');
   assert.equal(await logCount(page, iis(ORDINARY)), 0, 'IIS, ordinary clients');
+  const cloudfront = (list) => ['#Version: 1.0', '#Fields: date time c-ip cs-uri-stem cs(User-Agent) sc-status', ...list.map((ua) => ['2026-12-26', '04:12:03', '198.51.100.7', '/strix', encodeURIComponent(ua), '404'].join('\t'))].join('\n');
+  assert.equal(await logCount(page, cloudfront(samples)), samples.length, 'CloudFront');
+  assert.equal(await logCount(page, cloudfront(ORDINARY)), 0, 'CloudFront, ordinary clients');
+  for (const [name, mark] of [['CSV', ','], ['pipes', '|']]) {
+    const plain = samples.filter((ua) => !/[,|"']/.test(ua));      // a comma inside an unquoted value can't be told from a separator
+    assert.equal(await logCount(page, plain.map((ua) => ['1', '198.51.100.7', ua, '404'].join(mark)).join('\n')), plain.length, name);
+  }
+  for (const [name, text] of [['CloudTrail', JSON.stringify({ Records: samples.map((ua) => ({ eventName: 'x', userAgent: ua })) })], ['indented JSON', JSON.stringify(samples.map((ua) => ({ userAgent: ua })), null, 2)]]) {
+    await page.fill('#log', text);
+    await page.waitForFunction((n) => document.querySelector('#count').textContent.startsWith(`${n} of ${n} line`), samples.length);
+  }
   assert.deepEqual(page.errors, []);
   await page.close();
 });
