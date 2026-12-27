@@ -155,9 +155,11 @@
   .code button:hover { color: var(--ink); }
   .code button::before { content: ""; width: 7px; height: 7px; border: 1.3px solid currentColor; border-radius: 2px;
                          box-shadow: 2.5px -2.5px 0 -1.2px var(--surface), 2.5px -2.5px 0 0 currentColor; }
-  .code .switch { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+  .code .head b { margin-right: auto; font-weight: 600; color: var(--ink); }
+  .code .switch { display: flex; margin-right: 10px; padding-right: 10px; border-right: 1px solid var(--line); }
+  .code .switch button { padding: 3px 9px; }
   .code .switch button::before { content: none; }
-  .code .switch [aria-pressed=true] { color: var(--ink); font-weight: 500; }
+  .code .switch [aria-pressed=true] { color: var(--ink); font-weight: 500; text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
   .code code { display: block; padding: 9px 12px; font: 12.5px/1.6 var(--mono); overflow-wrap: anywhere; }
   tr.detail dl { display: grid; grid-template-columns: 104px 124px 150px 1fr; gap: 10px 16px; margin: 12px 0 0; }
   tr.detail dt { color: var(--muted); font-size: 12px; font-weight: 500; }
@@ -462,15 +464,15 @@
     const btn = el('button', { type: 'button', 'aria-label': 'Copy regex', text: 'Copy' });
     const shown = state.anyVersion && u.regex_any ? u.regex_any : u.regex;
     btn.addEventListener('click', () => copy(shown, 'Copied regex'));
-    const label = el('span', { class: 'switch' }, 'Regex');
-    if (u.regex_any) {
+    const pick = u.regex_any ? el('div', { class: 'switch' }) : null;
+    if (pick) {
       for (const [text, any] of [['Exact', false], ['Any version', true]]) {
         const b = el('button', { type: 'button', 'aria-pressed': String(state.anyVersion === any), text });
         b.addEventListener('click', () => { state.anyVersion = any; render(); });
-        label.append(b);
+        pick.append(b);
       }
     }
-    const code = el('div', { class: 'code' }, el('div', { class: 'head' }, label, btn), el('code', { text: shown }));
+    const code = el('div', { class: 'code' }, el('div', { class: 'head' }, el('b', { text: 'Regex' }), pick, btn), el('code', { text: shown }));
     const dl = el('dl');
     const add = (k, v, cls) => { if (v) dl.append(el('div', { class: cls || '' }, el('dt', { text: k }), el('dd', { text: v }))); };
     add('Example', u.example, 'wide mono');
