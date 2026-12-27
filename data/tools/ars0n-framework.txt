@@ -1,0 +1,18 @@
+# Ars0n Framework user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: ars0n-framework
+name: Ars0n Framework v2
+url: https://github.com/R-s0n/ars0n-framework-v2
+notes: Bug bounty testing workbench that people run by hand or drive with an AI assistant through its MCP server.
+
+[ua]
+ua: ars0n-framework/2.0 (+authorized-testing)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-08-18
+seen_in: code
+source: Review of the Ars0n Framework source code
+source_url: https://github.com/R-s0n/ars0n-framework-v2/blob/60501ea3c8b3ba073f2780010731d769185baca3/server/utils/scanHTTP.go#L149
+notes: Default user agent for requests to the target. The operator can replace it. It does not show whether a person or an AI agent started the scan
