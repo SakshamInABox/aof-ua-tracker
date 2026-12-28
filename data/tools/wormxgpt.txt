@@ -1,0 +1,28 @@
+# WormXGPT user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: wormxgpt
+name: WormXGPT
+url: https://github.com/gaur-avvv/wormxgpt
+notes: AI assistant with security tools that uses the WormGPT name. Unrelated projects use that name too, so a match does not prove this one.
+
+[ua]
+ua: WormGPT-Security-Agent/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-03-27
+seen_in: code
+source: Review of the WormXGPT source code
+source_url: https://github.com/gaur-avvv/wormxgpt/blob/d4abdb4c782d3489d5b107b072c01217d53e9396/services/tools.ts#L2180
+notes: Targets may not see this user agent. It is sent to urlscan.io, so look for it in that service's logs or in egress logs from the operator host. Link reputation lookup
+
+[ua]
+ua: WormGPT-Agent
+generation: hardcoded
+confidence: medium
+first_seen: 2026-03-27
+seen_in: code
+source: Review of the WormXGPT source code
+source_url: https://github.com/gaur-avvv/wormxgpt/blob/d4abdb4c782d3489d5b107b072c01217d53e9396/services/tools.ts#L909
+notes: Targets may not see this user agent. It is sent to GitHub and other public services, so look for it in those services' logs or in egress logs from the operator host. Lookup tools

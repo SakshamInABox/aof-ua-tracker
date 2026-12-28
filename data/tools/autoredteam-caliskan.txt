@@ -1,0 +1,28 @@
+# AutoRedTeam (Mustafa-Caliskan) user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: autoredteam-caliskan
+name: AutoRedTeam (Mustafa-Caliskan)
+url: https://github.com/Mustafa-Caliskan/AutoRedTeam
+notes: AI red team agent that shares its name with AutoRedTeam-Orchestrator but is a different project. The version number tells the two apart.
+
+[ua]
+ua: AutoRedTeam/2.0 BrowserAgent
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-13
+seen_in: code
+source: Review of the AutoRedTeam (Mustafa-Caliskan) source code
+source_url: https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/browser_tool.py#L113
+notes: Sent to the target by its browser tool
+
+[ua]
+ua: AutoRedTeam/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-26
+seen_in: code
+source: Review of the AutoRedTeam (Mustafa-Caliskan) source code
+source_url: https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/cve_lookup.py#L39
+notes: Targets may not see this user agent. It is sent to the NVD API, so look for it in those services' logs or in egress logs from the operator host. CVE lookup client

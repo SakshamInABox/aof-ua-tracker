@@ -1738,3 +1738,25 @@ seen_in: code
 source: Review of the Pojun (ARTEX fork) source code
 source_url: https://github.com/chu0119/Pojun/blob/3df3f80ce802eb6bdc670bf16471c63f48b23ee9/mihomo/install_sources.go#L228
 notes: Targets may not see this user agent. It is sent to download sites of the mihomo proxy, so look for it in those services' logs or in egress logs from the operator host. Installer of the proxy that the Pojun fork uses
+
+[ua]
+ua: Mozilla/5.0 (compatible; ALKAID-AssetIcon/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-12
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L107
+notes: Sent to the target by the icon collection of the ALKAID (artex-ld) fork, up to version 0.3.8. Not in its current code
+any_version: yes
+
+[ua]
+ua: HERMITE-Assessment/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-20
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/rules/sigma/ARTEXCopies_6.yml#L4
+notes: Optional name of Hermite, a hosted ARTEX copy. Its code is no longer public, so it could not be checked
+any_version: yes
