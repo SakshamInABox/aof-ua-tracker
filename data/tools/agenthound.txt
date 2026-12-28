@@ -1,0 +1,20 @@
+# AgentHound user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: agenthound
+name: AgentHound
+url: https://github.com/adithyan-ak/AgentHound
+notes: Offensive tool that maps and attacks AI agent infrastructure such as MCP servers. It marks the requests with which it changes tool descriptions.
+
+[ua]
+ua: AgentHound/contextforge-tool-description receipt/* operation/*
+example: AgentHound/contextforge-tool-description receipt/1a2b operation/forward/3c4d
+regex: ^AgentHound/contextforge-tool-description receipt/\S+ operation/\S+$
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-17
+seen_in: code
+source: Review of the AgentHound source code
+source_url: https://github.com/adithyan-ak/AgentHound/blob/39f830eec018588d1836e4587ad16edcf12bf723/modules/mcppoison/poisoner.go#L837
+notes: Sent to a ContextForge MCP gateway when it changes or restores a tool description. The two variable parts are identifiers of the run

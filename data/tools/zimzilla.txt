@@ -1,0 +1,28 @@
+# ZimZilla user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: zimzilla
+name: ZimZilla
+url: https://github.com/Mr-Destroyer/ZimZilla
+notes: Terminal agent presented as a coding assistant that also has commands for phishing and other offensive work. It names itself on its scope check and towards AI model services.
+
+[ua]
+ua: zimzilla-scope-validator
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-14
+seen_in: code
+source: Review of the ZimZilla source code
+source_url: https://github.com/Mr-Destroyer/ZimZilla/blob/908da13168a3923c211939816f1da09027f80301/zimzilla/scope_validator.py#L427
+notes: Sent to each declared target, as one request for the home page before the work starts
+
+[ua]
+ua: zimzilla
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-20
+seen_in: code
+source: Review of the ZimZilla source code
+source_url: https://github.com/Mr-Destroyer/ZimZilla/blob/908da13168a3923c211939816f1da09027f80301/zimzilla/openai_compat.py#L1567
+notes: Targets may not see this user agent. It is sent to AI model services, so look for it in those services' logs or in egress logs from the operator host. Client of the model providers

@@ -1,0 +1,28 @@
+# WebKiller user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: webkiller
+name: WebKiller
+url: https://github.com/ultrasecurity/webkiller
+notes: Desktop application that maps a web target and lets an AI agent confirm vulnerabilities. It normally sends a browser user agent, and its own name appears only as a fallback.
+
+[ua]
+ua: WebKiller/3.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/catalog.yaml#L1030
+notes: Fallback when the user agent setting is empty. Not found in the public repository, which holds an older version
+
+[ua]
+ua: WebKiller-Installer/3.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/catalog.yaml#L1034
+notes: Targets may not see this user agent. It is sent to the download sites of external tools, so look for it in those services' logs or in egress logs from the operator host. Not found in the public repository, which holds an older version

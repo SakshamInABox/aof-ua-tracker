@@ -1,0 +1,40 @@
+# PHALANX user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: phalanx
+name: PHALANX
+url: https://github.com/webxos/phalanx
+notes: Penetration testing framework that lets a small local AI model choose and run common tools. Older versions name themselves on page fetches; other software may use the same name.
+
+[ua]
+ua: PHALANX/3.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-04-14
+seen_in: code
+source: Review of the PHALANX source code
+source_url: https://github.com/webxos/phalanx/blob/9e3f834b37a5efede65b53499dee9f5f72b4f846/threepointzero/phalanx_engine.py#L425
+notes: Sent to the target by the page fetch tool of version 3.0
+any_version: no
+
+[ua]
+ua: PHALANX/3.2
+generation: hardcoded
+confidence: medium
+first_seen: 2026-04-21
+seen_in: code
+source: Review of the PHALANX source code
+source_url: https://github.com/webxos/phalanx/blob/9e3f834b37a5efede65b53499dee9f5f72b4f846/threepointtwo/phalanx_library.py#L148
+notes: Sent to the target by the page fetch tool of version 3.2
+any_version: no
+
+[ua]
+ua: PHALANX-Defense/3.6
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the PHALANX source code
+source_url: https://github.com/webxos/phalanx/blob/9e3f834b37a5efede65b53499dee9f5f72b4f846/phalanx_defense.py#L233
+notes: Targets may not see this user agent. It is sent to ip-api.com, so look for it in those services' logs or in egress logs from the operator host. Location lookup of its host monitor

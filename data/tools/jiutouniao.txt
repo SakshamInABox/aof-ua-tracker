@@ -1,0 +1,37 @@
+# Jiutouniao user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: jiutouniao
+name: Jiutouniao
+notes: Chinese platform in which a lead agent runs a penetration test in eight phases. Its code was withdrawn in December 2026, so these names could not be checked in the source.
+
+[ua]
+ua: jt-authz-diff/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L1220
+notes: Sent to the target by a tool that repeats one request under several user roles
+
+[ua]
+ua: jt-authz-roles/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L1220
+notes: Sent to the target by a tool that repeats one request under several user roles
+
+[ua]
+ua: jt-field-exposure/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: report
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L1221
+notes: Reported as sent to the target by its field exposure tool
