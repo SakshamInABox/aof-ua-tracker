@@ -1,0 +1,28 @@
+# HunterX user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: hunterx
+name: HunterX
+url: https://github.com/nullc0d30/HunterX
+notes: Security assessment engine in which an AI model picks the next test and drives external tools. Its built-in crawler and fingerprint clients send fixed names.
+
+[ua]
+ua: hunterx-crawler/7.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-11
+seen_in: code
+source: Review of the HunterX source code
+source_url: https://github.com/nullc0d30/HunterX/blob/73c28027e0523c10d742aaab31cddc5228856de1/src/hunterx/tools/web/httpclient.py#L31
+notes: Sent to the target by its built-in crawler
+
+[ua]
+ua: hunterx-fingerprint/7.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-11
+seen_in: code
+source: Review of the HunterX source code
+source_url: https://github.com/nullc0d30/HunterX/blob/73c28027e0523c10d742aaab31cddc5228856de1/src/hunterx/tools/tech/httpclient.py#L33
+notes: Sent to the target by its built-in technology fingerprinting

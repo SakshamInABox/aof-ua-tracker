@@ -1,0 +1,18 @@
+# loop user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: loop
+name: loop
+url: https://github.com/R3DRUN3/loop
+notes: Agentic offensive framework that runs a planner and worker agents on Kubernetes. Requests written by the agents go through one fetch service, which sends a fixed name by default.
+
+[ua]
+ua: loopkit-fetchd/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-10
+seen_in: code
+source: Review of the loop source code
+source_url: https://github.com/R3DRUN3/loop/blob/978e56f7f31260dc71b26cd37561621131f8c4ef/app/loopkit/fetchd.py#L49
+notes: Default of the fetch service that sends the requests of the worker agents. Sent to the target; FETCHD_USER_AGENT changes it

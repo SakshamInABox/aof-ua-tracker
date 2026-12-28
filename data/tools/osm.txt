@@ -1,0 +1,18 @@
+# osm user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: osm
+name: osm
+url: https://github.com/Limbo0x01/osm
+notes: Terminal security agent for CTF challenges, reconnaissance and web testing. Requests to the target use curl, so its own name shows up in lookup services.
+
+[ua]
+ua: osm-recon
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-24
+seen_in: code
+source: Review of the osm source code
+source_url: https://github.com/Limbo0x01/osm/blob/837788f539d1f662e08e20fa397706d595d62d4b/agent/internal/tools/reconsrc.go#L276
+notes: Targets may not see this user agent. It is sent to lookup services such as crt.sh, Cert Spotter, RIPEstat and Shodan InternetDB, so look for it in those services' logs or in egress logs from the operator host. Passive reconnaissance client

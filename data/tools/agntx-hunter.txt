@@ -1,0 +1,18 @@
+# AgntX-Hunter user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: agntx-hunter
+name: AgntX-Hunter
+url: https://github.com/Monesgoda/AgntX-Hunter
+notes: Framework of 17 AI agents that look for and prove web vulnerabilities inside a declared scope. Its own probe does not carry the tool's name.
+
+[ua]
+ua: ScopedBaseline/4.1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-26
+seen_in: code
+source: Review of the AgntX-Hunter source code
+source_url: https://github.com/Monesgoda/AgntX-Hunter/blob/78ff100dc9ac41eb9eb030f207efd2a0ee5ab5a7/pentest/framework/probe.py#L143
+notes: Sent to the target by its scoped probe, with Accept: */* and Connection: close

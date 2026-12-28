@@ -1,0 +1,30 @@
+# c0mr4de user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: c0mr4de
+name: c0mr4de
+url: https://github.com/roshansrikanth21/c0mr4de
+notes: Autonomous penetration testing agent for web applications that tests each finding again in code. Its named user agents are used for research, not for requests to the target.
+
+[ua]
+ua: Mozilla/5.0 (compatible; c0mr4de-osint/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-22
+seen_in: code
+source: Review of the c0mr4de source code
+source_url: https://github.com/roshansrikanth21/c0mr4de/blob/3bed4a76a610453daccf078749a36a46356dad5f/c0mr4de/tools/osint.py#L57
+notes: Targets may not see this user agent. It is sent to social and developer platforms, so look for it in those services' logs or in egress logs from the operator host. Username search
+any_version: yes
+
+[ua]
+ua: Mozilla/5.0 (compatible; c0mr4de-writeups/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-22
+seen_in: code
+source: Review of the c0mr4de source code
+source_url: https://github.com/roshansrikanth21/c0mr4de/blob/3bed4a76a610453daccf078749a36a46356dad5f/c0mr4de/tools/writeups.py#L24
+notes: Targets may not see this user agent. It is sent to DuckDuckGo and the sites it finds, so look for it in those services' logs or in egress logs from the operator host. Search for public write-ups
+any_version: yes

@@ -78,3 +78,25 @@ seen_in: code
 source: Review of the NullAI-HexStrike-AI-Terminal source code
 source_url: https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal/blob/7f78ab9c79ff55f13bffe9c560e00f3338045db0/backend/main.py#L749
 notes: Third-party HexStrike build, not upstream HexStrike-AI. Sent to the target by its HTTP fingerprint API (one GET, no redirects).
+
+[ua]
+ua: HexForge-HTTP-Framework/1.0 (Advanced Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+seen_in: code
+source: Review of the HexForge AI (HexStrike-AI copy) source code
+source_url: https://github.com/LJW-123555/hexforge-ai/blob/08670368b49fa8ee427ee9e6e0c939e4e3e6e7cf/hexforge/server.py#L13292
+notes: Default of the HTTP testing tool in HexForge AI, a renamed copy. Sent to the target
+any_version: yes
+
+[ua]
+ua: HexForge-BrowserAgent/1.0 (Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-15
+seen_in: code
+source: Review of the HexForge AI (HexStrike-AI copy) source code
+source_url: https://github.com/LJW-123555/hexforge-ai/blob/08670368b49fa8ee427ee9e6e0c939e4e3e6e7cf/hexforge/server.py#L13649
+notes: Sent to the target by the browser tool in HexForge AI, a renamed copy
+any_version: yes

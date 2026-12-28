@@ -48,3 +48,25 @@ seen_in: code
 source: Review of the Deep Eye source code
 source_url: https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/live_lookup.py#L81
 notes: Targets may not see this user agent. It is sent to the NVD API, so look for it in that service's logs or in egress logs from the operator host. CVE lookup client
+
+[ua]
+ua: deep-eye-rust/0.1
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-20
+seen_in: code
+source: Review of the Deep Eye source code
+source_url: https://github.com/zakirkun/deep-eye/blob/1abf5ae2a5944671dc5c7f51721933374dbad86e/crates/deep-eye-tools/src/lib.rs#L441
+notes: Sent to the target by the page fetching tool of the Rust version (1.6.0 when reviewed). Its web search, AI provider and MCP clients send the same string to those services
+
+[ua]
+ua: deep-eye/*
+example: deep-eye/1.6.0
+regex: ^deep-eye/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-21
+seen_in: code
+source: Review of the Deep Eye source code
+source_url: https://github.com/zakirkun/deep-eye/blob/1abf5ae2a5944671dc5c7f51721933374dbad86e/crates/deep-eye-cve/src/source/mod.rs#L209
+notes: Targets may not see this user agent. It is sent to vulnerability feeds such as the NVD, so look for it in those services' logs or in egress logs from the operator host. CVE feed client of the Rust version. The version follows the release

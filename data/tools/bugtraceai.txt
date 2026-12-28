@@ -16,3 +16,57 @@ seen_in: code
 source: andpalmier, Beyond ARTEX: what 14 AI pentest tools give away
 source_url: https://github.com/BugTraceAI/BugTraceAI-CLI/blob/b96ccccf682b6e1ab0ff84fd7831a87bcce802be/bugtrace/tools/external.py#L453
 notes: Set on its nuclei scans, only when the scan carries custom headers or cookies; otherwise nuclei's own user agent is sent
+
+[ua]
+ua: BugTraceAI/1.0 XSS-Fuzzer
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-27
+seen_in: code
+source: Review of the BugTraceAI source code
+source_url: https://github.com/BugTraceAI/BugTraceAI-CLI/blob/b96ccccf682b6e1ab0ff84fd7831a87bcce802be/tools/go-xss-fuzzer/fuzzer/fuzzer.go#L135
+notes: Default of its XSS fuzzer. Sent to the target; custom headers can replace it
+
+[ua]
+ua: BugTraceAI/2.5 Security Scanner
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-02
+seen_in: code
+source: Review of the BugTraceAI source code
+source_url: https://github.com/BugTraceAI/BugTraceAI-CLI/blob/b96ccccf682b6e1ab0ff84fd7831a87bcce802be/bugtrace/core/http_orch_shell/types.py#L116
+notes: Default of its shared HTTP client, used for targets and for AI model services
+
+[ua]
+ua: Mozilla/5.0 (compatible; BugTraceAI-WebBrowsing/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-27
+seen_in: code
+source: Review of the BugTraceAI-WEB source code
+source_url: https://github.com/BugTraceAI/BugTraceAI-WEB/blob/1b406437de327125557902d5c9b7797d1cd670c4/backend/src/services/webFetchService.ts#L60
+notes: Sent by the page reader of its web interface to any page the user or model asks for
+
+[ua]
+ua: BugTraceAI-CLI/*
+example: BugTraceAI-CLI/4.0.37-beta
+regex: ^BugTraceAI-CLI/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-27
+seen_in: code
+source: Review of the BugTraceAI source code
+source_url: https://github.com/BugTraceAI/BugTraceAI-CLI/blob/b96ccccf682b6e1ab0ff84fd7831a87bcce802be/bugtrace/utils/version_check.py#L75
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in those services' logs or in egress logs from the operator host. Update check. The version follows the release
+
+[ua]
+ua: BugTraceAI-WEB/*
+example: BugTraceAI-WEB/2.0.38-beta
+regex: ^BugTraceAI-WEB/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-27
+seen_in: code
+source: Review of the BugTraceAI-WEB source code
+source_url: https://github.com/BugTraceAI/BugTraceAI-WEB/blob/1b406437de327125557902d5c9b7797d1cd670c4/backend/src/utils/versionCheck.ts#L69
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in those services' logs or in egress logs from the operator host. Update check. The version follows the release

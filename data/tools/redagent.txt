@@ -1,0 +1,18 @@
+# RedAgent user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redagent
+name: RedAgent
+url: https://github.com/viktor-in-the-wire/RedAgent
+notes: Agent setup for penetration testing and bug bounty work, with a planner and parallel workers. Its first inventory step sends its own name; the later tests do not.
+
+[ua]
+ua: redagent-recon/1.0 (passive inventory; operator-run)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-28
+seen_in: code
+source: Review of the RedAgent source code
+source_url: https://github.com/viktor-in-the-wire/RedAgent/blob/537d0e9904170857f88c393c938e5aa968032070/tools/recon.py#L37
+notes: Sent to the target by the inventory script, which reads the home page, robots.txt, sitemaps, API descriptions and scripts

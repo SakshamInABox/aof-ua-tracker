@@ -1,0 +1,38 @@
+# Rapid Dragon user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: rapid-dragon
+name: Rapid Dragon
+url: https://github.com/joshkar/rapid-dragon
+notes: Desktop application that maps a web target and lets an AI agent confirm vulnerabilities. It is designed to look like a normal browser to the target, so its own name shows up mainly in outbound traffic.
+
+[ua]
+ua: Rapid Dragon/3.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+seen_in: code
+source: Review of the Rapid Dragon source code
+source_url: https://github.com/joshkar/rapid-dragon/blob/a54276c341762fc7c021d6c7457276323a088c4d/server/modules/service_cve.js#L191
+notes: Targets may not see this user agent. It is sent to the NVD and GitHub APIs, so look for it in those services' logs or in egress logs from the operator host. Scan modules also use it as a fallback, but the application normally sets a browser user agent for them
+
+[ua]
+ua: Rapid Dragon-Installer/3.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+seen_in: code
+source: Review of the Rapid Dragon source code
+source_url: https://github.com/joshkar/rapid-dragon/blob/a54276c341762fc7c021d6c7457276323a088c4d/electron/tool-installer.js#L152
+notes: Targets may not see this user agent. It is sent to GitHub, so look for it in those services' logs or in egress logs from the operator host. Installer of the external tools
+
+[ua]
+ua: rapiddragon
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-03
+seen_in: code
+source: Review of the Rapid Dragon source code
+source_url: https://github.com/joshkar/rapid-dragon/blob/a54276c341762fc7c021d6c7457276323a088c4d/server/tools/install.js#L25
+notes: Targets may not see this user agent. It is sent to the download sites of external tools, so look for it in those services' logs or in egress logs from the operator host. Download client

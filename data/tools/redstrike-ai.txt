@@ -1,0 +1,58 @@
+# Redstrike AI user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redstrike-ai
+name: Redstrike AI
+url: https://github.com/0xnookie/redstrike-ai
+notes: Set of AI agents for penetration testing, from web testing to work after a break-in. Its own request tool sends a fixed name unless the agent or operator sets another.
+
+[ua]
+ua: redstrike-rs_http/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-25
+seen_in: code
+source: Review of the Redstrike AI source code
+source_url: https://github.com/0xnookie/redstrike-ai/blob/84e32665d2f71bfb6f3a3cc25a6390100446c4e9/scripts/rs_http.py#L97
+notes: Default of its request tool. Sent to the target; the agent or operator can set another
+
+[ua]
+ua: redstrike-cve/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-21
+seen_in: code
+source: Review of the Redstrike AI source code
+source_url: https://github.com/0xnookie/redstrike-ai/blob/84e32665d2f71bfb6f3a3cc25a6390100446c4e9/scripts/cve_prioritize.py#L55
+notes: Targets may not see this user agent. It is sent to the CISA KEV and FIRST EPSS feeds, so look for it in those services' logs or in egress logs from the operator host. CVE ranking script
+
+[ua]
+ua: redstrike-program-intel/1 (offline scope feeder)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-23
+seen_in: code
+source: Review of the Redstrike AI source code
+source_url: https://github.com/0xnookie/redstrike-ai/blob/84e32665d2f71bfb6f3a3cc25a6390100446c4e9/scripts/program_intel.py#L89
+notes: Targets may not see this user agent. It is sent to bug bounty platforms (HackerOne, Bugcrowd, Intigriti, YesWeHack), so look for it in those services' logs or in egress logs from the operator host. Script that reads program scopes
+
+[ua]
+ua: redstrike-notifier/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-24
+seen_in: code
+source: Review of the Redstrike AI source code
+source_url: https://github.com/0xnookie/redstrike-ai/blob/84e32665d2f71bfb6f3a3cc25a6390100446c4e9/cli/redstrike_cli/notifier.py#L373
+notes: Targets may not see this user agent. It is sent to the operator's own notification webhook, so look for it in those services' logs or in egress logs from the operator host. Notification client
+
+[ua]
+ua: redstrike-local-models/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-21
+seen_in: code
+source: Review of the Redstrike AI source code
+source_url: https://github.com/0xnookie/redstrike-ai/blob/84e32665d2f71bfb6f3a3cc25a6390100446c4e9/cli/redstrike_cli/local_models.py#L130
+notes: Targets may not see this user agent. It is sent to the operator's own model server, so look for it in those services' logs or in egress logs from the operator host. Client that lists local models
