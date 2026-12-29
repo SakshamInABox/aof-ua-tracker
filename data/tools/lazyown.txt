@@ -145,3 +145,13 @@ seen_in: code
 source: Review of the LazyOwn source code
 source_url: https://github.com/grisuno/LazyOwn/blob/f918e094d4724787140de96c2296c3edbe2ce354/modules/cve_local.py#L523
 notes: Targets may not see this user agent. It is sent to the NVD API and Exploit-DB on GitHub, so look for it in those services' logs or in egress logs from the operator host. Downloader for the local CVE database
+
+[ua]
+ua: LazyOwn
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-28
+seen_in: code
+source: Review of the LazyOwn source code
+source_url: https://github.com/grisuno/LazyOwn/blob/f918e094d4724787140de96c2296c3edbe2ce354/cli/commands/edr.py#L67
+notes: Targets may not see this user agent. It is sent to the download site of the EDR agent being installed, so look for it in that site's logs or in egress logs from the operator host. Used when no user_agent parameter is set. Installs EDR products on lab machines

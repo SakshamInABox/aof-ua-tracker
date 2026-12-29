@@ -1,0 +1,130 @@
+# AutoAR user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: autoar
+name: AutoAR
+url: https://github.com/h0tak88r/AutoAR
+notes: AutoAR is a bug bounty scanning platform that people run by hand, on a schedule or through an AI assistant. Its optional hunt engine, built on ARTEX, runs whole hunts with AI agents.
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-04-28
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/cf1016/cf1016.go#L360
+notes: Sent to the target by the check for Cloudflare error 1016. Also sent to RapidDNS and dnsrepo when it looks up subdomains. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-07-08
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/subdomain/subdomain.go#L571
+notes: Sent to the target by the check that a host is up. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR-retest)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-21
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/api/finding_retest.go#L188
+notes: Sent to the target when a finding is retested and the saved request has no user agent
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR-APITest/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-27
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/apidocs/probe.go#L109
+notes: Sent to the target by the API documentation tests. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR-CSPGadget/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-17
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/cspgadget/gadgets.go#L206
+notes: Sent by the scanner that looks for content security policy bypasses. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: Mozilla/5.0 (compatible; autoar-dockerhunt)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-16
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/dockerhunt/infra.go#L148
+notes: Sent to the target by the check for exposed Docker registries, Harbor and Portainer. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: AutoAR-MCP-Discovery/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-05-28
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/mcpdiscovery/mcpdiscovery.go#L278
+notes: Sent to the target by the check for exposed MCP servers. It does not show whether a person or an AI agent started the scan
+
+[ua]
+ua: AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-18
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/api/mcp_waf_bypass.go#L222
+notes: Sent to the target by the WAF bypass tool that AI assistants call through the MCP server
+
+[ua]
+ua: AutoAR-MonitorSuggest/1.0 (+https://github.com/h0tak88r/AutoAR)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-04-28
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/monitorsuggest/suggest.go#L151
+notes: Sent to the target by the search for changelog and release pages to monitor
+
+[ua]
+ua: AutoAR/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-06-07
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/api/programs_api.go#L953
+notes: Targets may not see this user agent. It is sent to Bugcrowd, so look for it in that service's logs or in egress logs from the operator host. Reads bug bounty programs and their scope
+
+[ua]
+ua: Mozilla/5.0 (compatible; AutoAR/*; +https://github.com/h0tak88r/AutoAR)
+example: Mozilla/5.0 (compatible; AutoAR/7.26.0; +https://github.com/h0tak88r/AutoAR)
+regex: ^Mozilla/5\.0 \(compatible; AutoAR/\d+\.\d+\.\d+; \+https://github\.com/h0tak88r/AutoAR\)$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/scanner/urls/archives.go#L27
+notes: Targets may not see this user agent. It is sent to web archives and URL sources such as the Wayback Machine, so look for it in those services' logs or in egress logs from the operator host. The version follows the release
+
+[ua]
+ua: AutoAR-CVE-Radar/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-25
+seen_in: code
+source: Review of the AutoAR source code
+source_url: https://github.com/h0tak88r/AutoAR/blob/19f136b99408a4481ed2283ecd7daba60c5d04b4/internal/api/cve_radar.go#L1332
+notes: Targets may not see this user agent. It is sent to CVE and proof-of-concept sources such as NVD and GitHub, so look for it in those services' logs or in egress logs from the operator host. CVE tracker
