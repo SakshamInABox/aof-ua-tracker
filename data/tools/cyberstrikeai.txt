@@ -66,3 +66,25 @@ seen_in: report
 source: Arctic Wolf Labs, Agentic Intrusions in the Wild (via CipherCortex artex-iocs)
 source_url: https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
 notes: Named HTTP probe that Arctic Wolf attributes to CyberStrikeAI in its agentic intrusions IOC table. Not shown in public source
+
+[ua]
+ua: Mozilla/5.0 (compatible; DesRedTeam-WebShell/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-20
+seen_in: code
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L307
+notes: Web shell manager of DesRedTeam, a renamed CyberStrikeAI for Windows. Its source is only published in archives and was not checked
+any_version: yes
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) opensrc-a-scan
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-20
+seen_in: code
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L308
+notes: Port, fingerprint and common path scan of DesRedTeam, a renamed CyberStrikeAI for Windows. Its source is only published in archives and was not checked
+any_version: yes

@@ -1771,3 +1771,14 @@ source: Review of the Apollo ARTEX (ARTEX fork) source code
 source_url: https://github.com/Alisson-cardozo/APOLLO-ARTEX/blob/af01b9cdfd994d4add730f25427136c8d4d7bfd2/secengine/runners.go#L388
 notes: Sent to the target by the HTTP and TLS check that opens a security scan in Apollo ARTEX, a Portuguese-language fork
 any_version: yes
+
+[ua]
+ua: xz-enrich/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-07
+seen_in: code
+source: offensive.agency (RansomLook)
+source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L99
+notes: Enrichment client of the XZ copy of ARTEX. Its code was not found, so it could not be checked
+any_version: yes
