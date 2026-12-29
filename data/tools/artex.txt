@@ -1760,3 +1760,14 @@ source: offensive.agency (RansomLook)
 source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/rules/sigma/ARTEXCopies_6.yml#L4
 notes: Optional name of Hermite, a hosted ARTEX copy. Its code is no longer public, so it could not be checked
 any_version: yes
+
+[ua]
+ua: Apollo-ARTEX-SecurityAudit/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-29
+seen_in: code
+source: Review of the Apollo ARTEX (ARTEX fork) source code
+source_url: https://github.com/Alisson-cardozo/APOLLO-ARTEX/blob/af01b9cdfd994d4add730f25427136c8d4d7bfd2/secengine/runners.go#L388
+notes: Sent to the target by the HTTP and TLS check that opens a security scan in Apollo ARTEX, a Portuguese-language fork
+any_version: yes

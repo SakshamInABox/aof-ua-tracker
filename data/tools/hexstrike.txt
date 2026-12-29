@@ -100,3 +100,25 @@ source: Review of the HexForge AI (HexStrike-AI copy) source code
 source_url: https://github.com/LJW-123555/hexforge-ai/blob/08670368b49fa8ee427ee9e6e0c939e4e3e6e7cf/hexforge/server.py#L13649
 notes: Sent to the target by the browser tool in HexForge AI, a renamed copy
 any_version: yes
+
+[ua]
+ua: HexForge-AI graphql-scanner
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+seen_in: code
+source: Review of the HexForge AI (HexStrike-AI copy) source code
+source_url: https://github.com/LJW-123555/hexforge-ai/blob/08670368b49fa8ee427ee9e6e0c939e4e3e6e7cf/tools/graphql_scanner.py#L35
+notes: Sent to the target by the GraphQL introspection scanner in HexForge AI, a renamed copy
+any_version: yes
+
+[ua]
+ua: HexForge-AI
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-16
+seen_in: code
+source: Review of the HexForge AI (HexStrike-AI copy) source code
+source_url: https://github.com/LJW-123555/hexforge-ai/blob/08670368b49fa8ee427ee9e6e0c939e4e3e6e7cf/tools/have_i_been_pwned.py#L20
+notes: Targets may not see this user agent. It is sent to the Have I Been Pwned APIs, so look for it in those services' logs or in egress logs from the operator host. Breach lookup script in HexForge AI, a renamed copy
+any_version: yes
