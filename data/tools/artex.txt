@@ -1782,3 +1782,104 @@ source: offensive.agency (RansomLook)
 source_url: https://github.com/RansomLook/OffensiveAgency/blob/4d33e7b5c0bd1761faf64ee700c757f59ba8f700/agentlook/signatures/sigs.yaml#L99
 notes: Enrichment client of the XZ copy of ARTEX. Its code was not found, so it could not be checked
 any_version: yes
+
+[ua]
+ua: pojun-hostd
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-13
+any_version: yes
+seen_in: code
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/1ccc87f1b7cdb75b730d6f8ae48307acdbc98378/hostd/server.go#L477
+notes: Targets may not see this user agent. It is sent to GitHub and download mirrors, so look for it in those services' logs or in egress logs from the operator host. Host helper of Pojun, an ARTEX fork, which downloads its components
+
+[ua]
+ua: pojun-tls xenolf-acme/* (release; *; *)
+example: pojun-tls xenolf-acme/5.7.0 (release; linux; amd64)
+regex: ^pojun-tls xenolf-acme/[0-9.]+ \([a-z]+; [a-z0-9]+; [a-z0-9]+\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-26
+any_version: yes
+seen_in: code
+source: Review of the Pojun (ARTEX fork) source code
+source_url: https://github.com/chu0119/pojun/blob/1ccc87f1b7cdb75b730d6f8ae48307acdbc98378/tlsmgr/acme.go#L386
+notes: Targets may not see this user agent. It is sent to Let's Encrypt, so look for it in that service's logs or in egress logs from the operator host. Certificate client of Pojun, an ARTEX fork. The part after pojun-tls comes from the certificate library
+
+[ua]
+ua: pojun-shodan-probe/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-30
+any_version: yes
+seen_in: code
+source: Review of the Artex Strike (ARTEX fork) source code
+source_url: https://github.com/JaewonB37/Artex-Strike/blob/4b1a6908ff492b600f57a66cda126313cb7490bf/server/shodan_probe.go#L120
+notes: Targets may not see this user agent. It is sent to Shodan, so look for it in that service's logs or in egress logs from the operator host. Account and connection check of Artex Strike, a Korean copy of the ARTEX fork Pojun
+
+[ua]
+ua: pojun-rengine-sync/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-30
+any_version: yes
+seen_in: code
+source: Review of the Artex Strike (ARTEX fork) source code
+source_url: https://github.com/JaewonB37/Artex-Strike/blob/4b1a6908ff492b600f57a66cda126313cb7490bf/server/sync_rengine.go#L170
+notes: Targets may not see this user agent. It is sent to the operator's own reNgine server, so look for it in that service's logs or in egress logs from the operator host. Imports scan results into Artex Strike, a Korean copy of the ARTEX fork Pojun
+
+[ua]
+ua: pojun-singbox-installer/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-30
+any_version: yes
+seen_in: code
+source: Review of the Artex Strike (ARTEX fork) source code
+source_url: https://github.com/JaewonB37/Artex-Strike/blob/4b1a6908ff492b600f57a66cda126313cb7490bf/singbox/singbox.go#L513
+notes: Targets may not see this user agent. It is sent to GitHub and download mirrors, so look for it in those services' logs or in egress logs from the operator host. Downloads the sing-box proxy for Artex Strike, a Korean copy of the ARTEX fork Pojun
+
+[ua]
+ua: NeuroArtex-Scanner/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-28
+any_version: yes
+seen_in: code
+source: Review of the NeuroArtex (ARTEX fork) source code
+source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/tools/browser/playwright_bridge.py#L63
+notes: Default of the browser bridge in NeuroArtex, an ARTEX fork. It would reach the target, but no shipped feature starts the bridge yet
+
+[ua]
+ua: neuroartex-ida/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-27
+any_version: yes
+seen_in: code
+source: Review of the NeuroArtex (ARTEX fork) source code
+source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/mobile/ida/bridge.py#L51
+notes: Targets may not see this user agent. It is sent to the operator's own IDA service, so look for it in that service's logs or in egress logs from the operator host. Mobile reverse engineering client of NeuroArtex, an ARTEX fork
+
+[ua]
+ua: neuroartex-rea/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-27
+any_version: yes
+seen_in: code
+source: Review of the NeuroArtex (ARTEX fork) source code
+source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/mobile/emulators/rea.py#L35
+notes: Targets may not see this user agent. It is sent to the operator's own REA service, so look for it in that service's logs or in egress logs from the operator host. Mobile reverse engineering client of NeuroArtex, an ARTEX fork
+
+[ua]
+ua: neuroartex-vphone/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-27
+any_version: yes
+seen_in: code
+source: Review of the NeuroArtex (ARTEX fork) source code
+source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/mobile/emulators/vphone.py#L37
+notes: Targets may not see this user agent. It is sent to the operator's own vphone service, so look for it in that service's logs or in egress logs from the operator host. Mobile reverse engineering client of NeuroArtex, an ARTEX fork

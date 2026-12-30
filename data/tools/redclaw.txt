@@ -1,0 +1,18 @@
+# RedClaw user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redclaw
+name: RedClaw
+url: https://github.com/1clawAI/redclaw
+notes: RedClaw is an open-source AI pentester that tests web applications and also attacks AI agents. Its web requests share one fixed name. Its requests to AI agents carry no user agent.
+
+[ua]
+ua: redclaw-dast
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-21
+seen_in: code
+source: Review of the RedClaw source code
+source_url: https://github.com/1clawAI/redclaw/blob/f060d47baea590b4b7d8c2b0aa86bbb7fd5ca5f9/crates/redclaw-cli/src/engage.rs#L839
+notes: Sent to the target by its web checks, and by the nuclei scans it starts. Its lookups at the OSV vulnerability database send it too

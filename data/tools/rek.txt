@@ -1,0 +1,58 @@
+# REK user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: rek
+name: REK
+url: https://github.com/workflow-builder/rek
+notes: REK is an open-source research console whose AI agents map a target and test it. The agents name themselves to the target. The older scanners in the same project mostly send browser strings.
+
+[ua]
+ua: rek-research/0.3
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-25
+seen_in: code
+source: Review of the REK source code
+source_url: https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/rek_agent/http_client.py#L106
+notes: Sent to the target. Default of the research console and its hunts
+
+[ua]
+ua: rek-agent/0.2
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-25
+seen_in: code
+source: Review of the REK source code
+source_url: https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/rek_agent/tools.py#L217
+notes: Sent to the target. Default of the command-line agent, which can set another user agent. The crt[.]sh certificate search sees it too
+
+[ua]
+ua: REK-Intel/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-26
+seen_in: code
+source: Review of the REK source code
+source_url: https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/rek_agent/intel.py#L66
+notes: Targets may not see this user agent. It is sent to the NVD and GitHub APIs, so look for it in those services' logs or in egress logs from the operator host. Vulnerability lookups of the agent
+
+[ua]
+ua: REK-Recon-Platform/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-25
+seen_in: code
+source: Review of the REK source code
+source_url: https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/scanners/rek_osint.py#L422
+notes: Targets may not see this user agent. It is sent to the Have I Been Pwned API, so look for it in that service's logs or in egress logs from the operator host. Breach check of the OSINT scanner
+
+[ua]
+ua: rek-email-scanner
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-25
+seen_in: code
+source: Review of the REK source code
+source_url: https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/scanners/rek_email_search.py#L121
+notes: Targets may not see this user agent. It is sent to the Have I Been Pwned API, so look for it in that service's logs or in egress logs from the operator host. Breach check of the email scanner

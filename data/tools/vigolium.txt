@@ -28,3 +28,63 @@ seen_in: code
 source: Review of the Vigolium source code
 source_url: https://github.com/vigolium/vigolium/blob/ef97262bb49d5604f9c96ca36ae1a5e632e49903/pkg/agent/recon/recon.go#L49
 notes: Sent to the target. Default of the agent's recon sweep
+
+[ua]
+ua: Mozilla/5.0 (vigolium-replay)
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-24
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/replay/send.go#L29
+notes: Sent to the target. Replays a saved request that has no user agent of its own
+
+[ua]
+ua: olium/0.1 (+https://vigolium.com)
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-24
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/olium/tool/web.go#L218
+notes: Sent to any page the AI agent fetches, including targets. The agent can set another user agent
+
+[ua]
+ua: vigolium-kit/js-beautify
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-13
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/cli/kit_js_beautify.go#L451
+notes: Sent to the server that hosts a JavaScript file the operator or agent wants to read, often the target
+
+[ua]
+ua: vigolium-selfupdate
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-10
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/selfupdate/selfupdate.go#L494
+notes: Targets may not see this user agent. It is sent to Vigolium's download server, so look for it in that service's logs or in egress logs from the operator host. Self-update client
+
+[ua]
+ua: vigolium-update-check
+generation: hardcoded
+confidence: high
+first_seen: 2026-06-28
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/cli/updatecheck.go#L383
+notes: Targets may not see this user agent. It is sent to the npm registry, so look for it in that service's logs or in egress logs from the operator host. Update check
+
+[ua]
+ua: Vigolium-Scanner/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-05-24
+seen_in: code
+source: Review of the Vigolium source code
+source_url: https://github.com/vigolium/vigolium/blob/9f813c9aaf3c06129480248fcd9b19fc83b8a7fc/pkg/notify/discord/send.go#L28
+notes: Targets may not see this user agent. It is sent to the operator's Discord webhook, so look for it in that service's logs or in egress logs from the operator host. Scan notifications

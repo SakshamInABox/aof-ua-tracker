@@ -1,0 +1,20 @@
+# Knight user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: knight
+name: Knight
+url: https://github.com/ET-sec/knight
+notes: Knight is an open-source red team agent that plans a test and runs attack tools against systems on a signed list. Its own tools send a fixed name that says which tool made the request.
+
+[ua]
+ua: knight-* (authorized security test)
+example: knight-nuclei (authorized security test)
+regex: ^knight-[a-z]+(?:-[a-z]+)* \(authorized security test\)$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-27
+seen_in: code
+source: Review of the Knight source code
+source_url: https://github.com/ET-sec/knight/blob/3dbc524180af4da11f1ff8a2c27a275d63cbad41/containers/nuclei/scan.py#L125
+notes: Sent to the target. The middle part names the tool: agent-probe, api-map, canary-plant, confirm, crawler, mcp-call, mcp-fuzz, nuclei, replay or zap

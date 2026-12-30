@@ -1,0 +1,38 @@
+# RedVector user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: redvector
+name: RedVector
+url: https://github.com/0x7AK7/RedVector
+notes: RedVector is an open-source server that lets AI clients drive a large set of attack tools. Its own HTTP tools name themselves. The other tools it runs keep their own user agents.
+
+[ua]
+ua: RedVector-HTTP-Framework/1.0 (Advanced Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-21
+seen_in: code
+source: Review of the RedVector source code
+source_url: https://github.com/0x7AK7/RedVector/blob/9efbc5e1099fa746140cf8bcdd6ebb5a3a2f78eb/redvector_server.py#L14823
+notes: Sent to the target. Default of its HTTP testing tool
+
+[ua]
+ua: RedVector-BrowserAgent/1.0 (Security Testing)
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-21
+seen_in: code
+source: Review of the RedVector source code
+source_url: https://github.com/0x7AK7/RedVector/blob/9efbc5e1099fa746140cf8bcdd6ebb5a3a2f78eb/redvector_server.py#L15194
+notes: Sent to the target. Its headless browser tool
+
+[ua]
+ua: RedVector-Reviewed/8
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-04
+seen_in: code
+source: Review of the RedVector source code
+source_url: https://github.com/0x7AK7/RedVector/blob/9efbc5e1099fa746140cf8bcdd6ebb5a3a2f78eb/redvector_tool_manager.py#L818
+notes: Sent to the target. A single request to / with a 10 second limit

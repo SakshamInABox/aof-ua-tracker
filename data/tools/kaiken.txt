@@ -1,0 +1,40 @@
+# Kaiken user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: kaiken
+name: Kaiken
+url: https://github.com/GotiqLab/kaiken
+notes: Kaiken is an open-source autonomous security-testing agent that runs inside an AI coding agent or on its own. It sends its name and version to the target unless the agent sets another user agent.
+
+[ua]
+ua: kaiken/*
+example: kaiken/0.8.0
+regex: ^kaiken/[0-9][0-9A-Za-z.+-]*$
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-26
+seen_in: code
+source: Review of the Kaiken source code
+source_url: https://github.com/GotiqLab/kaiken/blob/64d2e18ec52e578558ae1057eff8d3221c5a6129/src/kaiken/tools.py#L1975
+notes: Sent to the target. Default of its HTTP requests and WebSocket handshakes. The version follows the release. The agent can set another user agent. Model providers see the same string
+
+[ua]
+ua: kaiken-browser/0.2
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-26
+seen_in: code
+source: Review of the Kaiken source code
+source_url: https://github.com/GotiqLab/kaiken/blob/64d2e18ec52e578558ae1057eff8d3221c5a6129/src/kaiken/browser.py#L345
+notes: Sent to the target. User agent of its headless Chromium browser
+
+[ua]
+ua: kaiken-identity/1 (+https://gotiq.co)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-29
+seen_in: code
+source: Review of the Kaiken source code
+source_url: https://github.com/GotiqLab/kaiken/blob/64d2e18ec52e578558ae1057eff8d3221c5a6129/src/kaiken/identity.py#L32
+notes: Targets may not see this user agent. It is sent to the Guerrilla Mail API, so look for it in that service's logs or in egress logs from the operator host. Creates throwaway mailboxes for test accounts, after a person approves it

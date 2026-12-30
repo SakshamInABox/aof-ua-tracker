@@ -1,0 +1,28 @@
+# ZERQON user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: zerqon
+name: ZERQON
+url: https://github.com/BakitGumana/ZERQON
+notes: ZERQON is an open-source autonomous offensive security console. A model plans and runs recon, exploit and audit passes beside a built-in scanner. Only some of its tools name themselves.
+
+[ua]
+ua: zerqon-intel/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-25
+seen_in: code
+source: Review of the ZERQON source code
+source_url: https://github.com/BakitGumana/ZERQON/blob/cc5847679019463c6bea32297275509d61fffded/internal/tools/intel.go#L41
+notes: Sent to the target. Used by the agent tools that read API specifications and collect JavaScript
+
+[ua]
+ua: Mozilla/5.0 (compatible; zerqon-research/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-10
+seen_in: code
+source: Review of the ZERQON source code
+source_url: https://github.com/BakitGumana/ZERQON/blob/cc5847679019463c6bea32297275509d61fffded/internal/tools/websearch.go#L87
+notes: Targets may not see this user agent. It is sent to DuckDuckGo, so look for it in that service's logs or in egress logs from the operator host. Web search tool of the agent

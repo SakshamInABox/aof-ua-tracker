@@ -1,0 +1,88 @@
+# HuntMCP user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: huntmcp
+name: HuntMCP
+url: https://github.com/BadRequest0404/HuntMCP
+notes: HuntMCP is an open-source bug bounty setup in which one orchestrator sends specialist AI agents to drive attack tools. Two of its user agents reach targets. The others go to services it looks things up in.
+
+[ua]
+ua: HuntMCP-target-discovery/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-24
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/target-discovery-mcp/server.py#L80
+notes: Sent to the target. Requests /.well-known/security.txt and then /security.txt
+
+[ua]
+ua: huntmcp-timing
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-28
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/browser-mcp/mutation_smuggle.py#L62
+notes: Sent to the target. HTTP request smuggling timing probes, all POST /
+
+[ua]
+ua: HuntMCP-bounty-scope/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-24
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/bounty_scope.py#L66
+notes: Targets may not see this user agent. It is sent to GitHub, so look for it in that service's logs or in egress logs from the operator host. Looks up program scopes
+
+[ua]
+ua: HuntMCP-disclosure-lookup/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-31
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/disclosure_lookup.py#L77
+notes: Targets may not see this user agent. It is sent to GitHub, so look for it in that service's logs or in egress logs from the operator host. Disclosure lookup
+
+[ua]
+ua: HuntMCP-disclosed-reports/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-24
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/disclosed_reports.py#L58
+notes: Targets may not see this user agent. It is sent to a public report catalogue on Vercel, so look for it in that service's logs or in egress logs from the operator host. Downloads disclosed reports
+
+[ua]
+ua: HuntMCP-cve-fetch/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-22
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/writeup-mcp/cve_fetch.py#L53
+notes: Targets may not see this user agent. It is sent to the NVD, EPSS and CISA vulnerability feeds, so look for it in those services' logs or in egress logs from the operator host. Collects CVE data
+
+[ua]
+ua: HuntMCP-writeup-h1/1.0 (+personal bug-bounty knowledge base)
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-28
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/writeup-mcp/h1_fetch.py#L37
+notes: Targets may not see this user agent. It is sent to HackerOne, so look for it in that service's logs or in egress logs from the operator host. Write-up collector
+
+[ua]
+ua: HuntMCP-writeup-hexbrain/1.0 (+personal bug-bounty knowledge base)
+generation: hardcoded
+confidence: high
+first_seen: 2026-11-17
+seen_in: code
+source: Review of the HuntMCP source code
+source_url: https://github.com/BadRequest0404/HuntMCP/blob/73876dd775c6ad72a3ba47e523200d988cad0d3b/mcp-servers/writeup-mcp/hexbrain_fetch.py#L29
+notes: Targets may not see this user agent. It is sent to hexbrainai[.]com, so look for it in that service's logs or in egress logs from the operator host. Write-up collector
