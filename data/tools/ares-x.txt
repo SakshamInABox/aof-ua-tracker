@@ -1,0 +1,28 @@
+# ARES X user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: ares-x
+name: ARES X
+url: https://github.com/samurai-io/ARES
+notes: ARES X is an open-source, self-hosted security assessment platform driven by AI agents. It also covers defensive work.
+
+[ua]
+ua: ARES-X/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-24
+seen_in: code
+source: Review of the ARES X source code
+source_url: https://github.com/samurai-io/ARES/blob/ca2da3091e77c92dfea187e0a716147e9d232da2/agent/tools.go#L803
+notes: Sent to any page the agent fetches, including targets, and to the search services it uses
+
+[ua]
+ua: ARES-Verifier/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-24
+seen_in: code
+source: Review of the ARES X source code
+source_url: https://github.com/samurai-io/ARES/blob/ca2da3091e77c92dfea187e0a716147e9d232da2/agent/safety.go#L347
+notes: Sent to the target. Checks that the operator controls the host before a test starts

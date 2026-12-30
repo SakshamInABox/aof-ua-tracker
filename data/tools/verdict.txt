@@ -1,0 +1,19 @@
+# VERDICT user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: verdict
+name: VERDICT
+url: https://github.com/vvts-alpha/VERDICT
+notes: VERDICT is an open-source web and API penetration testing agent. Requests to targets look like a normal browser.
+
+[ua]
+ua: VERDICT/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-09-11
+any_version: no
+seen_in: code
+source: Review of the VERDICT source code
+source_url: https://github.com/vvts-alpha/VERDICT/blob/6958a1722e2ea49b0ab282647f58e2852c97c9de/packages/llm/src/provider-headers.ts#L5
+notes: Targets may not see this user agent. It is sent to the operator's model provider, so look for it in that service's logs or in egress logs from the operator host. Model requests of the VERDICT agent. The name is a common word, so other software could use it

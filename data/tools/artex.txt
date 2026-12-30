@@ -1883,3 +1883,14 @@ seen_in: code
 source: Review of the NeuroArtex (ARTEX fork) source code
 source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/mobile/emulators/vphone.py#L37
 notes: Targets may not see this user agent. It is sent to the operator's own vphone service, so look for it in that service's logs or in egress logs from the operator host. Mobile reverse engineering client of NeuroArtex, an ARTEX fork
+
+[ua]
+ua: recon-pipeline/0.1 (+bugbounty)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+any_version: no
+seen_in: code
+source: Review of the artex-mode source code
+source_url: https://github.com/carlosbudiman/artex-mode/blob/75c1b5424a9bb11cfe76fa1d78e57d2ab7943828/recon-toolkit/recon/reconlib/stages.py#L123
+notes: Targets may not see this user agent. It is sent to certificate search services such as crt[.]sh, so look for it in those services' logs or in egress logs from the operator host. Recon toolkit of artex-mode, an ARTEX-style skill pack for AI agents. The name is generic, so other tools could use it

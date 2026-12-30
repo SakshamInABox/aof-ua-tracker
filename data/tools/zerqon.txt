@@ -26,3 +26,13 @@ seen_in: code
 source: Review of the ZERQON source code
 source_url: https://github.com/BakitGumana/ZERQON/blob/cc5847679019463c6bea32297275509d61fffded/internal/tools/websearch.go#L87
 notes: Targets may not see this user agent. It is sent to DuckDuckGo, so look for it in that service's logs or in egress logs from the operator host. Web search tool of the agent
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-10
+seen_in: code
+source: Review of the ZERQON source code
+source_url: https://github.com/BakitGumana/ZERQON/blob/cc5847679019463c6bea32297275509d61fffded/internal/httpclient/stealth.go#L15
+notes: Sent to the target. Default of the scanner. Real Chrome writes Chrome/131[.]0[.]0[.]0, so the two-part version is the tell. Other tools could make the same mistake
