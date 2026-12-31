@@ -37,3 +37,13 @@ seen_in: code
 source: ThreatDefence review of the NeuroSploit source code
 source_url: https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/pipeline.rs#L629
 notes: Default user agent of NeuroSploit's own HTTP client (NeuroSploit/<version>; 4.4.3 at the reviewed commit), on the first probe, the replay of every finding and the authorization sweep. Overridable with NEUROSPLOIT_UA
+
+[ua]
+ua: neurosploit-console
+generation: hardcoded
+confidence: high
+first_seen: 2026-12-01
+seen_in: code
+source: Review of the NeuroSploit source code
+source_url: https://github.com/CyberSecurityUP/NeuroSploit/blob/2fc76c62a813ac4d93b71a98f28d9dde4ac42843/web/server.js#L1848
+notes: Targets may not see this user agent. It is sent to the GitHub API, so look for it in that service's logs or in egress logs from the operator host. GitHub integration of the web console

@@ -1,0 +1,18 @@
+# BountyForge user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: bountyforge
+name: BountyForge
+url: https://github.com/Gabson0x/bountyforge
+notes: Open-source bug bounty skill that lets AI coding agents find and test vulnerabilities in web applications and smart contracts. Only some of its scripts send this name. Its main hunting script uses a random browser user agent instead.
+
+[ua]
+ua: BountyForge/2.1
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-06
+seen_in: code
+source: ThreatDefence review of the BountyForge source code
+source_url: https://github.com/Gabson0x/bountyforge/blob/4c967324db482f2e235d0e616198dae7de72a3a2/tools/patch_gap.py#L281
+notes: Sent to the target when BountyForge fingerprints its software (GET / over HTTPS and HTTP) and looks for /changelog, /releases, /whats-new and /updates. Also sent to vulnerability feeds such as NVD. The version is fixed in the code and does not follow the release

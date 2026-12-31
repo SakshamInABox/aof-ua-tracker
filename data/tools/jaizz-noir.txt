@@ -1,0 +1,218 @@
+# Jaizz Noir user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: jaizz-noir
+name: Jaizz Noir
+url: https://github.com/ispectr3/Jazz
+notes: Open-source penetration testing platform in which eight AI agents find and exploit vulnerabilities, with extra tests for Brazilian sites. Most of its modules send their own fixed name, so the user agent shows which test was running.
+
+[ua]
+ua: JaizzNoir-Scanner/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/session.py#L23
+notes: Sent to the target by the session the agents share for scanning, including after a login
+
+[ua]
+ua: JaizzNoir-Scanner/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/session.py#L115
+notes: Sent to the target by the agents' headless browser. Also one of four user agents that an HTTP tool picks from at random
+
+[ua]
+ua: JaizzNoir-API-Tester/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/api_security.py#L60
+notes: Sent to the target by the API security tests
+
+[ua]
+ua: JaizzNoir-BL-Tester/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/business_logic.py#L143
+notes: Sent to the target by the business logic tests
+
+[ua]
+ua: JaizzNoir-JWT-Tester/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/jwt_attacks.py#L92
+notes: Sent to the target with forged login tokens (JWT attacks)
+
+[ua]
+ua: JaizzNoir-LLM-Tester/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/llm_security.py#L44
+notes: Sent to the target by the tests of AI features
+
+[ua]
+ua: JaizzNoir-Cloud-Scanner/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/cloud_security.py#L49
+notes: Sent to cloud storage and cloud service addresses guessed from the target's name, so look for it in cloud access logs
+
+[ua]
+ua: JaizzNoir-RegressionScanner/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/scripts/regression_scanner.py#L11
+notes: Sent to the target by a script that replays known vulnerabilities
+
+[ua]
+ua: Mozilla/5.0 (compatible; JaizzRateLimit/1.0)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/rate_limit.py#L69
+notes: Sent to the target in bursts by the rate limit test
+
+[ua]
+ua: Mozilla/5.0 (compatible; JaizzNoir/1.0; +https://jaizznoir.local)
+generation: hardcoded
+confidence: high
+first_seen: 2026-06-30
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/caesar_adapter.py#L59
+notes: Sent to the target by several reconnaissance plugins. They also send it to public sources such as crt[.]sh and the Internet Archive
+
+[ua]
+ua: Mozilla/5.0 (compatible; JaizzNoir/1.0; CSRFDetector)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-02
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/csrf_detector.py#L48
+notes: Sent to the target by the CSRF check
+
+[ua]
+ua: JaizzNoir/1.0 WAFBypass
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-02
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/wafbypass_adapter.py#L84
+notes: Sent to the target with attack payloads by the firewall bypass test
+
+[ua]
+ua: Jaizz-Noir/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/lgpd_scanner.py#L123
+notes: Sent to the target when it looks for exposed personal data endpoints such as /api/users
+
+[ua]
+ua: Jaizz-Noir/2.0 (LGPD Scanner)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/lgpd_scanner.py#L151
+notes: Sent to the target by the check against the Brazilian data protection law (LGPD)
+
+[ua]
+ua: Jaizz-Noir/2.0 (PIX Tester)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/pix_tester.py#L51
+notes: Sent to the target by the test for Pix payment endpoints
+
+[ua]
+ua: Jaizz-Noir/2.0 (BR PII Fuzzer)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/plugins/br_pii_fuzzer.py#L80
+notes: Sent to the target when it tries Brazilian taxpayer numbers (CPF) against sensitive endpoints
+
+[ua]
+ua: JaizzNoir/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/cve_scanner.py#L100
+notes: Targets may not see this user agent. It is sent to NVD and the CISA list of exploited vulnerabilities, so look for it in those services' logs or in egress logs from the operator host. Vulnerability lookups
+
+[ua]
+ua: JazzNoir/1.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-07
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/ai/cve_database.py#L215
+notes: Targets may not see this user agent. It is sent to NVD, its Brazilian counterpart BNVD and GitHub, so look for it in those services' logs or in egress logs from the operator host. Vulnerability database and key list downloads. The name is spelled without the i
+
+[ua]
+ua: Mozilla/5.0 (compatible; JaizzBot/1.0; +https://jaizz.com/bot)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/discovery.py#L90
+notes: Targets may not see this user agent. It is sent to a bug bounty program directory, so look for it in that service's logs or in egress logs from the operator host. Search for programs to test
+
+[ua]
+ua: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Jaizz-Noir/2.0
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/bugbounty_policy.py#L294
+notes: Targets may not see this user agent. It is sent to bug bounty platforms, so look for it in those services' logs or in egress logs from the operator host. Reads the rules of a program
+
+[ua]
+ua: Jaizz-Noir/2.0 (BR Program Discovery; research)
+generation: hardcoded
+confidence: high
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/scripts/br_program_discovery.py#L50
+notes: Targets may not see this user agent. It is sent to Brazilian bug bounty platforms, so look for it in those services' logs or in egress logs from the operator host. Search for programs to test

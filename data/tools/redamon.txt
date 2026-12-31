@@ -114,3 +114,33 @@ seen_in: code
 source: Review of the RedAmon source code
 source_url: https://github.com/samugit83/redamon/blob/c0dc5f833dc84e791175e0072c5b0001efd95eb7/agentic/prompts/xss_prompts.py#L156
 notes: XSS canary the agent's XSS prompt tells the model to inject into every parameter, including as the whole User-Agent header via curl. The model decides whether to use it, so it can also show up in query strings, POST bodies, Referer and cookies: hunt for the string in every field.
+
+[ua]
+ua: RedAmon-sca-intel-sync
+generation: hardcoded
+confidence: high
+first_seen: 2026-08-15
+seen_in: code
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/00d4005daa25dbf332bf800aa110eee29b5caf48/scanners/supply_chain_common/intel_sync.py#L153
+notes: Targets may not see this user agent. It is sent to a public supply chain incident feed, so look for it in that service's logs or in egress logs from the operator host. Feed download for the supply chain scanner
+
+[ua]
+ua: RedAmon-api-usage
+generation: hardcoded
+confidence: high
+first_seen: 2026-09-27
+seen_in: code
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/00d4005daa25dbf332bf800aa110eee29b5caf48/webapp/src/lib/apiUsage/http.ts#L25
+notes: Targets may not see this user agent. It is sent to the third-party API providers the operator has keys for, so look for it in those services' logs or in egress logs from the operator host. Checks how much of each API quota is used
+
+[ua]
+ua: RedAmon-plugin-manager/1
+generation: hardcoded
+confidence: high
+first_seen: 2026-10-10
+seen_in: code
+source: Review of the RedAmon source code
+source_url: https://github.com/samugit83/redamon/blob/00d4005daa25dbf332bf800aa110eee29b5caf48/webapp/src/lib/plugins/fetchRemote.ts#L40
+notes: Targets may not see this user agent. It is sent to the hosts that serve its plugins, so look for it in those services' logs or in egress logs from the operator host. Plugin downloader
