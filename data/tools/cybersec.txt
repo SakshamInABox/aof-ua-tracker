@@ -1,0 +1,20 @@
+# Cybersec user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: cybersec
+name: Cybersec
+url: https://github.com/sukirman1901/cybersec
+notes: Cybersec is an open-source plugin that gives AI coding agents more than 180 penetration testing tools. Several of those tools send their own name.
+
+[ua]
+ua: Cybersec*/1.*
+example: CybersecAutoExploit/1.0
+regex: ^Cybersec(?:AuthMacro|AutoExploit|CachePoison|-CloudAudit|CMDOAST|CSRF|IDOR|InjectionValidator|-OSINT|-SQLiExploit|UploadChain|-XSSExploit)/1\.[0-9]+$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-06-28
+seen_in: code
+source: Review of the Cybersec source code
+source_url: https://github.com/sukirman1901/cybersec/blob/a17fef751e7fd014ac3841d9a5a207703c7fc782/mcp/cyber_tools/auto_exploit.py#L135
+notes: Sent to the target. The middle part names the tool: AuthMacro, AutoExploit, CachePoison, -CloudAudit, CMDOAST, CSRF, IDOR, InjectionValidator, -SQLiExploit, UploadChain or -XSSExploit. -OSINT goes to GitHub and other public services

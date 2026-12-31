@@ -1,0 +1,81 @@
+# Zhuyou CodeSight user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: zhuyou-codesight
+name: Zhuyou CodeSight
+url: https://github.com/Gxinglan/zhuyou-codesight
+notes: Zhuyou CodeSight is an open-source penetration testing and code audit system with AI-planned exploitation. Most of its requests use the plain name PentestPlatform.
+
+[ua]
+ua: PentestPlatform/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+any_version: no
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/scanners/xss_scanner.py#L44
+notes: Sent to the target. Default of most of its scanners and exploits. The name is generic, so other tools could use it
+
+[ua]
+ua: PentestPlatform/2.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+any_version: no
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/scanners/fingerprint.py#L209
+notes: Sent to the target. Web fingerprinting. The name is generic, so other tools could use it
+
+[ua]
+ua: Mozilla/5.0 (Windows NT 10.0; Win64; x64) PentestPlatform/2.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+any_version: no
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/scanners/fingerprint.py#L250
+notes: Sent to the target. Web fingerprinting
+
+[ua]
+ua: Mozilla/5.0 (PentestPlatform AI-Assisted Scanner)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/scanners/ai_assisted_scanner.py#L25
+notes: Sent to the target. Scans that the model plans
+
+[ua]
+ua: PentestPlatform/verify
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/services/ai_verify_service.py#L171
+notes: Sent to the target. The model checks a finding again
+
+[ua]
+ua: PentestPlatform AI-Exploit
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/exploiters/ai_exploit.py#L72
+notes: Sent to the target. Exploits that the model plans
+
+[ua]
+ua: CodeSight-AI/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-23
+seen_in: code
+source: Review of the Zhuyou CodeSight source code
+source_url: https://github.com/Gxinglan/zhuyou-codesight/blob/2a39bfb897a3393085c866378db52e78e87270a0/backend/app/api/ai_agent.py#L292
+notes: Sent to the target. Default of the requests the AI agent writes. The agent can set another user agent
