@@ -1,0 +1,38 @@
+# August user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: august-cyber
+name: August
+url: https://github.com/augstai/august-cli
+notes: Open-source security testing tool that can use an AI model to attack a running application and then fix the code. It is made for testing your own applications, so a match alone does not show malicious intent.
+
+[ua]
+ua: August-PQC-Scanner/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-03
+seen_in: code
+source: Review of the August source code
+source_url: https://github.com/augstai/august-cli/blob/c02c4bd4bf0a84b1e883917fc64543ab5aba679e/src/pqc.rs#L2222
+notes: Sent to the host it is asked to check for quantum-safe encryption, and to MCP servers it probes
+
+[ua]
+ua: august-cyber-recon/0.2
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-27
+seen_in: code
+source: Review of the August source code
+source_url: https://github.com/augstai/august-cli/blob/c02c4bd4bf0a84b1e883917fc64543ab5aba679e/src/recon.rs#L203
+notes: Sent to an application running on the operator's own machine, when August maps its pages and scripts
+
+[ua]
+ua: august-cyber-cli/0.2
+generation: hardcoded
+confidence: medium
+first_seen: 2026-11-27
+seen_in: code
+source: Review of the August source code
+source_url: https://github.com/augstai/august-cli/blob/c02c4bd4bf0a84b1e883917fc64543ab5aba679e/src/recon.rs#L463
+notes: Targets may not see this user agent. It is sent to August's own browser service, so look for it in that service's logs or in egress logs from the operator host. Asks that service to inspect a target

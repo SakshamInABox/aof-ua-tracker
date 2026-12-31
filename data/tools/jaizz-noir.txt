@@ -216,3 +216,15 @@ seen_in: code
 source: Review of the Jaizz Noir source code
 source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/scripts/br_program_discovery.py#L50
 notes: Targets may not see this user agent. It is sent to Brazilian bug bounty platforms, so look for it in those services' logs or in egress logs from the operator host. Search for programs to test
+
+[ua]
+ua: Jaizz-Noir/2.0 (Security Research; h1user=*)
+example: Jaizz-Noir/2.0 (Security Research; h1user=example)
+regex: ^Jaizz-Noir/2\.0 \(Security Research; h1user=[^)]+\)$
+generation: hardcoded
+confidence: medium
+first_seen: 2026-07-29
+seen_in: code
+source: Review of the Jaizz Noir source code
+source_url: https://github.com/ispectr3/Jazz/blob/4c225a9f735634ef3129813780d6a75252aa854a/app/agent/bugbounty_policy.py#L57
+notes: Targets may not see this user agent. It is sent to bug bounty platforms, so look for it in those services' logs or in egress logs from the operator host. Reads the rules of a program. The code has a fixed HackerOne user name here, which is left out of this entry
