@@ -1883,3 +1883,13 @@ seen_in: code
 source: Review of the NeuroArtex (ARTEX fork) source code
 source_url: https://github.com/JoasASantos/NeuroArtex/blob/e10a257b3567b30bedb9c35c193d075e1d176d0e/mobile/emulators/vphone.py#L37
 notes: Targets may not see this user agent. It is sent to the operator's own vphone service, so look for it in that service's logs or in egress logs from the operator host. Mobile reverse engineering client of NeuroArtex, an ARTEX fork
+
+[ua]
+ua: ArtexCanary
+generation: unknown
+confidence: low
+first_seen: 2026-11-18
+seen_in: report
+source: 7AI
+source_url: https://7ai.com/research/artex
+notes: Reported on more than 1,600 requests in one intrusion. For review: 7AI takes it from an incident report written by the affected operator and marks that report as unverified

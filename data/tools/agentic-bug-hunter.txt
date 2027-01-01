@@ -180,3 +180,14 @@ seen_in: code
 source: Review of the Agentic Bug Hunter source code
 source_url: https://github.com/awarexone/Agentic-Bug-Hunter/blob/4f59dc601b98a9aa7868ad29c44b4f09ecfafa5e/tools/nosqli_scanner.py#L37
 notes: Sent to the target by its NoSQL injection login scanner. This is the tool's former name, used until it was renamed on 2026-08-25, so older copies still send it
+
+[ua]
+ua: claude-bug-bounty/2.1
+generation: hardcoded
+confidence: medium
+first_seen: 2026-03-26
+any_version: no
+seen_in: code
+source: Review of the Agentic Bug Hunter source code
+source_url: https://github.com/awarexone/Agentic-Bug-Hunter/blob/4f59dc601b98a9aa7868ad29c44b4f09ecfafa5e/mcp/hackerone-mcp/server.py#L74
+notes: Targets may not see this user agent. It is sent to the HackerOne API, so look for it in that service's logs or in egress logs from the operator host. Former name of agentic-bug-hunter/2.1, used until the tool was renamed on 2026-08-25

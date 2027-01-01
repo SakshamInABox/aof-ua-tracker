@@ -1,0 +1,85 @@
+# Beast user agents. Format and fields: see CONTRIBUTING.md.
+# One [tool] section, then one [ua] section per user agent. A * in ua is a wildcard.
+
+[tool]
+id: beast
+name: Beast
+url: https://github.com/projecthellhound/bounty-hunter
+notes: Open-source bug bounty agent from Project Hellhound, in which an AI model picks and runs recon and testing tools from the terminal. Its recon modules each send their own fixed name, so the user agent shows which step was running.
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-liveness/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L157
+notes: Sent to the target when Beast checks which discovered URLs still respond. For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-portscan/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L274
+notes: Sent to the target when Beast identifies web services on unusual ports (GET /). For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-service/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L620
+notes: Sent to the target when Beast looks for exposed service endpoints. It first requests a random path that starts with /zz- and ends with -nope. For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-favicon/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L1038
+notes: Sent to the target when Beast fetches the favicon. For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-wellknown/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L1146
+notes: Sent to the target when Beast reads robots.txt, sitemap.xml and /.well-known/security.txt. For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: Mozilla/5.0 (compatible; recon-crtsh/1.0)
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L971
+notes: Targets may not see this user agent. It is sent to crt[.]sh, so look for it in that service's logs or in egress logs from the operator host. Used when Beast looks up subdomains. For review: the name does not mention Beast, so other software could use it
+
+[ua]
+ua: recon-asn/1.0
+generation: hardcoded
+confidence: medium
+first_seen: 2026-12-15
+any_version: no
+seen_in: code
+source: Review of the Beast source code
+source_url: https://github.com/projecthellhound/bounty-hunter/blob/d05e073728d279ea424219aaff2b5271f07f7655/hellhound/core/tools/osint_recon.py#L1080
+notes: Targets may not see this user agent. It is sent to the RIPEstat API, so look for it in that service's logs or in egress logs from the operator host. Used when Beast looks up the network that hosts the target. For review: the name does not mention Beast, so other software could use it
